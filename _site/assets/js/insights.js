@@ -222,10 +222,70 @@
     return readBag(localStorage, LIKED_KEY);
   }
 
+  var lastDoc = emptyDoc();
+  var activeSort = "";
+
+  function directChild(parent, slug) {
+    if (!parent) return null;
+    for (var i = 0; i < parent.children.length; i++) {
+      if (parent.children[i].getAttribute && parent.children[i].getAttribute("data-insight") === slug) {
+        return parent.children[i];
+      }
+    }
+    return null;
+  }
+
+  function applyOrder() {
+    var buttons = document.querySelectorAll(".insight-sort button");
+    for (var b = 0; b < buttons.length; b++) {
+      var on = buttons[b].getAttribute("data-sort") === activeSort;
+      buttons[b].classList.toggle("is-active", on);
+      buttons[b].setAttribute("aria-pressed", on ? "true" : "false");
+      buttons[b].setAttribute("aria-sort", on ? "descending" : "none");
+    }
+    if (activeSort !== "heat" && activeSort !== "time") return;
+    var cards = [];
+    document.querySelectorAll(".insight-cards > [data-insight]").forEach(function (card) { cards.push(card); });
+    var ranked = cards.map(function (card, index) {
+      var slug = card.getAttribute("data-insight") || "";
+      var post = readPost(lastDoc, slug);
+      var order = Number(card.getAttribute("data-order"));
+      return {
+        slug: slug,
+        order: isFinite(order) ? order : index,
+        date: card.getAttribute("data-date") || "",
+        heat: post.likes + post.comments.length,
+        views: post.views
+      };
+    });
+    ranked.sort(function (a, b) {
+      if (activeSort === "heat") {
+        if (b.heat !== a.heat) return b.heat - a.heat;
+        if (b.views !== a.views) return b.views - a.views;
+      } else if (a.date !== b.date) {
+        return a.date < b.date ? 1 : -1;
+      }
+      return a.order - b.order;
+    });
+    var parents = [
+      document.querySelector(".insight-cards"),
+      document.querySelector(".insights-toc ol"),
+      document.querySelector(".insight-dash tbody"),
+      document.querySelector(".insight-dash-comments")
+    ];
+    ranked.forEach(function (item) {
+      parents.forEach(function (parent) {
+        var child = directChild(parent, item.slug);
+        if (child) parent.appendChild(child);
+      });
+    });
+  }
+
   function render(doc) {
+    lastDoc = doc && doc.posts ? doc : emptyDoc();
     var likes = likedMap();
     slugs().forEach(function (slug) {
-      var post = readPost(doc, slug);
+      var post = readPost(lastDoc, slug);
       document.querySelectorAll('[data-insight="' + slug + '"]').forEach(function (root) {
         ["views", "likes", "comments"].forEach(function (field) {
           var value = field === "comments" ? post.comments.length : post[field];
@@ -237,13 +297,13 @@
       document.querySelectorAll('[data-insight-comments="' + slug + '"]').forEach(function (list) {
         renderComments(list, post.comments);
       });
-      var button = document.querySelector('[data-insight-like="' + slug + '"]');
-      if (button) {
+      document.querySelectorAll('[data-insight-like="' + slug + '"]').forEach(function (button) {
         var on = !!likes[slug];
         button.setAttribute("aria-pressed", on ? "true" : "false");
-        button.textContent = on ? "Liked" : "Like";
-      }
+        button.setAttribute("aria-label", on ? "Remove like" : "Like");
+      });
     });
+    applyOrder();
   }
 
   function setStatus(message) {
@@ -335,7 +395,7 @@
     });
   });
 
-  if (!document.querySelector("[data-insights-dashboard]") && "IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window) {
     var viewed = readBag(sessionStorage, VIEWED_KEY);
     var watcher = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -363,6 +423,26 @@
         });
       });
     }, { threshold: 0.05 });
-    document.querySelectorAll(".insight-post").forEach(function (article) { watcher.observe(article); });
+    document.querySelectorAll(".insight-card").forEach(function (card) { watcher.observe(card); });
+  }
+
+  document.querySelectorAll(".insight-sort button").forEach(function (button) {
+    button.addEventListener("click", function () {
+      activeSort = button.getAttribute("data-sort") || "";
+      applyOrder();
+    });
+  });
+
+  var intro = document.querySelector(".insight-intro");
+  if (intro) {
+    var syncIntro = function () {
+      var open = intro.matches(":hover") || intro.contains(document.activeElement);
+      intro.classList.toggle("is-open", open);
+      intro.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    intro.addEventListener("pointerenter", syncIntro);
+    intro.addEventListener("pointerleave", syncIntro);
+    intro.addEventListener("focusin", syncIntro);
+    intro.addEventListener("focusout", function () { setTimeout(syncIntro, 0); });
   }
 })();

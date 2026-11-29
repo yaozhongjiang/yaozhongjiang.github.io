@@ -1,6 +1,7 @@
 # Add a note by inserting an item at the top of posts.
 # slug: lowercase letters, numbers, and hyphens. The note opens at /insights/#slug
-# date: YYYY-MM-DD
+# date: YYYY-MM-DD. This is the publish time shown on the card.
+# summary: two sentences shown under the title.
 # sample: true marks a markup demonstration. Leave it off for a real note.
 # media.kind: image, audio, or video
 # media.src: a path on this site, such as /images/insights/photo.png, or an http(s) address
