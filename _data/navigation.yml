@@ -9,6 +9,9 @@ main:
   - title: "Project"
     url: "/project/"
 
+  - title: "见解"
+    url: "/insights/"
+
   - title: "Work"
     url: "/work/"
 

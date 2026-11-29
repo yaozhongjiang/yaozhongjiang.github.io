@@ -7,6 +7,12 @@
 <loc>/contact/</loc>
 </url>
 <url>
+<loc>/insights/</loc>
+</url>
+<url>
+<loc>/insights/dashboard/</loc>
+</url>
+<url>
 <loc>/project/</loc>
 </url>
 <url>
