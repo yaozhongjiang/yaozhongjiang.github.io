@@ -114,7 +114,7 @@
             </li>
           
             <li class="masthead__menu-item">
-              <a href="/insights/" target="_self" class="is-current">见解</a>
+              <a href="/insights/" target="_self" class="is-current">Insight</a>
             </li>
           
             
@@ -139,39 +139,72 @@
       
     
       <article class="page page--full" itemscope itemtype="http://schema.org/CreativeWork">
-        <meta itemprop="headline" content="见解">
+        <meta itemprop="headline" content="Insight">
         <div class="page__inner-wrap">
           <section class="page__content" itemprop="text">
             <div class="site-wrap">
   <div class="insights-heading">
-    <h1 class="page-heading">见解</h1>
-    <a class="insight-dash-link" href="/insights/dashboard/" target="_self">Dashboard</a>
+    <h1 class="page-heading">Insight</h1>
+    <div class="insight-sort" role="group" aria-label="Reorder notes">
+      <button type="button" data-sort="heat" aria-pressed="false" aria-sort="none">Heat</button>
+      <button type="button" data-sort="time" aria-pressed="false" aria-sort="none">Time</button>
+    </div>
   </div>
-  <p class="contact-note">A directory of notes. Each note can include an image, audio, and video.</p>
+
+  <section class="insight-intro" tabindex="0" aria-label="Introduction" aria-expanded="false">
+    <p>These notes are ideas that came from personal interest.</p>
+    <p>They stand apart from the publications, projects, and work on the other pages of this site.</p>
+    <p>Each note is a personal record, and it is not offered as a research result.</p>
+    <div class="insight-dash" data-insights-dashboard role="region" aria-label="Dashboard">
+      <h2>Dashboard</h2>
+      <div class="pub-table-wrap">
+        <table class="pub-table">
+          <thead>
+            <tr>
+              <th>Note</th>
+              <th class="num">Views</th>
+              <th class="num">Likes</th>
+              <th class="num">Comments</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-insight="sample-media-markup">
+              <td><a href="#sample-media-markup" target="_self">Sample entry (delete me)</a></td>
+              <td class="num" data-field="views">…</td>
+              <td class="num" data-field="likes">…</td>
+              <td class="num" data-field="comments">…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="insight-section-label">Comments</h3>
+      <div class="insight-dash-comments">
+        <section class="insight-dash-post" data-insight="sample-media-markup">
+          <h3>Sample entry (delete me)</h3>
+          <ol class="insight-comments" data-insight-comments="sample-media-markup"></ol>
+        </section>
+      </div>
+    </div>
+  </section>
+
   <p class="insight-store-note" data-insights-store-note>Likes, comments, and views are shared across visitors.</p>
   <p class="insight-status" data-insights-status role="status"></p>
 
   <div class="insights-layout">
-    <nav class="insights-toc" aria-label="Directory">
-      <h2>Directory</h2>
+    <details class="insights-toc" open>
+      <summary>Directory</summary>
       <ol>
-        <li>
+        <li data-insight="sample-media-markup">
           <a href="#sample-media-markup" target="_self">Sample entry (delete me)</a>
           <span class="insight-kicker">Sample</span>
           <time datetime="2026-11-29">2026-11-29</time>
         </li>
       </ol>
-    </nav>
+    </details>
 
-    <div class="insights-main">
-      <ul class="insight-cards">
-        <li class="insight-card" data-insight="sample-media-markup">
-          <div class="insight-card-head">
-            <h2><a href="#sample-media-markup" target="_self">Sample entry (delete me)</a></h2>
-            <time datetime="2026-11-29">2026-11-29</time>
-          </div>
-          <p class="insight-sample">Sample markup only. This entry is not a view held by Zhongjiang Yao.</p>
-          <p>Markup demonstration only. This entry is not a view held by Zhongjiang Yao.</p>
+    <ul class="insight-cards">
+      <li class="insight-card" id="sample-media-markup" data-insight="sample-media-markup" data-date="2026-11-29" data-order="0">
+        <div class="insight-card-media">
           <figure class="insight-media">
   <img src="/images/insights/sample-still.png" alt="Sample graphic with the word SAMPLE on a blue field" width="960" height="540" />
   <figcaption>Sample image file.</figcaption>
@@ -188,62 +221,39 @@
   <iframe class="insight-embed" src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ" title="Sample embed of Big Buck Bunny" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   <figcaption>Sample embed address. The player loads a public film so the embed markup can be checked. It is not a statement by Zhongjiang Yao.</figcaption>
 </figure>
-          <p class="insight-counts" data-insight-counts="sample-media-markup">
-            <span><span data-field="views">…</span> views</span>
-            <span><span data-field="likes">…</span> likes</span>
-            <span><span data-field="comments">…</span> comments</span>
-          </p>
-        </li>
-      </ul>
-
-      <h2 class="insight-section-label">Notes</h2>
-      <article class="insight-post" id="sample-media-markup" data-insight="sample-media-markup">
-        <div class="insight-card-head">
-          <h2>Sample entry (delete me)</h2>
+        </div>
+        <div class="insight-card-copy">
+          <h2>
+            <a href="#sample-media-markup" target="_self">Sample entry (delete me)</a>
+            <span class="insight-kicker">Sample</span>
+          </h2>
+          <p class="insight-summary">Markup demonstration only. This entry is not a view held by Zhongjiang Yao.</p>
           <time datetime="2026-11-29">2026-11-29</time>
-        </div>
-        <p class="insight-sample">Sample markup only. This entry is not a view held by Zhongjiang Yao.</p>
-        <p>This sample shows an image, an audio clip, a video file, and one embed address.</p>
-        <p>Delete this entry when it is no longer needed.</p>
-        <figure class="insight-media">
-  <img src="/images/insights/sample-still.png" alt="Sample graphic with the word SAMPLE on a blue field" width="960" height="540" />
-  <figcaption>Sample image file.</figcaption>
-</figure>
-<figure class="insight-media">
-  <audio controls preload="metadata" src="/audio/insights/sample-tone.wav">Sample tone</audio>
-  <figcaption>Sample audio file.</figcaption>
-</figure>
-<figure class="insight-media">
-  <video controls playsinline preload="metadata" poster="/images/insights/sample-still.png" src="/video/insights/sample-bars.mp4">Sample video file</video>
-  <figcaption>Sample video file.</figcaption>
-</figure>
-<figure class="insight-media">
-  <iframe class="insight-embed" src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ" title="Sample embed of Big Buck Bunny" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-  <figcaption>Sample embed address. The player loads a public film so the embed markup can be checked. It is not a statement by Zhongjiang Yao.</figcaption>
-</figure>
-        <div class="insight-engage">
-          <p class="insight-counts" data-insight-counts="sample-media-markup">
+          <p class="insight-counts">
             <span><span data-field="views">…</span> views</span>
-            <span><span data-field="likes">…</span> likes</span>
+            <button type="button" class="insight-like" data-insight-like="sample-media-markup" aria-pressed="false" aria-label="Like">
+              <span data-field="likes">…</span> likes
+            </button>
             <span><span data-field="comments">…</span> comments</span>
-            <button type="button" class="insight-like" data-insight-like="sample-media-markup" aria-pressed="false">Like</button>
           </p>
-          <h3>Comments</h3>
-          <ol class="insight-comments" data-insight-comments="sample-media-markup"></ol>
-          <form class="insight-form" data-insight-form="sample-media-markup" method="get" action="#sample-media-markup" target="_self">
-            <label>
-              <span>Name</span>
-              <input name="name" type="text" maxlength="40" required autocomplete="nickname">
-            </label>
-            <label>
-              <span>Comment</span>
-              <textarea name="text" maxlength="500" required rows="4"></textarea>
-            </label>
-            <button type="submit">Post comment</button>
-          </form>
+          <details class="insight-thread">
+            <summary>Comment</summary>
+            <ol class="insight-comments" data-insight-comments="sample-media-markup"></ol>
+            <form class="insight-form" data-insight-form="sample-media-markup" method="get" action="#sample-media-markup" target="_self">
+              <label>
+                <span>Name</span>
+                <input name="name" type="text" maxlength="40" required autocomplete="nickname">
+              </label>
+              <label>
+                <span>Comment</span>
+                <textarea name="text" maxlength="500" required rows="4"></textarea>
+              </label>
+              <button type="submit">Post comment</button>
+            </form>
+          </details>
         </div>
-      </article>
-    </div>
+      </li>
+    </ul>
   </div>
 </div>
 <script src="/assets/js/insights.js" defer></script>

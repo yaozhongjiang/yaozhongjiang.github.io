@@ -290,7 +290,8 @@
   color: #224b8d;
 }
 
-.pub-table button.pub-sort {
+.pub-table button.pub-sort,
+.insight-sort button {
   display: inline-block;
   margin: 0;
   padding: 0;
@@ -308,17 +309,21 @@
 }
 
 .pub-table button.pub-sort:hover,
-.pub-table button.pub-sort:focus-visible {
+.pub-table button.pub-sort:focus-visible,
+.insight-sort button:hover,
+.insight-sort button:focus-visible {
   color: #224b8d;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
 
-.pub-table button.pub-sort.is-active {
+.pub-table button.pub-sort.is-active,
+.insight-sort button.is-active {
   color: #224b8d;
 }
 
-.pub-table button.pub-sort.is-active::after {
+.pub-table button.pub-sort.is-active::after,
+.insight-sort button.is-active::after {
   content: " \2193";
 }
 
@@ -510,10 +515,68 @@
   border-bottom: 0;
 }
 
-.insight-dash-link {
-  color: #224b8d;
-  font-weight: 600;
-  white-space: nowrap;
+.insight-sort {
+  display: flex;
+  gap: 0.9rem;
+  margin-left: auto;
+}
+
+.insight-intro {
+  position: relative;
+  margin: 0 0 1rem;
+  padding: 0.2rem 0;
+  outline: none;
+}
+
+.insight-intro:focus-visible {
+  outline: 2px solid #224b8d;
+  outline-offset: 3px;
+}
+
+.insight-intro > p {
+  margin: 0 0 0.55rem;
+}
+
+.insight-intro > p:last-of-type {
+  margin-bottom: 0;
+}
+
+.insight-dash {
+  display: none;
+  position: absolute;
+  z-index: 30;
+  top: calc(100% - 6px);
+  left: 0;
+  right: 0;
+  max-height: min(70vh, 36rem);
+  overflow: auto;
+  padding: calc(0.85rem + 6px) 1rem 1rem;
+  background: #fff;
+  border: 1px solid #d5d8db;
+  border-radius: 4px;
+  box-shadow: 0 10px 28px rgba(34, 49, 63, 0.16);
+}
+
+.insight-intro:hover > .insight-dash,
+.insight-intro:focus-within > .insight-dash {
+  display: block;
+}
+
+.insight-dash h2,
+.insight-section-label {
+  margin: 0 0 0.7rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #e6e7e8;
+  font-size: 1.15em;
+  color: #494e52;
+}
+
+.insight-dash .pub-table {
+  min-width: 0;
+}
+
+.insight-dash-comments {
+  margin-top: 0.4rem;
 }
 
 .insight-store-note,
@@ -529,7 +592,7 @@
 
 .insights-layout {
   display: grid;
-  grid-template-columns: 14.5rem minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 1.5rem;
   align-items: start;
 }
@@ -537,15 +600,42 @@
 .insights-toc {
   position: sticky;
   top: 0.75rem;
+  width: 14.5rem;
 }
 
-.insights-toc h2,
-.insight-section-label {
+.insights-toc:not([open]) {
+  width: auto;
+}
+
+.insights-toc summary {
   margin: 0 0 0.7rem;
   padding-bottom: 0.35rem;
   border-bottom: 1px solid #e6e7e8;
-  font-size: 1.15em;
   color: #494e52;
+  font-size: 1.15em;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.insights-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.insights-toc summary::before {
+  content: "\25B8";
+  display: inline-block;
+  width: 0.8rem;
+  color: #7a8288;
+}
+
+.insights-toc[open] summary::before {
+  content: "\25BE";
+}
+
+.insights-toc:not([open]) > :not(summary),
+.insight-thread:not([open]) > :not(summary) {
+  display: none;
 }
 
 .insights-toc ol,
@@ -561,14 +651,13 @@
   border-top: 1px solid #f2f3f4;
 }
 
-.insights-toc a,
-.insight-card-head a {
+.insights-toc a {
   color: #224b8d;
   font-weight: 600;
 }
 
 .insights-toc time,
-.insight-card-head time {
+.insight-card-copy time {
   display: block;
   color: #7a8288;
   font-size: 0.85em;
@@ -585,10 +674,12 @@
 .insight-cards {
   display: grid;
   gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .insight-card,
-.insight-post,
 .insight-dash-post {
   border: 1px solid #e6e7e8;
   border-radius: 4px;
@@ -596,42 +687,49 @@
   background: #fff;
 }
 
-.insight-post,
-.insight-dash-post {
-  margin-top: 1rem;
+.insight-card {
+  display: grid;
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+  gap: 1rem 1.25rem;
+  align-items: start;
   scroll-margin-top: 1rem;
 }
 
-.insight-card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.8rem;
+.insight-card-media {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
 }
 
-.insight-card-head h2,
-.insight-dash-post h3,
-.insight-engage h3 {
+.insight-card-copy {
+  min-width: 0;
+}
+
+.insight-card-copy h2,
+.insight-dash-post h3 {
   margin: 0;
   font-size: 1.15em;
   color: #494e52;
 }
 
-.insight-card-head time {
-  flex: 0 0 auto;
+.insight-card-copy h2 a {
+  color: #224b8d;
 }
 
-.insight-sample {
-  margin: 0.55rem 0;
-  padding: 0.45rem 0.65rem;
-  border: 1px solid #e6e7e8;
-  border-left: 3px solid #224b8d;
-  background: #fafafa;
-  color: #494e52;
+.insight-summary {
+  margin: 0.45rem 0 0;
+}
+
+.insight-card-copy time {
+  margin-top: 0.55rem;
+}
+
+.insight-dash-post {
+  margin-top: 0.75rem;
 }
 
 .insight-media {
-  margin: 0.75rem 0;
+  margin: 0;
 }
 
 .insight-media img,
@@ -655,7 +753,7 @@
 
 .insight-card .insight-media img,
 .insight-card .insight-media video {
-  max-height: 16rem;
+  max-height: 14rem;
 }
 
 .insight-media audio {
@@ -685,7 +783,19 @@
   font-variant-numeric: tabular-nums;
 }
 
-.insight-like,
+.insight-like {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.insight-like[aria-pressed="true"] {
+  color: #224b8d;
+}
+
 .insight-form button {
   font: inherit;
   color: #224b8d;
@@ -696,20 +806,20 @@
   cursor: pointer;
 }
 
-.insight-like[aria-pressed="true"] {
-  color: #fff;
-  background: #224b8d;
-  border-color: #224b8d;
+.insight-thread {
+  margin-top: 0.75rem;
+}
+
+.insight-thread summary {
+  color: #224b8d;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .insight-like:disabled,
 .insight-form[data-busy="true"] button {
   cursor: wait;
   opacity: 0.7;
-}
-
-.insight-engage h3 {
-  margin-top: 1rem;
 }
 
 .insight-comments li {
@@ -755,10 +865,6 @@
   border-radius: 4px;
   color: #494e52;
   font: inherit;
-}
-
-.insight-section-label {
-  margin-top: 1.4rem;
 }
 
 .footer_copyright .footer-mark {
@@ -816,11 +922,13 @@
     grid-template-columns: 1fr;
   }
 
-  .insights-toc {
+  .insights-toc,
+  .insights-toc:not([open]) {
     position: static;
+    width: auto;
   }
 
-  .insight-card-head {
-    display: block;
+  .insight-card {
+    grid-template-columns: 1fr;
   }
 }
