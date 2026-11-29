@@ -1,0 +1,18 @@
+{% for media in post.media %}
+<figure class="insight-media">
+  {% if media.kind == "image" %}
+  <img src="{% if media.src contains '://' %}{{ media.src }}{% else %}{{ media.src | relative_url }}{% endif %}" alt="{{ media.alt | default: '' | escape }}"{% if media.width %} width="{{ media.width }}"{% endif %}{% if media.height %} height="{{ media.height }}"{% endif %}>
+  {% elsif media.kind == "audio" %}
+  <audio controls preload="metadata" src="{% if media.src contains '://' %}{{ media.src }}{% else %}{{ media.src | relative_url }}{% endif %}">{{ media.label | default: "Audio" | escape }}</audio>
+  {% elsif media.kind == "video" %}
+    {% if media.embed %}
+  <iframe class="insight-embed" src="{{ media.embed }}" title="{{ media.label | default: post.title | escape }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    {% else %}
+  <video controls playsinline preload="metadata"{% if media.poster %} poster="{% if media.poster contains '://' %}{{ media.poster }}{% else %}{{ media.poster | relative_url }}{% endif %}"{% endif %} src="{% if media.src contains '://' %}{{ media.src }}{% else %}{{ media.src | relative_url }}{% endif %}">{{ media.label | default: "Video" | escape }}</video>
+    {% endif %}
+  {% endif %}
+  {% if media.caption %}
+  <figcaption>{{ media.caption }}</figcaption>
+  {% endif %}
+</figure>
+{% endfor %}
