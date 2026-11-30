@@ -1,10 +1,11 @@
 # Add a note by inserting an item at the top of posts.
 # slug: lowercase letters, numbers, and hyphens. The note opens at /insights/slug/
-# Copy _pages/insight-sample-media-markup.md, then set its permalink and slug to match.
+# Copy _pages/insight-coordination-before-more-agents.md, then set its permalink and slug to match.
 # date: YYYY-MM-DD. This is the publish time shown on the card.
 # summary: two sentences shown under the title on the card.
 # body: the paragraphs on the note's own page, used when prose is omitted.
-# prose: a headed note. Each item is a heading, a lede, or a paragraph.
+# prose: a headed note. Each item is a heading, a lede, a paragraph, media, or a reference.
+# media renders this note's media at that point. A reference is a linked card: title, summary, and url.
 # A lede or paragraph sets n, the index used when a reader annotates that passage.
 # sample: true marks a markup demonstration. Leave it off for a real note.
 # media.kind: image, audio, or video
@@ -20,6 +21,12 @@ posts:
       - type: lede
         n: 0
         text: "Michael Ryan’s lecture in Stanford’s CS329Z course, recorded on 19 October 2026, and Anthropic’s article “Building multi-agent systems: When and how to use them,” written by Cara Phillips, ask the same question. A team of agents is several models, each with its own context, pointed at one task. Both say to keep a single agent until a constraint you can name makes the extra context, tokens, and failure points worth paying. They do not draw the split in the same place, and they do not describe the same failure."
+      - type: media
+      - type: reference
+        kicker: "Article"
+        title: "Building multi-agent systems: When and how to use them"
+        summary: "Anthropic’s account of when several agents beat one, and of when they do not. It splits the work by the context a task needs, not by the job title of the agent."
+        url: "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them"
       - type: heading
         text: "When more agents help"
       - type: p
@@ -75,31 +82,3 @@ posts:
         embed: https://www.youtube-nocookie.com/embed/TlX_ft_PQIM
         label: "Multi-Agent Systems: When More Agents Help or Hurt, Stanford CS329Z Lecture 8"
         caption: "Michael Ryan, Stanford CS329Z, “Multi-Agent Systems: When More Agents Help or Hurt.” Recorded 19 October 2026. Posted by Stanford Online on 16 November 2026."
-  - slug: sample-media-markup
-    title: "Sample entry (delete me)"
-    date: "2026-11-29"
-    sample: true
-    summary: "Markup demonstration only. This entry is not a view held by Zhongjiang Yao."
-    body:
-      - "This sample shows an image, an audio clip, a video file, and one embed address."
-      - "Delete this entry when it is no longer needed."
-    media:
-      - kind: image
-        src: /images/insights/sample-still.png
-        alt: "Sample graphic with the word SAMPLE on a blue field"
-        width: 960
-        height: 540
-        caption: "Sample image file."
-      - kind: audio
-        src: /audio/insights/sample-tone.wav
-        label: "Sample tone"
-        caption: "Sample audio file."
-      - kind: video
-        src: /video/insights/sample-bars.mp4
-        label: "Sample video file"
-        poster: /images/insights/sample-still.png
-        caption: "Sample video file."
-      - kind: video
-        embed: https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ
-        label: "Sample embed of Big Buck Bunny"
-        caption: "Sample embed address. The player loads a public film so the embed markup can be checked. It is not a statement by Zhongjiang Yao."

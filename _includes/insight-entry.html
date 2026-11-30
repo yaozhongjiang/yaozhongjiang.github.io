@@ -37,11 +37,21 @@
       <div class="insight-body">
         <div class="insight-prose" data-insight-body>
           {% if entry.prose %}
+            {% assign media_blocks = entry.prose | where: "type", "media" %}
             {% for block in entry.prose %}
               {% if block.type == "heading" %}
           <h2>{{ block.text }}</h2>
               {% elsif block.type == "lede" %}
           <p class="insight-lede" data-paragraph="{{ block.n }}">{{ block.text }}</p>
+              {% elsif block.type == "media" %}
+          {% assign post = entry %}
+          {% include insight-media.html %}
+              {% elsif block.type == "reference" %}
+          <a class="insight-ref" href="{{ block.url }}" target="_blank" rel="noopener noreferrer">
+            <span class="insight-ref-kicker">{{ block.kicker | default: "Article" }}</span>
+            <span class="insight-ref-title">{{ block.title }}</span>
+            <span class="insight-ref-summary">{{ block.summary }}</span>
+          </a>
               {% else %}
           <p data-paragraph="{{ block.n }}">{{ block.text }}</p>
               {% endif %}
@@ -52,8 +62,10 @@
             {% endfor %}
           {% endif %}
         </div>
+        {% unless media_blocks.size > 0 %}
         {% assign post = entry %}
         {% include insight-media.html %}
+        {% endunless %}
       </div>
       <aside class="insight-notes" aria-label="Notes on this page">
         <h2>Notes</h2>
