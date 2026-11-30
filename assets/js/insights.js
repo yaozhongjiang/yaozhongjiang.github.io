@@ -70,6 +70,26 @@
     };
   }
 
+  function utcDay(time) {
+    return new Date(time).toISOString().slice(0, 10);
+  }
+
+  function shapeDays(source) {
+    var days = {};
+    var raw = source && source.days;
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return days;
+    var cutoff = utcDay(Date.now() - 120 * 24 * 60 * 60 * 1000);
+    Object.keys(raw).forEach(function (key) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || key < cutoff) return;
+      var item = raw[key] || {};
+      days[key] = {
+        views: Math.max(0, Math.floor(Number(item.views) || 0)),
+        likes: Math.max(0, Math.floor(Number(item.likes) || 0))
+      };
+    });
+    return days;
+  }
+
   function shapePost(source) {
     var comments = (Array.isArray(source && source.comments) ? source.comments : []).filter(validComment).map(shapeComment).filter(function (comment) {
       return comment.name && comment.text;
@@ -81,7 +101,8 @@
       views: Math.max(0, Math.floor(Number(source && source.views) || 0)),
       likes: Math.max(0, Math.floor(Number(source && source.likes) || 0)),
       comments: comments,
-      annotations: annotations
+      annotations: annotations,
+      days: shapeDays(source)
     };
   }
 
@@ -96,7 +117,29 @@
     post.likes = shaped.likes;
     post.comments = shaped.comments;
     post.annotations = shaped.annotations;
+    post.days = shaped.days;
     return post;
+  }
+
+  function bumpDay(post, field, delta) {
+    var key = utcDay(Date.now());
+    if (!post.days[key]) post.days[key] = { views: 0, likes: 0 };
+    post.days[key][field] = Math.max(0, post.days[key][field] + delta);
+  }
+
+  function inLastMonth(iso) {
+    var time = Date.parse(iso);
+    if (isNaN(time)) return false;
+    var start = Date.now() - 30 * 24 * 60 * 60 * 1000;
+    return time >= start && time <= Date.now() + 120000;
+  }
+
+  function dayInWindow(key) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return false;
+    var start = Date.now() - 30 * 24 * 60 * 60 * 1000;
+    var dayStart = Date.parse(key + "T00:00:00Z");
+    if (isNaN(dayStart)) return false;
+    return dayStart + 24 * 60 * 60 * 1000 > start && dayStart <= Date.now();
   }
 
   function readPost(doc, slug) {
@@ -269,8 +312,11 @@
         like.className = "insight-comment-like";
         like.setAttribute("data-comment-like", comment.id);
         like.setAttribute("aria-pressed", liked[comment.id] ? "true" : "false");
-        like.setAttribute("aria-label", liked[comment.id] ? "Remove like from comment" : "Like comment");
-        like.textContent = String(comment.likes) + (comment.likes === 1 ? " like" : " likes");
+        like.setAttribute("aria-label", (liked[comment.id] ? "Remove like from comment, " : "Like comment, ") + comment.likes + (comment.likes === 1 ? " like" : " likes"));
+        like.appendChild(heartIcon());
+        var likeCount = document.createElement("span");
+        likeCount.textContent = String(comment.likes);
+        like.appendChild(likeCount);
         var reply = document.createElement("button");
         reply.type = "button";
         reply.className = "insight-reply";
@@ -280,7 +326,11 @@
         actions.appendChild(reply);
       } else {
         var count = document.createElement("span");
-        count.textContent = String(comment.likes) + (comment.likes === 1 ? " like" : " likes");
+        count.className = "insight-heart-count";
+        count.appendChild(heartIcon());
+        var countValue = document.createElement("span");
+        countValue.textContent = String(comment.likes);
+        count.appendChild(countValue);
         actions.appendChild(count);
       }
       item.appendChild(actions);
@@ -391,6 +441,157 @@
     return readBag(localStorage, LIKED_KEY);
   }
 
+  function heartIcon() {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "insight-icon");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z");
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function computeCuts(doc) {
+    var rows = slugs().map(function (slug) {
+      var post = readPost(doc, slug);
+      var monthLikes = 0;
+      var monthViews = 0;
+      Object.keys(post.days).forEach(function (key) {
+        if (!dayInWindow(key)) return;
+        monthLikes += post.days[key].likes;
+        monthViews += post.days[key].views;
+      });
+      var monthComments = 0;
+      post.comments.forEach(function (comment) {
+        if (inLastMonth(comment.created)) monthComments += 1;
+      });
+      var card = document.querySelector('.insight-cards > [data-insight="' + slug + '"]');
+      var order = card ? Number(card.getAttribute("data-order")) : 0;
+      return {
+        likes: post.likes,
+        comments: post.comments.length,
+        views: post.views,
+        monthLikes: monthLikes,
+        monthComments: monthComments,
+        monthViews: monthViews,
+        heat: post.likes + post.comments.length,
+        order: isFinite(order) ? order : 0
+      };
+    });
+    function total(list, pick) {
+      return list.reduce(function (sum, row) {
+        var item = pick(row);
+        return {
+          likes: sum.likes + item.likes,
+          comments: sum.comments + item.comments,
+          views: sum.views + item.views
+        };
+      }, { likes: 0, comments: 0, views: 0 });
+    }
+    var ranked = rows.slice().sort(function (a, b) {
+      if (b.heat !== a.heat) return b.heat - a.heat;
+      if (b.views !== a.views) return b.views - a.views;
+      return a.order - b.order;
+    });
+    return {
+      overall: total(rows, function (row) { return row; }),
+      month: total(rows, function (row) {
+        return { likes: row.monthLikes, comments: row.monthComments, views: row.monthViews };
+      }),
+      top: total(ranked.slice(0, 3), function (row) { return row; })
+    };
+  }
+
+  function drawChart(doc) {
+    var host = document.querySelector("[data-insight-chart]");
+    if (!host) return;
+    var cuts = computeCuts(doc);
+    var metrics = [
+      { key: "likes", label: "Likes", color: "#c23b3b" },
+      { key: "comments", label: "Comments", color: "#224b8d" },
+      { key: "views", label: "Views", color: "#1f7a4d" }
+    ];
+    var groups = [
+      { key: "overall", label: "Overall" },
+      { key: "month", label: "Last month" },
+      { key: "top", label: "Top 3" }
+    ];
+    var max = 0;
+    groups.forEach(function (group) {
+      metrics.forEach(function (metric) {
+        max = Math.max(max, cuts[group.key][metric.key]);
+      });
+    });
+    host.textContent = "";
+    var bars = document.createElement("div");
+    bars.className = "insight-bars";
+    groups.forEach(function (group) {
+      var block = document.createElement("div");
+      block.className = "insight-bar-group";
+      var set = document.createElement("div");
+      set.className = "insight-bar-set";
+      metrics.forEach(function (metric) {
+        var value = cuts[group.key][metric.key];
+        var slot = document.createElement("div");
+        slot.className = "insight-bar-slot";
+        var number = document.createElement("span");
+        number.className = "insight-bar-value";
+        number.textContent = String(value);
+        var bar = document.createElement("span");
+        bar.className = "insight-bar";
+        var pct = max > 0 ? value / max * 78 : 0;
+        if (value > 0) pct = Math.max(pct, 4);
+        bar.style.flexBasis = pct + "%";
+        bar.style.background = metric.color;
+        slot.appendChild(number);
+        slot.appendChild(bar);
+        set.appendChild(slot);
+      });
+      var name = document.createElement("div");
+      name.className = "insight-bar-name";
+      name.textContent = group.label;
+      block.appendChild(set);
+      block.appendChild(name);
+      bars.appendChild(block);
+    });
+    var legend = document.createElement("ul");
+    legend.className = "insight-legend";
+    metrics.forEach(function (metric) {
+      var item = document.createElement("li");
+      var swatch = document.createElement("span");
+      swatch.className = "insight-swatch";
+      swatch.style.background = metric.color;
+      item.appendChild(swatch);
+      item.appendChild(document.createTextNode(metric.label));
+      legend.appendChild(item);
+    });
+    host.appendChild(bars);
+    host.appendChild(legend);
+    groups.forEach(function (group) {
+      metrics.forEach(function (metric) {
+        document.querySelectorAll('[data-cut="' + group.key + '"][data-metric="' + metric.key + '"]').forEach(function (cell) {
+          cell.textContent = String(cuts[group.key][metric.key]);
+        });
+      });
+    });
+  }
+
+  function paintViews() {
+    var viewed = readBag(sessionStorage, VIEWED_KEY);
+    document.querySelectorAll("[data-insight-views]").forEach(function (node) {
+      var slug = node.getAttribute("data-insight-views") || "";
+      var seen = !!viewed[slug];
+      node.classList.toggle("is-counted", seen);
+      var field = node.querySelector('[data-field="views"]');
+      var value = field ? field.textContent : "";
+      if (value && value !== "…" && value !== "—") {
+        node.setAttribute("aria-label", value + (value === "1" ? " view" : " views"));
+      }
+    });
+  }
+
   var lastDoc = emptyDoc();
   var activeSort = "";
 
@@ -439,7 +640,7 @@
     var parents = [
       document.querySelector(".insight-cards"),
       document.querySelector(".insights-toc ol"),
-      document.querySelector(".insight-dash tbody"),
+      document.querySelector(".insight-note-table tbody"),
       document.querySelector(".insight-dash-comments")
     ];
     ranked.forEach(function (item) {
@@ -473,9 +674,11 @@
       document.querySelectorAll('[data-insight-like="' + slug + '"]').forEach(function (button) {
         var on = !!likes[slug];
         button.setAttribute("aria-pressed", on ? "true" : "false");
-        button.setAttribute("aria-label", on ? "Remove like" : "Like");
+        button.setAttribute("aria-label", (on ? "Remove like, " : "Like, ") + post.likes + (post.likes === 1 ? " like" : " likes"));
       });
     });
+    drawChart(lastDoc);
+    paintViews();
     applyOrder();
   }
 
@@ -518,6 +721,7 @@
         var check = tag(next);
         var post = ensure(next, slug);
         post.likes = Math.max(0, post.likes + delta);
+        bumpDay(post, "likes", delta);
         return check;
       });
     }).then(function (doc) {
@@ -587,7 +791,9 @@
           if (!doc) return null;
           return update(function (next) {
             var check = tag(next);
-            ensure(next, slug).views += 1;
+            var post = ensure(next, slug);
+            post.views += 1;
+            bumpDay(post, "views", 1);
             return check;
           });
         }).then(function (doc) {
@@ -597,6 +803,7 @@
         }).catch(function () {
           delete viewed[slug];
           writeBag(sessionStorage, VIEWED_KEY, viewed);
+          paintViews();
           watcher.observe(entry.target);
         });
       });
