@@ -4,8 +4,9 @@
 # date: YYYY-MM-DD. This is the publish time shown on the card.
 # summary: two sentences shown under the title on the card.
 # body: the paragraphs on the note's own page, used when prose is omitted.
-# prose: a headed note. Each item is a heading, a lede, a paragraph, media, or a reference.
+# prose: a headed note. Each item is a heading, a lede, a paragraph, media, a reference, or a figure.
 # media renders this note's media at that point. A reference is a linked card: title, summary, and url.
+# A figure is an image in the body: src, alt, and an optional caption.
 # A lede or paragraph sets n, the index used when a reader annotates that passage.
 # sample: true marks a markup demonstration. Leave it off for a real note.
 # media.kind: image, audio, or video
@@ -20,13 +21,16 @@ posts:
     prose:
       - type: lede
         n: 0
-        text: "Michael Ryan’s lecture in Stanford’s CS329Z course, recorded on 19 October 2026, and Anthropic’s article “Building multi-agent systems: When and how to use them,” written by Cara Phillips, ask the same question. A team of agents is several models, each with its own context, pointed at one task. Both say to keep a single agent until a constraint you can name makes the extra context, tokens, and failure points worth paying. They do not draw the split in the same place, and they do not describe the same failure."
-      - type: media
+        text: "Michael Ryan’s lecture in Stanford’s CS329Z course, recorded on 19 October 2026, and Anthropic’s article “Building multi-agent systems: When and how to use them,” written by Cara Phillips, ask the same question."
       - type: reference
         kicker: "Article"
         title: "Building multi-agent systems: When and how to use them"
         summary: "Anthropic’s account of when several agents beat one, and of when they do not. It splits the work by the context a task needs, not by the job title of the agent."
         url: "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them"
+      - type: lede
+        n: 15
+        text: "A team of agents is several models, each with its own context, pointed at one task. Both say to keep a single agent until a constraint you can name makes the extra context, tokens, and failure points worth paying. They do not draw the split in the same place, and they do not describe the same failure."
+      - type: media
       - type: heading
         text: "When more agents help"
       - type: p
@@ -77,6 +81,10 @@ posts:
       - type: p
         n: 14
         text: "Add an agent only for a context boundary you can name, and keep the single agent as the measurement. The boundary is one of the three both sources recognize. A window is filling with the wrong material, a search will not fit in one window, or a toolset and a prompt cannot be one persona. Draw the cut the way the article draws it, by the context the work requires, not by the job title. Judge it the way the lecture judges it, by whether the extra agent beats the single agent on the goal you set, in quality and in cost. A diagram with more boxes is not that measurement. The article tells you how to avoid a telephone game. The lecture tells you that some teams still lose, including on tasks that looked parallel, and that a crowd can agree too quickly or turn on itself. Neither source closes the other’s gap."
+      - type: figure
+        src: /images/insights/coordination-claim.png
+        alt: "One agent, then add an agent only for a context boundary you can name, then measure that agent against the one agent."
+        caption: "The claim of this note."
     media:
       - kind: video
         embed: https://www.youtube-nocookie.com/embed/TlX_ft_PQIM
