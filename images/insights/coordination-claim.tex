@@ -1,29 +1,66 @@
 \documentclass{article}
-\usepackage[margin=1.4mm,paperwidth=11.8cm,paperheight=5.05cm]{geometry}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta}
+\usepackage[margin=4mm,paperwidth=24cm,paperheight=16cm]{geometry}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \pagestyle{empty}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{pos}{HTML}{315E8C}
+\definecolor{neg}{HTML}{9C4A32}
+\definecolor{pane}{HTML}{F5F6F7}
+\definecolor{added}{HTML}{E4EEF6}
 \begin{document}
-\begin{tikzpicture}[x=1mm,y=1mm]
-  \tikzset{
-    rule/.style={draw=black,line width=0.45pt},
-    arr/.style={draw=black,line width=0.45pt,-{Stealth[length=1.55mm,width=1.15mm]}},
-    rom/.style={inner sep=0pt,text=black,font=\rmfamily}
-  }
-  \node[rom,font=\small] at (27,43.2) {(a) One agent};
-  \draw[rule] (8,17.5) rectangle (46,38.5);
-  \node[rom,font=\footnotesize,align=center] at (27,28) {one context};
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={text=ink,inner sep=0pt,font=\rmfamily}]
+  % (a) and (b) share the full measure. The axis of (c) is inset by its labels and meets the same right edge.
+  \node[font=\bfseries\small,anchor=west] at (0,10.05) {(a)};
+  \node[font=\small,anchor=west] at (0.7,10.05) {One agent};
+  \draw[draw=ink,line width=0.75pt,fill=pane] (0,7.05) rectangle (7.15,9.62);
+  \node[font=\small] at (3.575,8.33) {one context};
 
-  \node[rom,font=\small] at (86,43.2) {(b) Named context boundary};
-  \draw[rule] (58,17.5) rectangle (114,38.5);
-  \draw[rule] (86,17.5) -- (86,38.5);
-  \node[rom,font=\footnotesize] at (72,28) {the task};
-  \node[rom,font=\footnotesize,align=center] at (100,28) {one added\\[-0.4pt]agent};
+  \node[font=\bfseries\small,anchor=west] at (7.7,10.05) {(b)};
+  \node[font=\small,anchor=west] at (8.4,10.05) {Named context boundary};
+  \draw[draw=ink,line width=0.75pt,fill=pane] (7.7,7.05) rectangle (11.45,9.62);
+  \draw[draw=ink,line width=0.75pt,fill=added] (11.45,7.05) rectangle (15.45,9.62);
+  \draw[draw=ink,line width=0.75pt] (11.45,7.05) -- (11.45,9.62);
+  \node[font=\small] at (9.575,8.33) {the task};
+  \node[font=\small,align=center] at (13.45,8.33) {one added\\[-0.4pt]agent};
 
-  \draw[rule] (8,1.5) rectangle (114,11.5);
-  \node[rom,font=\footnotesize] at (61,6.5) {measure against the one agent};
+  \node[font=\bfseries\small,anchor=west] at (0,6.38) {(c)};
+  \node[font=\small,anchor=west] at (0.7,6.38) {Change versus one agent};
 
-  \draw[arr] (27,17.5) -- (27,11.5);
-  \draw[arr] (86,17.5) -- (86,11.5);
+  \begin{axis}[
+    at={(4.2,0.08)},
+    anchor=south west,
+    width=11.15cm,
+    height=5.35cm,
+    scale only axis,
+    xbar,
+    xmin=-108,
+    xmax=108,
+    axis line style={ink,line width=0.55pt},
+    tick style={ink,line width=0.45pt},
+    tick label style={font=\small\rmfamily,text=ink},
+    label style={font=\small\rmfamily,text=ink},
+    xlabel={Relative change versus a single agent (\%)},
+    ytick={1,2},
+    yticklabels={{Sequential planning},{Decomposable\\financial reasoning}},
+    y tick label style={align=right,text width=3.85cm,font=\small\rmfamily,text=ink,inner sep=1pt},
+    xtick={-80,-40,0,40,80},
+    axis x line*=bottom,
+    axis y line*=left,
+    tick align=outside,
+    clip=false,
+    bar width=15pt,
+    enlarge y limits=0.55,
+    every axis plot/.append style={draw=none},
+  ]
+    \addplot[fill=neg] coordinates {(-70,1)};
+    \addplot[fill=pos] coordinates {(80.8,2)};
+    \draw[ink,line width=0.45pt] (axis cs:0,0.48) -- (axis cs:0,2.52);
+    \node[font=\small\rmfamily,anchor=east] at (axis cs:-73,1) {$-70.0$};
+    \node[font=\small\rmfamily,anchor=west] at (axis cs:83.6,2) {$+80.8$};
+    \node[font=\footnotesize\rmfamily,anchor=north east] at (axis cs:104,2.62) {Kim et al., 2025};
+  \end{axis}
 \end{tikzpicture}
 \end{document}

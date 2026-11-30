@@ -13,6 +13,7 @@
         {{ entry.title }}
         {% if entry.sample %}<span class="insight-kicker">Sample</span>{% endif %}
       </h1>
+      {% if entry.dek %}<p class="insight-dek">{{ entry.dek }}</p>{% endif %}
       {% if entry.sample %}
       <p class="insight-sample">Sample markup only. This entry is not a view held by Zhongjiang Yao.</p>
       {% else %}
@@ -40,7 +41,16 @@
             {% assign media_blocks = entry.prose | where: "type", "media" %}
             {% for block in entry.prose %}
               {% if block.type == "heading" %}
-          <h2>{{ block.text }}</h2>
+          <h2>{% if block.num %}<span class="insight-secnum">{{ block.num }}</span>{% endif %}{{ block.text }}</h2>
+              {% elsif block.type == "tldr" %}
+          <aside class="insight-tldr">
+            <p class="insight-tldr-label">TL;DR</p>
+            <ul>
+              {% for item in block.items %}
+              <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </aside>
               {% elsif block.type == "lede" %}
           <p class="insight-lede" data-paragraph="{{ block.n }}">{{ block.text }}</p>
               {% elsif block.type == "media" %}
@@ -53,9 +63,11 @@
             <span class="insight-ref-summary">{{ block.summary }}</span>
           </a>
               {% elsif block.type == "figure" %}
-          <figure class="insight-figure">
+          <figure class="insight-figure"{% if block.num %} id="fig-{{ block.num }}"{% endif %}>
             <img src="{{ block.src | relative_url }}" alt="{{ block.alt | escape }}">
-            {% if block.caption %}<figcaption>{{ block.caption }}</figcaption>{% endif %}
+            {% if block.lead or block.caption %}
+            <figcaption>{% if block.num %}<span class="insight-fignum">Figure {{ block.num }}:</span> {% endif %}{% if block.lead %}<strong>{{ block.lead }}</strong> {% endif %}{{ block.caption }}</figcaption>
+            {% endif %}
           </figure>
               {% elsif block.type == "claim" %}
           <div class="insight-claim">
@@ -68,7 +80,7 @@
               {% elsif block.type == "refs" %}
           <ol class="insight-reflist">
             {% for item in block.items %}
-            <li>{% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.text }}</a>{% else %}{{ item.text }}{% endif %}</li>
+            <li{% if item.id %} id="{{ item.id }}"{% endif %}>{{ item.text }}{% if item.url %} <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.url | replace: '/', '/<wbr>' }}</a>{% endif %}</li>
             {% endfor %}
           </ol>
               {% else %}

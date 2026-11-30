@@ -4,7 +4,7 @@
 # date: YYYY-MM-DD. This is the publish time shown on the card.
 # summary: two sentences shown under the title on the card.
 # body: the paragraphs on the note's own page, used when prose is omitted.
-# prose: a headed note. Each item is a heading, a lede, a paragraph, media, a reference, a claim, or a figure.
+# prose: a headed note. Each item is a heading, a paragraph, a TL;DR, media, a reference, a figure, or a reference list.
 # media renders this note's media at that point. A reference is a linked card: title, summary, and url.
 # A claim sets one sentence beside a figure: text, src, alt, and an optional caption.
 # refs is a short list. Each item has text and an optional url.
@@ -19,45 +19,105 @@ posts:
   - slug: coordination-before-more-agents
     title: "More agents help only when coordination pays"
     date: "2026-11-30"
-    summary: "A Stanford lecture and an Anthropic article agree to add an agent only for a context boundary you can name, and to measure it against one. Papers the lecture assigns show that measurement running both ways."
+    summary: "Add a second agent only for a context boundary you can name, and measure it against one agent. The published comparisons run from a large gain on work that splits to a large loss on work that does not."
+    dek: "Add a second agent only for a context boundary you can name, and measure it against one agent."
     prose:
-      - type: lede
-        n: 0
-        text: "Michael Ryan’s lecture in Stanford’s CS329Z course, recorded on 19 October 2026, and Anthropic’s article “Building multi-agent systems: When and how to use them,” written by Cara Phillips, ask the same question."
+      - type: tldr
+        items:
+          - "Name the boundary before you add the agent. It has to own a context the first agent should not hold."
+          - "Against one agent, the measured change runs from +80.8% on decomposable financial reasoning to −70% on sequential planning <a class='insight-cite' href='#ref-1'>[1]</a>."
+          - "On collaborative coding, two agents have a success rate 30% lower than one agent given both tasks <a class='insight-cite' href='#ref-2'>[2]</a>."
+      - type: heading
+        num: "1"
+        text: "The question"
+      - type: p
+        n: 1
+        text: "Michael Ryan’s lecture in Stanford’s CS329Z, recorded on 19 October 2026 <a class='insight-cite' href='#ref-3'>[3]</a>, and Anthropic’s article “Building multi-agent systems: When and how to use them,” written by Cara Phillips <a class='insight-cite' href='#ref-4'>[4]</a>, ask when a second model context is worth paying for."
       - type: reference
         kicker: "Article"
         title: "Building multi-agent systems: When and how to use them"
-        summary: "Anthropic’s account of when several agents beat one, and of when they do not. It splits the work by the context a task needs, not by the job title of the agent."
+        summary: "Anthropic’s account of when a second context beats one agent, and when it does not. The cut is the context the work needs, not the job title."
         url: "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them"
-      - type: lede
-        n: 1
-        text: "A team of agents is several models, each with its own context, pointed at one task. Both keep a single agent until a constraint you can name is worth the extra context, tokens, and failure points."
-      - type: media
       - type: p
         n: 2
-        text: "Phillips adds an agent only where a context can be separated from the rest of the task. A window is filling with material the next step does not need, a search will not fit in one window, or a toolset and a prompt cannot be one persona. She draws the cut by that boundary, not by a job title. The agent that holds a feature holds its tests, because the reasons for the code are already in its window. A verifier is a second agent only when it can check the artifact without the history of the build."
+        text: "A team of agents is several model instances, each with its own context, on one task <a class='insight-cite' href='#ref-4'>[4]</a>. A single agent can already call tools and keep one window. The system changes only when a second window beats that agent on the goal you set, after the extra tokens and the handoff <a class='insight-cite' href='#ref-3'>[3]</a>, <a class='insight-cite' href='#ref-4'>[4]</a>."
+      - type: media
+      - type: heading
+        num: "2"
+        text: "What the evidence shows"
       - type: p
         n: 3
-        text: "Ryan’s half is the measurement. Kim et al. (2025) set a single agent beside four multi-agent arrangements on the same tasks. Coordination paid less once that single agent was already strong, and the change from its baseline ran from a gain of 80.8 percent on decomposable financial reasoning to a loss of 70 percent on sequential planning. Khatua et al. (2026) gave two coding agents features that could be built apart, and the pair still had a success rate 30 percent lower than one agent given both tasks. Cemri et al. (2025) sort the misses into system design, agents that fall out of alignment, and task verification. Phillips’s count of the cost is the same warning in tokens. A multi-agent run typically used three to ten times as many tokens as one agent on the equivalent task, from copied context, coordination, and the handoff."
-      - type: claim
+        text: "Kim et al. compare one agent with four multi-agent arrangements, holding tools, prompts, and compute fixed, across 260 configurations, six benchmarks, and three model families <a class='insight-cite' href='#ref-1'>[1]</a>. Coordination returns less once the single agent is already strong. Tool-heavy tasks pick up overhead. Arrangements without centralized verification pass errors on more than those with it. Against the single-agent baseline, the change runs from +80.8% on decomposable financial reasoning to −70.0% on sequential planning <a class='insight-cite' href='#ref-1'>[1]</a>."
+      - type: p
         n: 4
-        text: "Add an agent only for a context boundary you can name, and measure it against one agent."
-        src: /images/insights/coordination-claim.png
-        alt: "Panel (a), one agent in one context. Panel (b), the task beside one added agent, divided at a named context boundary. Both are measured against the one agent."
-        caption: "One agent, and one added agent at a boundary you can name. Both are scored against the one agent."
+        text: "Khatua et al. assign two coding agents features that can be built separately, on more than 600 tasks across 12 libraries and four languages <a class='insight-cite' href='#ref-2'>[2]</a>. Working together, their success rate is 30% lower, on average, than one agent given both tasks. The failures they report are jammed messages, broken commitments, and wrong expectations about the other agent <a class='insight-cite' href='#ref-2'>[2]</a>."
       - type: p
         n: 5
-        text: "An addition that cannot be tied to one of those boundaries is a role. The comparisons above are the reason not to add it. When the boundary can be named, the one agent is the number the new agent has to beat."
+        text: "Cemri et al. annotate more than 1,600 traces from seven frameworks <a class='insight-cite' href='#ref-5'>[5]</a>. Fourteen failure modes fall into system design, inter-agent misalignment, and task verification. The taxonomy was built from 150 traces, and the annotators agreed at κ = 0.88 <a class='insight-cite' href='#ref-5'>[5]</a>."
+      - type: p
+        n: 6
+        text: "The sign is not a property of adding agents. It depends on whether the work has a boundary you can name, and the single agent is the measurement."
+      - type: figure
+        num: "1"
+        src: /images/insights/coordination-claim.png
+        alt: "Panel (a) is one agent in one context. Panel (b) splits the task from one added agent at a named context boundary. Panel (c) is a bar chart of relative change versus a single agent: plus 80.8 percent on decomposable financial reasoning and minus 70.0 percent on sequential planning, from Kim et al. 2025."
+        lead: "The sign of a second agent depends on the task, so one agent is the baseline."
+        caption: "(a) The task stays in one context. (b) A second agent is added only at a named context boundary. (c) Relative change versus a single agent on two tasks in Kim et al. <a class='insight-cite' href='#ref-1'>[1]</a>: +80.8% on decomposable financial reasoning and −70.0% on sequential planning. The two bars are not a pooled estimate across papers."
+      - type: heading
+        num: "3"
+        text: "When a second agent pays off"
+      - type: p
+        n: 7
+        text: "Phillips names three boundaries where a second context has earned its cost <a class='insight-cite' href='#ref-4'>[4]</a>. A window fills with material the next step does not need. In the support example, an order lookup can put more than 2,000 tokens in the window before the diagnosis, and a lookup agent can return the 50 to 100 tokens the main agent needs. She reserves that split for a subtask of more than 1,000 tokens, most of them irrelevant, with a clear extraction criterion <a class='insight-cite' href='#ref-4'>[4]</a>."
+      - type: p
+        n: 8
+        text: "A lead agent can split a question into facets and search them at once <a class='insight-cite' href='#ref-4'>[4]</a>. The benefit claimed there is coverage. Parallelism can beat doing every facet in sequence, and the system still often takes longer than one agent, because the total work has grown. The same testing put the token bill at 3 to 10 times that of one agent on the equivalent task <a class='insight-cite' href='#ref-4'>[4]</a>."
+      - type: p
+        n: 9
+        text: "An agent with often 20 or more tools chooses badly, and tools from unrelated domains get confused <a class='insight-cite' href='#ref-4'>[4]</a>. Three platforms with 10 to 15 endpoints each become one agent with 40 or more tools. Before that split, the article tries a tool search that loads definitions on demand, which it says can cut token use by up to 85% <a class='insight-cite' href='#ref-4'>[4]</a>. It also notes that compaction is already weakening a full window as a reason to add an agent <a class='insight-cite' href='#ref-4'>[4]</a>."
+      - type: p
+        n: 10
+        text: "The cut is the context, not the job title <a class='insight-cite' href='#ref-4'>[4]</a>. The agent that holds a feature should hold its tests, because the reasons are already in its window. Split by role, a planner, an implementer, a tester, and a reviewer spent more tokens coordinating than working <a class='insight-cite' href='#ref-4'>[4]</a>. Hong et al. encode that other cut: roles on a software assembly line, with procedures between them <a class='insight-cite' href='#ref-6'>[6]</a>. Du et al. are closer to a boundary that can be named. Each instance keeps its own reasoning, and the instances debate. They report gains on mathematical and strategic reasoning, and fewer fallacious answers <a class='insight-cite' href='#ref-7'>[7]</a>."
+      - type: p
+        n: 11
+        text: "A verifier is a second agent that fits the rule. It receives the artifact, the success criteria, and the tools to check them, not the history of the build <a class='insight-cite' href='#ref-4'>[4]</a>. The failure Phillips describes is an early stop: one or two tests pass, and the verifier declares success <a class='insight-cite' href='#ref-4'>[4]</a>. Cemri et al. list task verification as one of the three places these systems fail <a class='insight-cite' href='#ref-5'>[5]</a>."
+      - type: heading
+        num: "4"
+        text: "How to measure it"
+      - type: p
+        n: 12
+        text: "Ryan’s procedure is the test <a class='insight-cite' href='#ref-3'>[3]</a>. Start from one agent. Add an agent only for a boundary you can name. Compare the two on the goal you set, in quality and in cost. Keep the one agent when the steps depend on each other, when the edits are tightly coupled, or when that agent already meets the bar for quality, cost, and latency <a class='insight-cite' href='#ref-3'>[3]</a>. Figure 1c is that comparison for two tasks. The cost side of the same test is the token bill, 3 to 10 times one agent in Phillips’s testing <a class='insight-cite' href='#ref-4'>[4]</a>."
+      - type: heading
+        num: "5"
+        text: "Takeaways"
+      - type: p
+        n: 13
+        text: "Name the boundary, or do not add the agent. When you can name it, one agent remains the baseline on quality and on cost. A role is not a boundary. A lookup, an independent search, or a check that does not need the history can be the second context <a class='insight-cite' href='#ref-4'>[4]</a>. Figure 1 is why the baseline is not optional."
       - type: heading
         text: "References"
       - type: refs
         items:
-          - text: "Kim, Y., et al. (2025). Towards a Science of Scaling Agent Systems. arXiv:2512.08296."
+          - id: ref-1
+            text: "Kim, Yubin, Ken Gu, Chanwoo Park, Chunjong Park, Samuel Schmidgall, A. Ali Heydari, Yao Yan, Zhihan Zhang, Yuchen Zhuang, Yun Liu, Mark Malhotra, Paul Pu Liang, Hae Won Park, Yuzhe Yang, Xuhai Xu, Yilun Du, Shwetak Patel, Tim Althoff, Daniel McDuff, and Xin Liu. 2025. Towards a Science of Scaling Agent Systems. arXiv:2512.08296."
             url: "https://arxiv.org/abs/2512.08296"
-          - text: "Cemri, M., et al. (2025). Why Do Multi-Agent LLM Systems Fail? Advances in Neural Information Processing Systems 38, Datasets and Benchmarks Track. arXiv:2503.13657."
-            url: "https://arxiv.org/abs/2503.13657"
-          - text: "Khatua, A., et al. (2026). CooperBench: Why Coding Agents Cannot be Your Teammates Yet. arXiv:2601.13295."
+          - id: ref-2
+            text: "Khatua, Arpandeep, Hao Zhu, Peter Tran, Arya Prabhudesai, Frederic Sadrieh, Johann K. Lieberwirth, Xinkai Yu, Yicheng Fu, Michael J. Ryan, Jiaxin Pei, and Diyi Yang. 2026. CooperBench: Why Coding Agents Cannot be Your Teammates Yet. arXiv:2601.13295."
             url: "https://arxiv.org/abs/2601.13295"
+          - id: ref-3
+            text: "Ryan, Michael. 2026. Multi-Agent Systems: When More Agents Help or Hurt. Stanford CS329Z, lecture 8. Recorded 19 October 2026."
+            url: "https://www.youtube.com/watch?v=TlX_ft_PQIM"
+          - id: ref-4
+            text: "Phillips, Cara. 2026. Building multi-agent systems: When and how to use them. Claude."
+            url: "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them"
+          - id: ref-5
+            text: "Cemri, Mert, Melissa Z. Pan, Shuyi Yang, Lakshya A. Agrawal, Bhavya Chopra, Rishabh Tiwari, Kurt Keutzer, Aditya Parameswaran, Dan Klein, Kannan Ramchandran, Matei Zaharia, Joseph E. Gonzalez, and Ion Stoica. 2025. Why Do Multi-Agent LLM Systems Fail? Advances in Neural Information Processing Systems 38, Datasets and Benchmarks Track. arXiv:2503.13657."
+            url: "https://arxiv.org/abs/2503.13657"
+          - id: ref-6
+            text: "Hong, Sirui, Mingchen Zhuge, Jiaqi Chen, Xiawu Zheng, Yuheng Cheng, Ceyao Zhang, Jinlin Wang, Zili Wang, Steven Ka Shing Yau, Zijuan Lin, Liyang Zhou, Chenyu Ran, Lingfeng Xiao, Chenglin Wu, and Jürgen Schmidhuber. 2023. MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework. arXiv:2308.00352."
+            url: "https://arxiv.org/abs/2308.00352"
+          - id: ref-7
+            text: "Du, Yilun, Shuang Li, Antonio Torralba, Joshua B. Tenenbaum, and Igor Mordatch. 2023. Improving Factuality and Reasoning in Language Models through Multiagent Debate. arXiv:2305.14325."
+            url: "https://arxiv.org/abs/2305.14325"
     media:
       - kind: video
         embed: https://www.youtube-nocookie.com/embed/TlX_ft_PQIM
