@@ -1,66 +1,123 @@
 \documentclass{article}
-\usepackage[margin=4mm,paperwidth=24cm,paperheight=16cm]{geometry}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
+\usepackage[margin=1.5mm,paperwidth=16.7cm,paperheight=13.4cm]{geometry}
+\usepackage{tikz}
 \pagestyle{empty}
-\hyphenpenalty=10000
-\exhyphenpenalty=10000
+\usetikzlibrary{arrows.meta}
 \definecolor{ink}{HTML}{1C1C1C}
-\definecolor{pos}{HTML}{315E8C}
-\definecolor{neg}{HTML}{9C4A32}
-\definecolor{pane}{HTML}{F5F6F7}
-\definecolor{added}{HTML}{E4EEF6}
+\definecolor{afill}{HTML}{E6F0F7}
+\definecolor{pane}{HTML}{F3F5F7}
+\definecolor{zeroline}{HTML}{C5CBD1}
+\definecolor{ind}{HTML}{D5E0EB}
+\definecolor{dec}{HTML}{8AADD0}
+\definecolor{cen}{HTML}{315E8C}
+\definecolor{hyb}{HTML}{1B3A5A}
 \begin{document}
-\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={text=ink,inner sep=0pt,font=\rmfamily}]
-  % (a) and (b) share the full measure. The axis of (c) is inset by its labels and meets the same right edge.
-  \node[font=\bfseries\small,anchor=west] at (0,10.05) {(a)};
-  \node[font=\small,anchor=west] at (0.7,10.05) {One agent};
-  \draw[draw=ink,line width=0.75pt,fill=pane] (0,7.05) rectangle (7.15,9.62);
-  \node[font=\small] at (3.575,8.33) {one context};
+\begin{tikzpicture}[x=1cm,y=1cm,
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\small}]
+  \tikzset{
+    stroke/.style={draw=ink,line width=0.6pt,rounded corners=1.4pt},
+    chip/.style={stroke,fill=white,minimum height=4.4mm,inner xsep=1.3mm},
+    agent/.style={stroke,fill=afill,minimum height=5.0mm,inner xsep=1.55mm},
+    arr/.style={-{Stealth[length=1.25mm,width=0.95mm]},ink,line width=0.6pt}
+  }
 
-  \node[font=\bfseries\small,anchor=west] at (7.7,10.05) {(b)};
-  \node[font=\small,anchor=west] at (8.4,10.05) {Named context boundary};
-  \draw[draw=ink,line width=0.75pt,fill=pane] (7.7,7.05) rectangle (11.45,9.62);
-  \draw[draw=ink,line width=0.75pt,fill=added] (11.45,7.05) rectangle (15.45,9.62);
-  \draw[draw=ink,line width=0.75pt] (11.45,7.05) -- (11.45,9.62);
-  \node[font=\small] at (9.575,8.33) {the task};
-  \node[font=\small,align=center] at (13.45,8.33) {one added\\[-0.4pt]agent};
+  % ---------- (a) ----------
+  \node[agent] (ag) at (3.55,9.55) {Agent};
+  \draw[arr] (ag.south) -- (3.55,9.08);
+  \draw[stroke,fill=pane] (0.20,7.15) rectangle (6.90,9.02);
+  \node[anchor=north west] at (0.38,8.86) {one context};
+  \node[chip] at (1.25,7.85) {plan};
+  \node[chip] at (2.70,7.85) {tools};
+  \node[chip] at (4.45,7.85) {retrieval};
+  \node[chip] at (6.05,7.85) {edits};
+  \node[anchor=north] at (3.55,6.95) {(a) One agent, one context};
 
-  \node[font=\bfseries\small,anchor=west] at (0,6.38) {(c)};
-  \node[font=\small,anchor=west] at (0.7,6.38) {Change versus one agent};
+  % ---------- (b) ----------
+  \node[agent] (orch) at (9.35,9.55) {Orchestrator};
+  \node[agent] (sub) at (14.15,9.55) {Subagent};
+  \draw[arr] (orch.south) -- (9.35,9.08);
+  \draw[arr] (sub.south) -- (14.15,9.08);
+  \draw[stroke,fill=pane] (8.00,7.15) rectangle (10.70,9.02);
+  \draw[stroke,fill=afill] (12.80,7.15) rectangle (15.50,9.02);
+  \node[chip] at (9.35,8.28) {task};
+  \node[chip] at (9.35,7.68) {state};
+  \node[chip] at (14.15,8.28) {tools};
+  \node[chip] at (14.15,7.68) {retrieval};
+  % Boundary in the gap. Labels sit off the dash.
+  \draw[ink,line width=0.6pt,dashed] (11.75,9.02) -- (11.75,8.72);
+  \draw[ink,line width=0.6pt,dashed] (11.75,7.48) -- (11.75,7.15);
+  \draw[arr] (10.70,8.48) -- (12.80,8.48);
+  \node[font=\footnotesize,anchor=south] at (11.75,8.56) {handoff};
+  \draw[arr] (12.80,7.85) -- (10.70,7.85);
+  \node[font=\footnotesize,anchor=south] at (11.75,7.93) {summary};
+  \node[anchor=north,align=center,text width=7.6cm] at (11.75,6.95)
+    {(b) Context boundary:\\[-1pt]separate tool or retrieval scope\\[-1pt]cost: handoff, copied context};
 
-  \begin{axis}[
-    at={(4.2,0.08)},
-    anchor=south west,
-    width=11.15cm,
-    height=5.35cm,
-    scale only axis,
-    xbar,
-    xmin=-108,
-    xmax=108,
-    axis line style={ink,line width=0.55pt},
-    tick style={ink,line width=0.45pt},
-    tick label style={font=\small\rmfamily,text=ink},
-    label style={font=\small\rmfamily,text=ink},
-    xlabel={Relative change versus a single agent (\%)},
-    ytick={1,2},
-    yticklabels={{Sequential planning},{Decomposable\\financial reasoning}},
-    y tick label style={align=right,text width=3.85cm,font=\small\rmfamily,text=ink,inner sep=1pt},
-    xtick={-80,-40,0,40,80},
-    axis x line*=bottom,
-    axis y line*=left,
-    tick align=outside,
-    clip=false,
-    bar width=15pt,
-    enlarge y limits=0.55,
-    every axis plot/.append style={draw=none},
-  ]
-    \addplot[fill=neg] coordinates {(-70,1)};
-    \addplot[fill=pos] coordinates {(80.8,2)};
-    \draw[ink,line width=0.45pt] (axis cs:0,0.48) -- (axis cs:0,2.52);
-    \node[font=\small\rmfamily,anchor=east] at (axis cs:-73,1) {$-70.0$};
-    \node[font=\small\rmfamily,anchor=west] at (axis cs:83.6,2) {$+80.8$};
-    \node[font=\footnotesize\rmfamily,anchor=north east] at (axis cs:104,2.62) {Kim et al., 2025};
-  \end{axis}
+  % Chart is shifted down so it clears the two-line (b) title.
+  \begin{scope}[yshift=-0.92cm]
+  % ---------- legend ----------
+  \node[stroke,fill=ind,minimum width=2.7mm,minimum height=2.1mm,inner sep=0pt] at (0.38,6.28) {};
+  \node[anchor=west] at (0.62,6.28) {Independent};
+  \node[stroke,fill=dec,minimum width=2.7mm,minimum height=2.1mm,inner sep=0pt] at (3.15,6.28) {};
+  \node[anchor=west] at (3.39,6.28) {Decentralized};
+  \node[stroke,fill=cen,minimum width=2.7mm,minimum height=2.1mm,inner sep=0pt] at (6.55,6.28) {};
+  \node[anchor=west] at (6.79,6.28) {Centralized};
+  \node[stroke,fill=hyb,minimum width=2.7mm,minimum height=2.1mm,inner sep=0pt] at (9.55,6.28) {};
+  \node[anchor=west] at (9.79,6.28) {Hybrid};
+
+  % ---------- bars ----------
+  % x = 7.15 + percent*0.050. Pitch 0.40cm keeps 8pt labels on their own row.
+  \def\zero{7.05}
+  \def\xscale{0.050}
+  \newcommand{\xv}[1]{\zero+(#1)*\xscale}
+  \draw[zeroline,line width=0.45pt] ({\xv{0}},0.55) -- ({\xv{0}},5.95);
+
+  \node[anchor=east] at (3.45,5.10) {Finance Agent};
+  \fill[ind] ({\xv{0}},5.62) rectangle ({\xv{57}},5.78);
+  \node[font=\footnotesize,anchor=west] at ({\xv{57}},5.70) {$+57$};
+  \fill[dec] ({\xv{0}},5.22) rectangle ({\xv{74.5}},5.38);
+  \node[font=\footnotesize,anchor=west] at ({\xv{74.5}},5.30) {$+74.5$};
+  \fill[cen] ({\xv{0}},4.82) rectangle ({\xv{80.8}},4.98);
+  \node[font=\footnotesize,anchor=west] at ({\xv{80.8}},4.90) {$+80.8$};
+  \fill[hyb] ({\xv{0}},4.42) rectangle ({\xv{73.1}},4.58);
+  \node[font=\footnotesize,anchor=west] at ({\xv{73.1}},4.50) {$+73.1$};
+
+  \node[anchor=east] at (3.45,3.62) {Workbench};
+  \fill[ind] ({\xv{-11}},4.14) rectangle ({\xv{0}},4.30);
+  \node[font=\footnotesize,anchor=east] at ({\xv{-11}},4.22) {$-11$};
+  \fill[dec] ({\xv{0}},3.74) rectangle ({\xv{5.6}},3.90);
+  \node[font=\footnotesize,anchor=west] at ({\xv{5.6}},3.82) {$+5.6$};
+  \fill[cen] ({\xv{-1.2}},3.34) rectangle ({\xv{0}},3.50);
+  \node[font=\footnotesize,anchor=east] at ({\xv{-1.2}},3.42) {$-1.2$};
+  \fill[hyb] ({\xv{-1.2}},2.94) rectangle ({\xv{0}},3.10);
+  \node[font=\footnotesize,anchor=east] at ({\xv{-1.2}},3.02) {$-1.2$};
+
+  \node[anchor=east] at (3.45,2.14) {SWE-bench};
+  \fill[ind] ({\xv{-14.9}},2.66) rectangle ({\xv{0}},2.82);
+  \node[font=\footnotesize,anchor=east] at ({\xv{-14.9}},2.74) {$-14.9$};
+  \fill[dec] ({\xv{-5.4}},2.26) rectangle ({\xv{0}},2.42);
+  \node[font=\footnotesize,anchor=east] at ({\xv{-5.4}},2.34) {$-5.4$};
+  \fill[cen] ({\xv{-3.1}},1.86) rectangle ({\xv{0}},2.02);
+  \node[font=\footnotesize,anchor=east] at ({\xv{-3.1}},1.94) {$-3.1$};
+  \fill[hyb] ({\xv{-2.1}},1.46) rectangle ({\xv{0}},1.62);
+  \node[font=\footnotesize,anchor=east] at ({\xv{-2.1}},1.54) {$-2.1$};
+
+  \node[anchor=east] at (3.45,0.66) {PlanCraft};
+  \fill[ind] ({\xv{-70}},1.18) rectangle ({\xv{0}},1.34);
+  \node[font=\footnotesize,anchor=east] at ({\xv{-70}},1.26) {$-70.0$};
+  \fill[dec] ({\xv{-41.5}},0.78) rectangle ({\xv{0}},0.94);
+  \node[font=\footnotesize,anchor=east] at ({\xv{-41.5}},0.86) {$-41.5$};
+  \fill[cen] ({\xv{-50.3}},0.38) rectangle ({\xv{0}},0.54);
+  \node[font=\footnotesize,anchor=east] at ({\xv{-50.3}},0.46) {$-50.3$};
+  \fill[hyb] ({\xv{-39.1}},-0.02) rectangle ({\xv{0}},0.14);
+  \node[font=\footnotesize,anchor=east] at ({\xv{-39.1}},0.06) {$-39.1$};
+
+  \draw[ink,line width=0.6pt] ({\xv{-80}},-0.42) -- ({\xv{80}},-0.42);
+  \foreach \t in {-80,-40,0,40,80} {
+    \draw[ink,line width=0.45pt] ({\xv{\t}},-0.42) -- ({\xv{\t}},-0.54);
+    \node[font=\footnotesize,anchor=north] at ({\xv{\t}},-0.58) {$\t$};
+  }
+  \node[anchor=north] at (7.85,-0.98) {(c) Relative change versus a single agent (\%)};
+  \end{scope}
 \end{tikzpicture}
 \end{document}

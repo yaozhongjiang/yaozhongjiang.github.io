@@ -60,9 +60,9 @@ posts:
       - type: figure
         num: "1"
         src: /images/insights/coordination-claim.png
-        alt: "Panel (a) is one agent in one context. Panel (b) splits the task from one added agent at a named context boundary. Panel (c) is a bar chart of relative change versus a single agent: plus 80.8 percent on decomposable financial reasoning and minus 70.0 percent on sequential planning, from Kim et al. 2025."
+        alt: "Panel (a) is one agent whose context holds plan, tools, retrieval, and edits. Panel (b) is an orchestrator and a subagent with separate contexts, a dashed context boundary, a handoff arrow, a returned summary, and a cost note. Panel (c) is a bar chart of relative change versus a single agent for four architectures on Finance Agent, Workbench, SWE-bench, and PlanCraft, from Kim et al. 2025."
         lead: "The sign of a second agent depends on the task, so one agent is the baseline."
-        caption: "(a) The task stays in one context. (b) A second agent is added only at a named context boundary. (c) Relative change versus a single agent on two tasks in Kim et al. <a class='insight-cite' href='#ref-1'>[1]</a>: +80.8% on decomposable financial reasoning and −70.0% on sequential planning. The two bars are not a pooled estimate across papers."
+        caption: "(a) One agent holds the task, the tools, retrieval, and edits in a single context. (b) An orchestrator hands a separate tool or retrieval scope to a subagent and receives a summary. The dashed line is that boundary, and the cost is the handoff plus the copied context. (c) Relative change versus a single agent for four architectures on four benchmarks in Kim et al. <a class='insight-cite' href='#ref-1'>[1]</a>. Finance Agent runs from +57% to +80.8%, and PlanCraft from −70.0% to −39.1%. Workbench and SWE-bench Verified stay near zero. The bars are not a pooled estimate."
       - type: heading
         num: "3"
         text: "When a second agent pays off"
@@ -86,7 +86,7 @@ posts:
         text: "How to measure it"
       - type: p
         n: 12
-        text: "Ryan’s procedure is the test <a class='insight-cite' href='#ref-3'>[3]</a>. Start from one agent. Add an agent only for a boundary you can name. Compare the two on the goal you set, in quality and in cost. Keep the one agent when the steps depend on each other, when the edits are tightly coupled, or when that agent already meets the bar for quality, cost, and latency <a class='insight-cite' href='#ref-3'>[3]</a>. Figure 1c is that comparison for two tasks. The cost side of the same test is the token bill, 3 to 10 times one agent in Phillips’s testing <a class='insight-cite' href='#ref-4'>[4]</a>."
+        text: "Ryan’s procedure is the test <a class='insight-cite' href='#ref-3'>[3]</a>. Start from one agent. Add an agent only for a boundary you can name. Compare the two on the goal you set, in quality and in cost. Keep the one agent when the steps depend on each other, when the edits are tightly coupled, or when that agent already meets the bar for quality, cost, and latency <a class='insight-cite' href='#ref-3'>[3]</a>. Figure 1c is that comparison across four benchmarks. The cost side of the same test is the token bill, 3 to 10 times one agent in Phillips’s testing <a class='insight-cite' href='#ref-4'>[4]</a>."
       - type: heading
         num: "5"
         text: "Takeaways"
