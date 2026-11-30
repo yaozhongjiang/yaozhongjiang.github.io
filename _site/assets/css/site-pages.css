@@ -895,20 +895,24 @@
 }
 
 .insight-tldr {
-  margin: 0 0 1.4rem;
-  padding: 0.8rem 1rem 0.9rem 1.05rem;
+  margin: 0.1rem 0 1.55rem;
+  padding: 0.15rem 0 0.2rem 0.95rem;
+  border: 0;
+  border-left: 5px solid #224b8d;
+  border-radius: 0;
   background: #f4f7fb;
-  border-left: 3px solid #224b8d;
+  box-shadow: none;
 }
 
 .insight-tldr-label {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.4rem;
   color: #224b8d;
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.06em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
   line-height: 1.2;
-  text-transform: uppercase;
+  text-transform: lowercase;
 }
 
 .insight-tldr ul {
@@ -950,8 +954,7 @@ a.insight-cite:focus {
   display: block;
   margin: 0.15rem 0 1.15rem;
   padding: 0.85rem 1rem 0.95rem;
-  border: 1px solid #e6e7e8;
-  border-left: 3px solid #224b8d;
+  border: 1px solid #d5d8db;
   border-radius: 4px;
   background: #fff;
   color: inherit;
@@ -985,6 +988,14 @@ a.insight-cite:focus {
   margin-top: 0.35rem;
   color: #494e52;
   font-size: 0.95em;
+}
+
+.insight-ref-domain {
+  display: block;
+  margin-top: 0.5rem;
+  color: #7a8288;
+  font-size: 0.8em;
+  letter-spacing: 0.01em;
 }
 
 .insight-prose .insight-figure,
