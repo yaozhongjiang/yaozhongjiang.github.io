@@ -6,8 +6,15 @@
         <ul class="visible-links">
           {% for link in site.data.navigation.main %}
             {% assign link_index = link.url | append: 'index.html' %}
+            {% assign link_current = false %}
+            {% if page.url == link.url or page.url == link_index %}
+              {% assign link_current = true %}
+            {% endif %}
+            {% if link.url != "/" and page.url contains link.url %}
+              {% assign link_current = true %}
+            {% endif %}
             <li class="masthead__menu-item">
-              <a href="{{ link.url | relative_url }}" target="_self"{% if page.url == link.url or page.url == link_index %} class="is-current"{% endif %}>{{ link.title }}</a>
+              <a href="{{ link.url | relative_url }}" target="_self"{% if link_current %} class="is-current"{% endif %}>{{ link.title }}</a>
             </li>
           {% endfor %}
         </ul>

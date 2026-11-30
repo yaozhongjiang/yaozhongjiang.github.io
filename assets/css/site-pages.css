@@ -728,6 +728,157 @@
   margin-top: 0.75rem;
 }
 
+.insight-entry-head .page-heading {
+  margin-bottom: 0.7rem;
+}
+
+.insight-sample {
+  margin: 0 0 0.75rem;
+  color: #7a8288;
+}
+
+.insight-entry-head time {
+  display: block;
+  margin-top: 0.45rem;
+  color: #7a8288;
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+
+.insight-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+
+.insight-prose p {
+  margin: 0 0 0.8rem;
+}
+
+.insight-body .insight-media {
+  margin-top: 0.9rem;
+}
+
+.insight-notes {
+  position: sticky;
+  top: 0.75rem;
+  border: 1px solid #e6e7e8;
+  border-radius: 4px;
+  padding: 0.85rem 1rem 1rem;
+  background: #fff;
+}
+
+.insight-notes h2,
+.insight-discussion h2 {
+  margin: 0 0 0.7rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #e6e7e8;
+  font-size: 1.15em;
+  color: #494e52;
+}
+
+.insight-notes-hint {
+  margin: 0 0 0.75rem;
+  color: #7a8288;
+  font-size: 0.92em;
+}
+
+.insight-note-form {
+  display: none;
+  margin: 0 0 0.9rem;
+}
+
+.insight-note-form.is-open {
+  display: block;
+}
+
+.insight-note-form blockquote,
+.insight-annotations blockquote {
+  margin: 0.35rem 0 0.6rem;
+  padding-left: 0.7rem;
+  border-left: 3px solid #224b8d;
+  color: #494e52;
+}
+
+.insight-note-form button {
+  font: inherit;
+  color: #224b8d;
+  background: #fafafa;
+  border: 1px solid #d5d8db;
+  border-radius: 4px;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+}
+
+.insight-note-form button + button {
+  margin-left: 0.4rem;
+}
+
+.insight-annotations,
+.insight-replies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.insight-annotations li,
+.insight-replies {
+  margin-top: 0.75rem;
+}
+
+.insight-annotations li {
+  padding-top: 0.7rem;
+  border-top: 1px solid #f2f3f4;
+}
+
+.insight-annotations time {
+  display: block;
+  margin: 0.3rem 0;
+}
+
+.insight-mark {
+  background: #e7eef8;
+  color: inherit;
+  padding: 0 0.12em;
+}
+
+.insight-discussion {
+  margin-top: 1.6rem;
+}
+
+.insight-comment-actions {
+  display: flex;
+  gap: 0.9rem;
+  margin: 0.25rem 0 0;
+}
+
+.insight-comment-like,
+.insight-reply,
+.insight-reply-cancel {
+  font: inherit;
+  color: #224b8d;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.insight-comment-like[aria-pressed="true"] {
+  font-weight: 600;
+}
+
+.insight-replies {
+  margin-left: 1rem;
+  padding-left: 0.8rem;
+  border-left: 2px solid #e6e7e8;
+}
+
+.insight-reply-form {
+  margin-top: 0.6rem;
+}
+
 .insight-media {
   margin: 0;
 }
@@ -928,7 +1079,12 @@
     width: auto;
   }
 
-  .insight-card {
+  .insight-card,
+  .insight-reading {
     grid-template-columns: 1fr;
+  }
+
+  .insight-notes {
+    position: static;
   }
 }

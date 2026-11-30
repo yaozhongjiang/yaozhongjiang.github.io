@@ -1,7 +1,9 @@
 # Add a note by inserting an item at the top of posts.
-# slug: lowercase letters, numbers, and hyphens. The note opens at /insights/#slug
+# slug: lowercase letters, numbers, and hyphens. The note opens at /insights/slug/
+# Copy _pages/insight-sample-media-markup.md, then set its permalink and slug to match.
 # date: YYYY-MM-DD. This is the publish time shown on the card.
-# summary: two sentences shown under the title.
+# summary: two sentences shown under the title on the card.
+# body: the paragraphs on the note's own page.
 # sample: true marks a markup demonstration. Leave it off for a real note.
 # media.kind: image, audio, or video
 # media.src: a path on this site, such as /images/insights/photo.png, or an http(s) address

@@ -1,0 +1,78 @@
+{% assign entry = nil %}
+{% for post in site.data.insights.posts %}
+  {% if post.slug == page.slug %}
+    {% assign entry = post %}
+  {% endif %}
+{% endfor %}
+{% if entry %}
+<div class="site-wrap">
+  <article class="insight-entry" id="{{ entry.slug }}" data-insight-page data-insight="{{ entry.slug }}" data-date="{{ entry.date }}">
+    <header class="insight-entry-head">
+      <h1 class="page-heading">
+        {{ entry.title }}
+        {% if entry.sample %}<span class="insight-kicker">Sample</span>{% endif %}
+      </h1>
+      {% if entry.sample %}
+      <p class="insight-sample">Sample markup only. This entry is not a view held by Zhongjiang Yao.</p>
+      {% endif %}
+      <p class="insight-counts">
+        <button type="button" class="insight-like" data-insight-like="{{ entry.slug }}" aria-pressed="false" aria-label="Like">
+          <span data-field="likes">…</span> likes
+        </button>
+        <span><span data-field="views">…</span> views</span>
+      </p>
+      <time datetime="{{ entry.date }}">{{ entry.date }}</time>
+    </header>
+
+    <div class="insight-reading">
+      <div class="insight-body">
+        <div class="insight-prose" data-insight-body>
+          {% for paragraph in entry.body %}
+          <p data-paragraph="{{ forloop.index0 }}">{{ paragraph }}</p>
+          {% endfor %}
+        </div>
+        {% assign post = entry %}
+        {% include insight-media.html %}
+      </div>
+      <aside class="insight-notes" aria-label="Notes on this page">
+        <h2>Notes</h2>
+        <p class="insight-notes-hint">Select a sentence or a paragraph in the text, then write a note. The note stays with that passage.</p>
+        <form class="insight-note-form" data-insight-note-form="{{ entry.slug }}" method="get" action="{{ '/insights/' | append: entry.slug | append: '/' | relative_url }}" target="_self">
+          <blockquote data-note-quote></blockquote>
+          <label>
+            <span>Note</span>
+            <textarea name="note" maxlength="500" required rows="4"></textarea>
+          </label>
+          <button type="submit">Save note</button>
+          <button type="button" data-note-cancel>Cancel</button>
+        </form>
+        <ol class="insight-annotations" data-insight-annotations="{{ entry.slug }}"></ol>
+      </aside>
+    </div>
+
+    <section class="insight-discussion">
+      <h2>Comments</h2>
+      <ol class="insight-comments" data-insight-comments="{{ entry.slug }}" data-insight-live></ol>
+      <form class="insight-form" data-insight-form="{{ entry.slug }}" method="get" action="{{ '/insights/' | append: entry.slug | append: '/' | relative_url }}" target="_self">
+        <label>
+          <span>Name</span>
+          <input name="name" type="text" maxlength="40" required autocomplete="nickname">
+        </label>
+        <label>
+          <span>Comment</span>
+          <textarea name="text" maxlength="500" required rows="4"></textarea>
+        </label>
+        <button type="submit">Post comment</button>
+      </form>
+    </section>
+  </article>
+  <p class="insight-store-note" data-insights-store-note>Likes, comments, notes, and views are shared across visitors.</p>
+  <p class="insight-status" data-insights-status role="status"></p>
+</div>
+<script src="{{ '/assets/js/insights.js' | relative_url }}" defer></script>
+{% else %}
+<div class="site-wrap">
+  <h1 class="page-heading">Insight</h1>
+  <p>This note is not in the list.</p>
+</div>
+{% endif %}
