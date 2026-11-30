@@ -15,9 +15,7 @@ author_profile: false
   </div>
 
   <section class="insight-intro" tabindex="0" aria-label="Introduction" aria-expanded="false">
-    <p>These notes are ideas that came from personal interest.</p>
-    <p>They stand apart from the publications, projects, and work on the other pages of this site.</p>
-    <p>Each note is a personal record, and it is not offered as a research result.</p>
+    <p>These notes gather ideas that grew out of personal interest. They are kept apart from the publications, projects, and work presented on the other pages of this site, and each one is retained as a personal record rather than offered as a research result.</p>
     <div class="insight-dash" data-insights-dashboard role="region" aria-label="Dashboard">
       <h2>Dashboard</h2>
       <div class="pub-table-wrap">
@@ -33,7 +31,7 @@ author_profile: false
           <tbody>
             {% for post in site.data.insights.posts %}
             <tr data-insight="{{ post.slug }}">
-              <td><a href="#{{ post.slug }}" target="_self">{{ post.title }}</a></td>
+              <td><a href="{{ '/insights/' | append: post.slug | append: '/' | relative_url }}" target="_self">{{ post.title }}</a></td>
               <td class="num" data-field="views">…</td>
               <td class="num" data-field="likes">…</td>
               <td class="num" data-field="comments">…</td>
@@ -58,7 +56,7 @@ author_profile: false
     </div>
   </section>
 
-  <p class="insight-store-note" data-insights-store-note>Likes, comments, and views are shared across visitors.</p>
+  <p class="insight-store-note" data-insights-store-note>Likes, comments, notes, and views are shared across visitors.</p>
   <p class="insight-status" data-insights-status role="status"></p>
 
   <div class="insights-layout">
@@ -67,7 +65,7 @@ author_profile: false
       <ol>
         {% for post in site.data.insights.posts %}
         <li data-insight="{{ post.slug }}">
-          <a href="#{{ post.slug }}" target="_self">{{ post.title }}</a>
+          <a href="{{ '/insights/' | append: post.slug | append: '/' | relative_url }}" target="_self">{{ post.title }}</a>
           {% if post.sample %}<span class="insight-kicker">Sample</span>{% endif %}
           <time datetime="{{ post.date }}">{{ post.date }}</time>
         </li>
@@ -85,7 +83,7 @@ author_profile: false
         </div>
         <div class="insight-card-copy">
           <h2>
-            <a href="#{{ post.slug }}" target="_self">{{ post.title }}</a>
+            <a href="{{ '/insights/' | append: post.slug | append: '/' | relative_url }}" target="_self">{{ post.title }}</a>
             {% if post.sample %}<span class="insight-kicker">Sample</span>{% endif %}
           </h2>
           <p class="insight-summary">{{ post.summary }}</p>
@@ -97,21 +95,6 @@ author_profile: false
             </button>
             <span><span data-field="comments">…</span> comments</span>
           </p>
-          <details class="insight-thread">
-            <summary>Comment</summary>
-            <ol class="insight-comments" data-insight-comments="{{ post.slug }}"></ol>
-            <form class="insight-form" data-insight-form="{{ post.slug }}" method="get" action="#{{ post.slug }}" target="_self">
-              <label>
-                <span>Name</span>
-                <input name="name" type="text" maxlength="40" required autocomplete="nickname">
-              </label>
-              <label>
-                <span>Comment</span>
-                <textarea name="text" maxlength="500" required rows="4"></textarea>
-              </label>
-              <button type="submit">Post comment</button>
-            </form>
-          </details>
         </div>
       </li>
       {% endfor %}
