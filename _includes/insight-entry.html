@@ -52,6 +52,11 @@
             <span class="insight-ref-title">{{ block.title }}</span>
             <span class="insight-ref-summary">{{ block.summary }}</span>
           </a>
+              {% elsif block.type == "figure" %}
+          <figure class="insight-figure">
+            <img src="{{ block.src | relative_url }}" alt="{{ block.alt | escape }}">
+            {% if block.caption %}<figcaption>{{ block.caption }}</figcaption>{% endif %}
+          </figure>
               {% else %}
           <p data-paragraph="{{ block.n }}">{{ block.text }}</p>
               {% endif %}

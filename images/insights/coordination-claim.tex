@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage[paperwidth=12.6cm,paperheight=10.6cm,margin=0.35cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{494E52}
+\definecolor{rule}{HTML}{224B8D}
+\definecolor{line}{HTML}{C5C9CC}
+\begin{document}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\noindent
+\begin{tikzpicture}[
+  font=\sffamily\Large,
+  node distance=12mm,
+  box/.style={
+    draw=line,
+    line width=0.8pt,
+    rounded corners=2pt,
+    align=center,
+    inner sep=10pt,
+    text=ink,
+    fill=white,
+    text width=10.4cm
+  },
+  arr/.style={-{Stealth[length=3mm]}, line width=0.9pt, draw=rule}
+]
+  \node[box] (one) {One agent};
+  \node[box, below=of one] (add) {Add an agent only for\\ a context boundary you can name};
+  \node[box, below=of add] (measure) {Measure that agent against the one agent};
+  \draw[arr] (one) -- (add);
+  \draw[arr] (add) -- (measure);
+\end{tikzpicture}
+\end{document}

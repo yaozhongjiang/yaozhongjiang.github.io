@@ -920,6 +920,26 @@
   font-size: 0.95em;
 }
 
+.insight-figure {
+  margin: 0.35rem 0 1.1rem;
+}
+
+.insight-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid #e6e7e8;
+  border-radius: 4px;
+}
+
+.insight-figure figcaption {
+  display: block;
+  margin-top: 0.35rem;
+  color: #7a8288;
+  font-size: 0.85em;
+}
+
 .insight-notes {
   position: sticky;
   top: 0.75rem;
