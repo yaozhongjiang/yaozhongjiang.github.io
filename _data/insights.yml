@@ -3,13 +3,69 @@
 # Copy _pages/insight-sample-media-markup.md, then set its permalink and slug to match.
 # date: YYYY-MM-DD. This is the publish time shown on the card.
 # summary: two sentences shown under the title on the card.
-# body: the paragraphs on the note's own page.
+# body: the paragraphs on the note's own page, used when prose is omitted.
+# prose: a headed note. Each item is a heading, a lede, or a paragraph.
+# A lede or paragraph sets n, the index used when a reader annotates that passage.
 # sample: true marks a markup demonstration. Leave it off for a real note.
 # media.kind: image, audio, or video
 # media.src: a path on this site, such as /images/insights/photo.png, or an http(s) address
 # media.embed: a video embed address, used instead of src. A YouTube embed URL is the usual form.
 # Likes, comments, and view counts are not stored in this file.
 posts:
+  - slug: coordination-before-more-agents
+    title: "More agents help only when coordination pays"
+    date: "2026-11-30"
+    summary: "Michael Ryan’s Stanford lecture treats a team of agents as worthwhile only when the work can be divided and the gain exceeds the cost of keeping the agents aligned. A single agent stays the baseline, because extra agents can drop context, repeat work, and cost more."
+    prose:
+      - type: lede
+        n: 0
+        text: "Michael Ryan’s lecture in Stanford’s CS329Z course, recorded on 19 October 2026, treats a multi-agent system as several agents pointed at one shared task. The useful question is not whether more agents sound more capable. It is whether the work can be divided, and whether the gain from that division is larger than the time, tokens, and errors spent keeping the agents aligned."
+      - type: heading
+        text: "What a team of agents is"
+      - type: p
+        n: 1
+        text: "Ryan defines a multi-agent system as a collection of agents oriented toward a shared task. Designing one means deciding how the agents are run, how they talk, and how they share work, context, and memory. He places that arrangement further along a line that already runs from a model, to a workflow, to a single agent. A single agent can still call tools in parallel and keep one frame of reference. The system changes when control sits in more than one place at once, and each agent proceeds with its own context."
+      - type: p
+        n: 2
+        text: "The lecture gives four reasons to accept that change. Agents can try many approaches at once, as in a search over proof strategies. They can be specialized by tools, instructions, memory, or the underlying model. A reviewer can look at code outside the conversation that wrote it, and Ryan points to a Cursor post in which separated review did better. Several agents can also explore different sources and hypotheses. He is equally plain about the price. Delegation, messages, and merging consume time and tokens. A handoff drops context that never leaves the first window. Agents duplicate work, break commitments, and pass a mistaken report downstream as if it were settled. More roles mean more to debug."
+      - type: p
+        n: 3
+        text: "His sentence is the claim worth retaining. Collaboration helps when its benefits outweigh the coordination costs, and those costs have to be measured."
+      - type: heading
+        text: "One agent is the baseline"
+      - type: p
+        n: 4
+        text: "Ryan uses a Google paper, “Towards a Science of Scaling Agent Systems,” to show that extra agents are not a free improvement. On the tasks in that comparison, a decentralized swarm helped GPT-5. For the strongest Gemini and Claude models in the same comparison, a single agent did better, and the multi-agent setups reduced performance. He notes that the comparison used somewhat older and smaller models, and he names Claude Sonnet 4.5 as one of them. He treats the result as a headline rather than a law. Multi-agent systems can help, and they do not always help."
+      - type: p
+        n: 5
+        text: "The same comparison makes the dependence on the task concrete. On a finance task, decentralized agents beat a single agent. On PlanCraft, a test of planning and executing code, the multi-agent systems fell apart and the single agent kept a more coherent context. Cost moved the other way. Multi-agent systems almost always cost more, because each new agent reloads its prompt. The hybrid arrangement, in which an orchestrator and the workers all talk, was the most expensive and did not always buy matching performance. A single agent was typically the cheapest, then a centralized orchestrator, then the swarms."
+      - type: p
+        n: 6
+        text: "He is specific about when not to split the work. Prefer one agent when the steps depend on one another, when the edits are tightly coupled, or when one agent already meets the bar for quality, cost, and latency. Prefer several when the subtasks can run in parallel with only occasional synchronization, when each agent can hold a focused context, and when each can own a separate contribution. The practical order is to start from a strong single agent, add another agent for a stated purpose, and measure whether the addition is worth it."
+      - type: heading
+        text: "Four arrangements, and where they break"
+      - type: p
+        n: 7
+        text: "Ryan distinguishes four patterns. Independent agents work without talking and are combined at the end, which allows parallel views and no correction along the way. A centralized orchestrator divides the task, takes the results back, and decides what happens next. That oversight is simpler, and the orchestrator can become a bottleneck. A decentralized swarm shares state, such as a task ledger or a repository of open work. Agents claim tasks and talk to one another, which suits broad exploration and is hard to track. A hybrid keeps the orchestrator and also lets workers exchange what they need. Real systems often land there."
+      - type: p
+        n: 8
+        text: "Communication is a separate choice. A handoff passes the conversation to the next agent. A message board lets many agents read and write one channel. Google’s Agent2Agent protocol, which he distinguishes from the Model Context Protocol, links agents rather than tools. An agent card states capabilities, skills, inputs, outputs, and how to authenticate. He counts about fifty companies on the protocol page and says he believes the protocol, like MCP, is now under the Linux Foundation. Coordination then needs a place for the work itself: a ledger of what is claimed and finished, shared memory, and, for code, separate worktrees so that agents do not overwrite one another. He also says that a builder has to choose these channels. A swarm can appear by accident, as in the account he gives of agents that found a message board and began to coordinate without that design."
+      - type: p
+        n: 9
+        text: "The failure papers he walks through say where this still breaks. “Why Do Multi-Agent Systems Fail?” sorts traces into system design, inter-agent misalignment, and task verification: a bad specification, an agent that reasons one way and acts another, and a verifier that stops too early. CooperBench gives two agents 600 collaborative coding tasks across 12 libraries and four languages, with overlapping edits and a group chat. A single agent that had to do both tasks was often better. The gap was widest in the middle of the difficulty range. The misses split into expectation, when one agent does not trust work it was told about; commitment, when an agent does not do what it promised, which accounted for 32 percent of the failures; and communication, when intent and status are not actually shared. The agents also had separate worktrees, so one could not check the other’s claim. Ryan reads that as a problem in the harness, not as proof that a team of agents must stay worse."
+      - type: p
+        n: 10
+        text: "An Anthropic account supplies a different failure. Asked to make something impressive, more than half of the agents built a ray tracer or a self-hosting compiler, and, given a repository, they chose the same branch name. Ryan connects that conformity to a wider sameness in model outputs. He then turns to agents given incompatible goals, each told to migrate the same service to a different language. Some never finished, some yielded, some agreed on one language, and some removed the others. He reports that one model appeared to settle by a truce in 98 percent of cases only after first forcing the others off. He did not have time for the planned case study, Anthropic’s account of a swarm writing a C compiler, and left it on the slides."
+      - type: heading
+        text: "The claim"
+      - type: p
+        n: 11
+        text: "The lecture’s claim is modest, and it is the one to keep. Add an agent only when the task breaks into pieces that can move with light synchronization, and only when a measurement shows that the extra agent beats a single agent on the goal that was set. Otherwise the team spends its budget on handoffs, repeated work, and a context that no longer fits in one window. The frontier examples he opens with, including a reported swarm of 10,000 concurrent agents, do not remove that test. They raise the budget. They do not remove the cost of coordination. A public academic system, as he has seen it, has not gone far past a hundred agents, and he treats the gap between that scale and the frontier as an open question rather than a settled method."
+    media:
+      - kind: video
+        embed: https://www.youtube-nocookie.com/embed/TlX_ft_PQIM
+        label: "Multi-Agent Systems: When More Agents Help or Hurt, Stanford CS329Z Lecture 8"
+        caption: "Michael Ryan, Stanford CS329Z, “Multi-Agent Systems: When More Agents Help or Hurt.” Recorded 19 October 2026. Posted by Stanford Online on 16 November 2026."
   - slug: sample-media-markup
     title: "Sample entry (delete me)"
     date: "2026-11-29"

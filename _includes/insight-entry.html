@@ -15,6 +15,8 @@
       </h1>
       {% if entry.sample %}
       <p class="insight-sample">Sample markup only. This entry is not a view held by Zhongjiang Yao.</p>
+      {% else %}
+      <p class="insight-byline">A note by Zhongjiang Yao.</p>
       {% endif %}
       <p class="insight-counts">
         <button type="button" class="insight-like" data-insight-like="{{ entry.slug }}" aria-pressed="false" aria-label="Like">
@@ -34,9 +36,21 @@
     <div class="insight-reading">
       <div class="insight-body">
         <div class="insight-prose" data-insight-body>
-          {% for paragraph in entry.body %}
+          {% if entry.prose %}
+            {% for block in entry.prose %}
+              {% if block.type == "heading" %}
+          <h2>{{ block.text }}</h2>
+              {% elsif block.type == "lede" %}
+          <p class="insight-lede" data-paragraph="{{ block.n }}">{{ block.text }}</p>
+              {% else %}
+          <p data-paragraph="{{ block.n }}">{{ block.text }}</p>
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            {% for paragraph in entry.body %}
           <p data-paragraph="{{ forloop.index0 }}">{{ paragraph }}</p>
-          {% endfor %}
+            {% endfor %}
+          {% endif %}
         </div>
         {% assign post = entry %}
         {% include insight-media.html %}

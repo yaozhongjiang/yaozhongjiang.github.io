@@ -859,8 +859,20 @@
   margin-top: 1.25rem;
 }
 
-.insight-prose p {
+.insight-prose h2 {
+  margin: 1.25rem 0 0.45rem;
+  font-size: 1.2em;
+  color: #494e52;
+}
+
+.insight-prose p,
+.insight-lede {
   margin: 0 0 0.8rem;
+}
+
+.insight-byline {
+  margin: -0.15rem 0 0.75rem;
+  color: #7a8288;
 }
 
 .insight-body .insight-media {
