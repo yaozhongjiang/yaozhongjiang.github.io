@@ -859,15 +859,82 @@
   margin-top: 1.25rem;
 }
 
+.insight-dek {
+  margin: -0.2rem 0 0.85rem;
+  max-width: 40rem;
+  color: #1c1c1c;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.insight-prose {
+  color: #1c1c1c;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
 .insight-prose h2 {
-  margin: 1.25rem 0 0.45rem;
-  font-size: 1.2em;
-  color: #494e52;
+  margin: 2rem 0 0.6rem;
+  color: #1c1c1c;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.25;
+  scroll-margin-top: 0.75rem;
+}
+
+.insight-secnum {
+  margin-right: 0.45rem;
+  color: #224b8d;
+  font-variant-numeric: tabular-nums;
 }
 
 .insight-prose p,
 .insight-lede {
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.9rem;
+}
+
+.insight-tldr {
+  margin: 0 0 1.4rem;
+  padding: 0.8rem 1rem 0.9rem 1.05rem;
+  background: #f4f7fb;
+  border-left: 3px solid #224b8d;
+}
+
+.insight-tldr-label {
+  margin: 0 0 0.35rem;
+  color: #224b8d;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.insight-tldr ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.insight-tldr li {
+  margin: 0.28rem 0;
+  line-height: 1.45;
+}
+
+.insight-tldr li:last-child {
+  margin-bottom: 0;
+}
+
+a.insight-cite {
+  color: #224b8d;
+  font-size: 0.84em;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+a.insight-cite:hover,
+a.insight-cite:focus {
+  text-decoration: underline;
 }
 
 .insight-byline {
@@ -920,24 +987,31 @@
   font-size: 0.95em;
 }
 
+.insight-prose .insight-figure,
 .insight-figure {
-  margin: 0.35rem 0 1.1rem;
+  margin: 1.15rem 0 1.4rem;
 }
 
 .insight-figure img {
   display: block;
   width: 100%;
   height: auto;
-  background: #fff;
-  border: 1px solid #e6e7e8;
-  border-radius: 4px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 .insight-figure figcaption {
   display: block;
-  margin-top: 0.35rem;
-  color: #7a8288;
-  font-size: 0.85em;
+  margin-top: 0.55rem;
+  color: #1c1c1c;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.insight-fignum,
+.insight-figure figcaption strong {
+  font-weight: 650;
 }
 
 .insight-claim {
@@ -973,21 +1047,32 @@
 }
 
 .insight-reflist {
-  margin: 0.1rem 0 0.4rem;
+  margin: 0.15rem 0 0.4rem;
   padding: 0;
   list-style: none;
+  counter-reset: insightref;
 }
 
 .insight-reflist li {
-  margin: 0 0 0.45rem;
-  padding-left: 1.15rem;
-  text-indent: -1.15rem;
-  font-size: 0.92em;
+  margin: 0 0 0.65rem;
+  padding-left: 2rem;
+  text-indent: -2rem;
+  font-size: 0.92rem;
   line-height: 1.45;
+  scroll-margin-top: 0.75rem;
+  counter-increment: insightref;
+}
+
+.insight-reflist li::before {
+  content: "[" counter(insightref) "] ";
+  color: #224b8d;
+  font-weight: 650;
 }
 
 .insight-reflist a {
   color: #224b8d;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .insight-notes {
