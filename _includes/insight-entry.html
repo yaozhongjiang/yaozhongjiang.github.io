@@ -7,6 +7,7 @@
 {% if entry %}
 <div class="site-wrap">
   <article class="insight-entry" id="{{ entry.slug }}" data-insight-page data-insight="{{ entry.slug }}" data-date="{{ entry.date }}">
+    <p class="insight-back"><a href="{{ '/insights/' | relative_url }}" target="_self">Back to Insight</a></p>
     <header class="insight-entry-head">
       <h1 class="page-heading">
         {{ entry.title }}
@@ -17,9 +18,15 @@
       {% endif %}
       <p class="insight-counts">
         <button type="button" class="insight-like" data-insight-like="{{ entry.slug }}" aria-pressed="false" aria-label="Like">
-          <span data-field="likes">…</span> likes
+          <svg class="insight-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+          <span data-field="likes">…</span>
+          <span class="visually-hidden">likes</span>
         </button>
-        <span><span data-field="views">…</span> views</span>
+        <span class="insight-views" data-insight-views="{{ entry.slug }}">
+          <svg class="insight-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 11.5a4.5 4.5 0 110-9 4.5 4.5 0 010 9zm0-2.3a2.2 2.2 0 100-4.4 2.2 2.2 0 000 4.4z"></path></svg>
+          <span data-field="views">…</span>
+          <span class="visually-hidden">views</span>
+        </span>
       </p>
       <time datetime="{{ entry.date }}">{{ entry.date }}</time>
     </header>
@@ -72,6 +79,7 @@
 <script src="{{ '/assets/js/insights.js' | relative_url }}" defer></script>
 {% else %}
 <div class="site-wrap">
+  <p class="insight-back"><a href="{{ '/insights/' | relative_url }}" target="_self">Back to Insight</a></p>
   <h1 class="page-heading">Insight</h1>
   <p>This note is not in the list.</p>
 </div>
