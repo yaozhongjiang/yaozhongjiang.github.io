@@ -374,7 +374,10 @@
     if (!prose) return;
     var paragraphs = prose.querySelectorAll("[data-paragraph]");
     paragraphs.forEach(function (paragraph) {
-      if (!paragraph.getAttribute("data-original")) paragraph.setAttribute("data-original", paragraph.textContent);
+      if (!paragraph.hasAttribute("data-original-html")) {
+        paragraph.setAttribute("data-original-html", paragraph.innerHTML);
+        paragraph.setAttribute("data-original", paragraph.textContent);
+      }
       var text = paragraph.getAttribute("data-original");
       var index = paragraph.getAttribute("data-paragraph");
       var ranges = [];
@@ -389,18 +392,35 @@
       ranges.forEach(function (range) {
         if (!kept.length || range.at >= kept[kept.length - 1].end) kept.push(range);
       });
-      paragraph.textContent = "";
-      var cursor = 0;
-      kept.forEach(function (range) {
-        if (range.at > cursor) paragraph.appendChild(document.createTextNode(text.slice(cursor, range.at)));
-        var mark = document.createElement("mark");
-        mark.className = "insight-mark";
-        mark.id = "note-" + range.id;
-        mark.textContent = text.slice(range.at, range.end);
-        paragraph.appendChild(mark);
-        cursor = range.end;
+      paragraph.innerHTML = paragraph.getAttribute("data-original-html");
+      if (!kept.length) return;
+      // Marks wrap text nodes in place so links, citations, and list items keep their markup.
+      var nodes = [];
+      var walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      var offset = 0;
+      var node;
+      while ((node = walker.nextNode())) {
+        nodes.push({ node: node, start: offset, end: offset + node.nodeValue.length });
+        offset += node.nodeValue.length;
+      }
+      kept.slice().reverse().forEach(function (range) {
+        var first = null;
+        for (var i = nodes.length - 1; i >= 0; i--) {
+          var item = nodes[i];
+          if (item.end <= range.at || item.start >= range.end) continue;
+          var from = Math.max(range.at, item.start) - item.start;
+          var to = Math.min(range.end, item.end) - item.start;
+          var target = item.node;
+          if (to < target.nodeValue.length) target.splitText(to);
+          if (from > 0) target = target.splitText(from);
+          var mark = document.createElement("mark");
+          mark.className = "insight-mark";
+          target.parentNode.insertBefore(mark, target);
+          mark.appendChild(target);
+          first = mark;
+        }
+        if (first) first.id = "note-" + range.id;
       });
-      if (cursor < text.length) paragraph.appendChild(document.createTextNode(text.slice(cursor)));
     });
   }
 

@@ -1,0 +1,72 @@
+\documentclass{article}
+\usepackage[margin=1.5mm,paperwidth=10.2cm,paperheight=10.6cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,calc}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{accent}{HTML}{315E8C}
+\definecolor{received}{HTML}{8AADD0}
+\definecolor{afill}{HTML}{E6F0F7}
+\definecolor{pane}{HTML}{F3F5F7}
+\definecolor{doc}{HTML}{C3CAD1}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\small}]
+  \tikzset{
+    stroke/.style={draw=ink,line width=0.9pt,rounded corners=1.6pt},
+    arm/.style={stroke,fill=white,minimum height=6.2mm,minimum width=6.10cm},
+    arr/.style={-{Stealth[length=2.1mm,width=1.6mm]},ink,line width=0.9pt},
+    brace/.style={decorate,line width=0.8pt,ink}
+  }
+
+  % =========================== (a) one boundary ===========================
+  % Context A (sender) and Context B (receiver) share one neutral fill.
+  \draw[stroke,fill=pane] (0.00,6.10) rectangle (4.30,9.55);
+  \draw[stroke,fill=pane] (5.70,6.10) rectangle (9.50,9.55);
+  \node[anchor=north west] at (0.18,9.38) {Context A};
+  \node[anchor=north west] at (5.88,9.38) {Context B};
+
+  % hidden tokens: they stop at A's edge, short of the boundary
+  \foreach \y in {8.45,8.10,7.75,7.40} {
+    \fill[doc] (0.25,\y) rectangle (2.85,\y+0.20);
+  }
+  \draw[brace,decoration={brace,amplitude=3.5pt}] (2.98,8.65) -- (2.98,7.40);
+  \node[anchor=west,align=left] at (3.12,8.03) {hidden\\[-1pt]$H$};
+
+  % the boundary
+  \draw[ink,line width=0.9pt,dash pattern=on 3pt off 2.2pt] (5.00,9.75) -- (5.00,7.05);
+  \draw[ink,line width=0.9pt,dash pattern=on 3pt off 2.2pt] (5.00,6.42) -- (5.00,5.90);
+
+  % the crossing: sent message, optional independent check, received message
+  \fill[accent] (0.25,6.62) rectangle (2.05,6.86);
+  \draw[arr] (2.12,6.74) -- (4.66,6.74);
+  \node[draw=ink,line width=0.9pt,dash pattern=on 2.2pt off 1.6pt,rounded corners=1.6pt,
+        fill=white,minimum width=6.4mm,minimum height=6.4mm] (v) at (5.00,6.74) {$V$};
+  \draw[arr] (5.34,6.74) -- (6.02,6.74);
+  \fill[received] (6.10,6.62) rectangle (7.30,6.86);
+  \node[anchor=south] at (3.40,6.86) {crossing $C$};
+  \draw[ink,line width=0.6pt] (6.70,6.92) -- (7.15,7.55);
+  \node[anchor=south west] at (7.10,7.55) {fidelity $F$};
+  \node[anchor=north,align=center] at (5.00,5.86) {independent check $V$ (optional)};
+  \node[anchor=north,font=\small\bfseries] at (4.75,5.25) {(a) One boundary};
+
+  % ====================== (b) matched arms ==============================
+  \begin{scope}[yshift=0.40cm]
+  \node[anchor=south] at (3.20,3.88) {same model, tools, and total token budget};
+  \draw[ink,line width=0.7pt] (0.15,3.70) -- (0.15,3.80) -- (6.25,3.80) -- (6.25,3.70);
+  \node[arm] (s1) at (3.20,3.20) {Single agent, tuned prompt};
+  \node[arm] (s2) at (3.20,2.35) {Single agent, reset or fold own context};
+  \node[arm,fill=afill] (sp) at (3.20,1.50) {Split at named boundaries};
+  \draw[arr] (s1.east) -- (6.95,3.20);
+  \draw[arr] (s2.east) -- (6.95,2.35);
+  \draw[arr] (sp.east) -- (6.95,1.50);
+  \node[anchor=west] (q1) at (7.05,3.20) {$Q_1$};
+  \node[anchor=west] (q2) at (7.05,2.35) {$Q_2$};
+  \node[anchor=west] (qs) at (7.05,1.50) {$Q_{\mathrm{s}}$};
+  \draw[brace,decoration={brace,amplitude=4pt}] (7.62,3.42) -- (7.62,2.13);
+  \node[anchor=west] at (7.80,2.775) {$\max$};
+  \node[anchor=north] at (4.75,0.95) {$\Delta Q = Q_{\mathrm{s}} - \max(Q_1, Q_2)$};
+  \node[anchor=north,font=\small\bfseries] at (4.75,0.30) {(b) Matched arms};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
