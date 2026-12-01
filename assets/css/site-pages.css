@@ -1050,6 +1050,11 @@ a.insight-cite:focus {
   border-radius: 0;
 }
 
+.insight-figure--narrow img {
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
 .insight-figure figcaption {
   display: block;
   margin-top: 0.55rem;
