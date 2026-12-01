@@ -70,14 +70,14 @@
   \def\yc{3.02}
   \node[stepbox] (p1) at (1.40,\yc) {Fix model, tools,\\and token budget};
   \node[stepbox] (p2) at (4.15,\yc) {Run both\\single-agent arms};
-  \node[stepbox,fill=afill] (p3) at (6.90,\yc) {Per boundary,\\log $H$ and $C$};
+  \node[stepbox,fill=afill] (p3) at (6.90,\yc) {Run split;\\log $H$ and $C$};
   \node[stepbox,fill=afill] (p4) at (9.65,\yc) {Probe $F$;\\record check $V$};
-  \node[stepbox] (p5) at (12.40,\yc) {Run split; report\\$\Delta Q$ and tax};
+  \node[stepbox] (p5) at (12.40,\yc) {Compute $\Delta Q$\\and overhead};
   \node[stepbox] (p6) at (15.15,\yc) {Plot $\Delta Q$\\vs.\ $\log(H/C)$};
   \foreach \a/\b in {p1/p2,p2/p3,p3/p4,p4/p5,p5/p6} { \draw[arr] (\a.east) -- (\b.west); }
   \foreach \n/\i in {p1/1,p2/2,p3/3,p4/4,p5/5,p6/6} {
     \node[num,anchor=south] at ($(\n.north)+(0,0.08)$) {\i};
   }
-  \node[anchor=north,align=center] at (8.28,2.15) {(c) The Split Ledger procedure. Shaded steps are logged per boundary};
+  \node[anchor=north,align=center] at (8.28,2.15) {(c) The Boundary Ledger procedure. Shaded steps are logged per boundary};
 \end{tikzpicture}
 \end{document}
