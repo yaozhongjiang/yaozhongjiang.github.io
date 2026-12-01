@@ -69,11 +69,16 @@
           {% assign post = entry %}
           {% include insight-media.html %}
               {% elsif block.type == "reference" %}
-          <a class="insight-ref" href="{{ block.url }}" target="_blank" rel="noopener noreferrer">
-            <span class="insight-ref-kicker">{{ block.kicker | default: "Article" }}</span>
-            <span class="insight-ref-title">{{ block.title }}</span>
-            <span class="insight-ref-summary">{{ block.summary }}</span>
-            <span class="insight-ref-domain">{{ block.url | split: "/" | slice: 2, 1 | first }}</span>
+          <a class="insight-ref{% if block.image %} insight-ref--media{% endif %}" href="{{ block.url }}" target="_blank" rel="noopener noreferrer">
+            {% if block.image %}
+            <span class="insight-ref-media{% if block.image_kind == 'icon' %} insight-ref-media--icon{% endif %}"><img src="{{ block.image | relative_url }}" alt="{{ block.image_alt | default: '' | escape }}" loading="lazy" decoding="async"></span>
+            {% endif %}
+            <span class="insight-ref-copy">
+              <span class="insight-ref-kicker">{{ block.kicker | default: "Article" }}</span>
+              <span class="insight-ref-title">{{ block.title }}</span>
+              <span class="insight-ref-summary">{{ block.summary }}</span>
+              <span class="insight-ref-domain">{{ block.url | split: "/" | slice: 2, 1 | first }}</span>
+            </span>
           </a>
               {% elsif block.type == "figure" %}
           <figure class="insight-figure{% if block.size %} insight-figure--{{ block.size }}{% endif %}"{% if block.num %} id="fig-{{ block.num }}"{% endif %}>
