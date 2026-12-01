@@ -42,6 +42,18 @@
             {% for block in entry.prose %}
               {% if block.type == "heading" %}
           <h2>{% if block.num %}<span class="insight-secnum">{{ block.num }}</span>{% endif %}{{ block.text }}</h2>
+              {% elsif block.type == "subheading" %}
+          <h3>{% if block.num %}<span class="insight-secnum">{{ block.num }}</span>{% endif %}{{ block.text }}</h3>
+              {% elsif block.type == "limit" %}
+          <p class="insight-limit" data-paragraph="{{ block.n }}"><span class="insight-limit-label">Limit.</span> {{ block.text }}</p>
+              {% elsif block.type == "thesis" %}
+          <p class="insight-thesis" data-paragraph="{{ block.n }}">{{ block.text }}</p>
+              {% elsif block.type == "list" %}
+          {% if block.ordered %}<ol class="insight-list" data-paragraph="{{ block.n }}">{% else %}<ul class="insight-list" data-paragraph="{{ block.n }}">{% endif %}
+            {% for item in block.items %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          {% if block.ordered %}</ol>{% else %}</ul>{% endif %}
               {% elsif block.type == "tldr" %}
           <aside class="insight-tldr">
             <p class="insight-tldr-label">TL;DR</p>

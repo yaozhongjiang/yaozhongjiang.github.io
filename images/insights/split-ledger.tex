@@ -1,0 +1,83 @@
+\documentclass{article}
+\usepackage[margin=1.5mm,paperwidth=16.9cm,paperheight=10.2cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,calc}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{mute}{HTML}{6B7177}
+\definecolor{accent}{HTML}{315E8C}
+\definecolor{afill}{HTML}{E6F0F7}
+\definecolor{pane}{HTML}{F3F5F7}
+\definecolor{doc}{HTML}{C9CFD5}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\small}]
+  \tikzset{
+    stroke/.style={draw=ink,line width=0.6pt,rounded corners=1.4pt},
+    box/.style={stroke,fill=white,minimum height=5.0mm,inner xsep=1.4mm},
+    abox/.style={stroke,fill=afill,minimum height=5.0mm,inner xsep=1.4mm},
+    arr/.style={-{Stealth[length=1.25mm,width=0.95mm]},ink,line width=0.6pt},
+    stepbox/.style={stroke,fill=white,minimum height=11mm,text width=2.30cm,align=center,inner xsep=0.8mm,font=\footnotesize,execute at begin node={\hyphenpenalty=10000}},
+    num/.style={font=\footnotesize\bfseries,text=accent}
+  }
+
+  % =========================== (a) one boundary ===========================
+  \draw[stroke,fill=pane] (0.20,5.05) rectangle (3.25,8.10);
+  \node[anchor=north west] at (0.36,7.95) {Context A};
+  % documents kept on this side
+  \foreach \y in {7.30,7.05,6.80,6.55,6.30,6.05} {
+    \fill[doc] (0.45,\y) rectangle (2.05,\y+0.15);
+  }
+  \fill[accent] (0.45,5.45) rectangle (1.35,5.60);
+  \node[anchor=south west,font=\footnotesize] at (1.50,5.58) {crossing $C$};
+  \draw[decorate,decoration={brace,amplitude=3pt,mirror},line width=0.5pt,ink]
+    (2.20,6.05) -- (2.20,7.45);
+  \node[anchor=west,font=\footnotesize,align=left] at (2.40,6.75) {hidden\\[-1pt]$H$};
+
+  \draw[stroke,fill=afill] (4.85,5.05) rectangle (7.90,8.10);
+  \node[anchor=north west] at (5.01,7.95) {Context B};
+  \fill[accent] (5.10,6.52) rectangle (6.00,6.69);
+  \node[anchor=west,font=\footnotesize,align=left] at (5.10,6.05)
+    {fidelity $F$: probe\\[-1pt]questions still\\[-1pt]answerable};
+
+  % boundary
+  \draw[ink,line width=0.6pt,dashed] (4.05,8.10) -- (4.05,7.05);
+  \draw[ink,line width=0.6pt,dashed] (4.05,5.95) -- (4.05,5.05);
+  % the crossing, through a check
+  \draw[arr] (1.35,5.525) -- (3.60,5.525) -- (3.60,6.60) -- (3.80,6.60);
+  \node[stroke,fill=white,minimum width=5.2mm,minimum height=5.2mm] (chk) at (4.05,6.60) {$V$};
+  \draw[arr] (4.31,6.60) -- (5.06,6.60);
+  \node[anchor=south,font=\footnotesize] at (4.05,6.98) {check};
+  \node[anchor=north,align=center] at (4.05,4.85) {(a) One boundary: what it hides, what crosses,\\[-1pt]what survives, and whether it is checked};
+
+  % ====================== (b) matched-compute arms ========================
+  \node[anchor=north,font=\footnotesize] at (11.25,8.10) {same model, tools, and total token budget};
+  \draw[ink,line width=0.5pt] (8.90,7.62) -- (8.90,7.70) -- (13.60,7.70) -- (13.60,7.62);
+  \node[box,minimum width=4.70cm] (s1) at (11.25,7.20) {Single agent, tuned prompt};
+  \node[box,minimum width=4.70cm] (s2) at (11.25,6.50) {Single agent, resets own context};
+  \node[abox,minimum width=4.70cm] (sp) at (11.25,5.80) {Split at named boundaries};
+  \draw[arr] (s1.east) -- (14.15,7.20);
+  \draw[arr] (s2.east) -- (14.15,6.50);
+  \draw[arr] (sp.east) -- (14.15,5.80);
+  \node[anchor=west] at (14.25,7.20) {$Q_1$};
+  \node[anchor=west] at (14.25,6.50) {$Q_2$};
+  \node[anchor=west] at (14.25,5.80) {$Q_s$};
+  \node[anchor=north,font=\small] at (11.70,5.42)
+    {$\Delta Q = Q_s - \max(Q_1, Q_2)$, with run variance};
+  \node[anchor=north,align=center] at (11.70,4.85) {(b) Matched-compute arms: the split is\\[-1pt]scored against the better single agent};
+
+  % =========================== (c) procedure ==============================
+  \def\yc{3.02}
+  \node[stepbox] (p1) at (1.40,\yc) {Fix model, tools,\\and token budget};
+  \node[stepbox] (p2) at (4.15,\yc) {Run both\\single-agent arms};
+  \node[stepbox,fill=afill] (p3) at (6.90,\yc) {Per boundary,\\log $H$ and $C$};
+  \node[stepbox,fill=afill] (p4) at (9.65,\yc) {Probe $F$;\\record check $V$};
+  \node[stepbox] (p5) at (12.40,\yc) {Run split; report\\$\Delta Q$ and tax};
+  \node[stepbox] (p6) at (15.15,\yc) {Plot $\Delta Q$\\vs.\ $\log(H/C)$};
+  \foreach \a/\b in {p1/p2,p2/p3,p3/p4,p4/p5,p5/p6} { \draw[arr] (\a.east) -- (\b.west); }
+  \foreach \n/\i in {p1/1,p2/2,p3/3,p4/4,p5/5,p6/6} {
+    \node[num,anchor=south] at ($(\n.north)+(0,0.08)$) {\i};
+  }
+  \node[anchor=north,align=center] at (8.28,2.15) {(c) The Split Ledger procedure. Shaded steps are logged per boundary};
+\end{tikzpicture}
+\end{document}

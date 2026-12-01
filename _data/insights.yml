@@ -4,7 +4,8 @@
 # date: YYYY-MM-DD. This is the publish time shown on the card.
 # summary: two sentences shown under the title on the card.
 # body: the paragraphs on the note's own page, used when prose is omitted.
-# prose: a headed note. Each item is a heading, a paragraph, a TL;DR, media, a reference, a figure, or a reference list.
+# prose: a headed note. Each item is a heading, a subheading, a paragraph, a limit, a thesis, a list, a TL;DR, media, a reference, a figure, or a reference list.
+# A subheading is an h3 with an optional num. A limit is a paragraph prefixed with Limit. A thesis is one set-off sentence. A list has items and ordered: true for numbers.
 # media renders this note's media at that point. A reference is a linked card: title, summary, and url.
 # A claim sets one sentence beside a figure: text, src, alt, and an optional caption.
 # refs is a short list. Each item has text and an optional url.
@@ -16,6 +17,259 @@
 # media.embed: a video embed address, used instead of src. A YouTube embed URL is the usual form.
 # Likes, comments, and view counts are not stored in this file.
 posts:
+  - slug: measure-the-cut
+    title: "Design the cut, not the agents"
+    date: "2026-12-01"
+    summary: "Six independent findings from deployments and controlled studies describe the boundary between contexts, not the number of agents. Treat a multi-agent system as a context-compression scheme, and measure each cut against one agent at matched compute."
+    dek: "A multi-agent system is a context-compression scheme. Six findings point to one mechanism, and the Split Ledger measures it."
+    prose:
+      - type: tldr
+        items:
+          - "Six findings, each standing alone, describe the boundary between two contexts, not the number of agents: what it hides, what must cross it, what survives the crossing, whether the crossing is checked, who places it, and whether anyone measured it."
+          - "Together they describe one mechanism. A boundary is a lossy channel with a checkpoint, so a multi-agent system is a context-compression scheme. Design and measure the cut, not the agents."
+          - "The Split Ledger logs, per boundary, the tokens hidden and crossing, hand-off fidelity, and whether the crossing is checked, then reports the gain over the better of two single agents at the same model, tools, and token budget."
+      - type: heading
+        num: "1"
+        text: "The question"
+      - type: p
+        n: 1
+        text: "The previous note gave a rule: add an agent only for a context boundary you can name, and measure it against one agent (<a href='/insights/coordination-before-more-agents/'>More agents help only when coordination pays</a>). This note asks what such a boundary does, and why it pays when it does. It rereads published deployments and controlled studies from law, medicine, banking, and an AI lab, and keeps only claims that hold up against their primary sources."
+      - type: p
+        n: 2
+        text: "The argument runs in steps. Section 2 sets out six findings that stand on their own. Section 3 shows that they describe one mechanism, and Section 4 states the thesis that follows. Section 5 turns the thesis into a measurement, the Split Ledger, and Sections 6 and 7 give predictions and implications. Claims that go beyond the evidence are marked as speculation."
+      - type: p
+        n: 3
+        text: "One caution holds throughout. In no case below does a split arrive alone: each also changed tools, prompts, or the harness. So each finding carries its own limit."
+      - type: heading
+        num: "2"
+        text: "Six findings"
+      - type: p
+        n: 4
+        text: "Each finding has the same form: a claim, the evidence, and its limit. None relies on another, and none is a claim about how many agents a system has."
+      - type: subheading
+        num: "F1"
+        text: "The largest gains come from keeping material out of a context"
+      - type: p
+        n: 5
+        text: "Harvey’s M&amp;A data rooms hold up to 5,000 documents and 80 million tokens. In a single-agent tool loop, no run read more than 1% of a room, and models passed 23.3% of rubric criteria on average. In a harness where a root agent hands bounded slices to sub-agents with their own windows, and only what the root prints enters its context, nearly all runs read more than 10% of the room, and the same seven models passed 62.4% <a class='insight-cite' href='#ref-1'>[1]</a>."
+      - type: reference
+        kicker: "Harvey · Legal"
+        title: "Post-Training RLM Agents for End-to-End M&amp;A Diligence"
+        summary: "A root agent that delegates bounded slices of a data room to sub-agents. Across seven models, the rubric pass rate rises from 23.3% in a tool loop to 62.4%."
+        url: "https://www.harvey.ai/blog/post-training-rlm-agents-for-m-and-a-diligence"
+      - type: p
+        n: 6
+        text: "Mount Sinai gave batches of 5 to 80 mixed clinical tasks either to one agent with every tool or to an orchestrator with one single-tool worker per task. The designs diverged once batches passed ten tasks, well inside the context window. At 80 tasks the single agent scored 16.6% and the orchestrated design 65.3%, and with GPT-4.1-mini the single agent used up to 65 times as many tokens over the run <a class='insight-cite' href='#ref-2'>[2]</a>. The authors attribute the gap to interference: each worker “receives only the tokens that matter for a single decision, so attention is not diluted across irrelevant material” <a class='insight-cite' href='#ref-2'>[2]</a>."
+      - type: reference
+        kicker: "Mount Sinai · Clinical"
+        title: "Orchestrated multi agents sustain accuracy under clinical-scale workloads compared to a single agent"
+        summary: "One agent against an orchestrator with one worker per task, on batches of 5 to 80 tasks. Accuracy diverges past ten tasks: 65.3% against 16.6% at 80."
+        url: "https://www.nature.com/articles/s44401-026-00077-0"
+      - type: p
+        n: 7
+        text: "Stanford Health Care built tumor-board summaries several ways. Clinicians rated one LLM call over 180 days of notes lower on relevance than the existing manual workflow (p = 0.005), and a design that extracted from every note and then synthesized was rated lower too (p = 0.024); the authors read this as naively expanded context. The deployed pipeline, whose curation agent removes non-relevant notes with an auditable rationale, showed no significant difference from the manual workflow on any rating, and every summary rated in its first month met the acceptability threshold <a class='insight-cite' href='#ref-3'>[3]</a>."
+      - type: reference
+        kicker: "Stanford Health Care · Clinical"
+        title: "Development, Evaluation, and Deployment of a Multi-Agent System for Thoracic Tumor Board"
+        summary: "A low-autonomy multi-agent summarizer in routine use. Long single-call and extract-everything designs lost relevance; the curated pipeline did not."
+        url: "https://keyes-timothy.github.io/files/papers/tumor_board.pdf"
+      - type: limit
+        n: 8
+        text: "Every large gain starts from a weak single agent: 23.3% at Harvey and 16.6% at Mount Sinai. Each split also changed the harness, a Python REPL at Harvey and one tool per worker at Mount Sinai, and Stanford did not test a single agent with all tools <a class='insight-cite' href='#ref-3'>[3]</a>."
+      - type: subheading
+        num: "F2"
+        text: "Splits lose, or pay heavily, when work must cross the boundary continually"
+      - type: p
+        n: 9
+        text: "Kim et al. compared four multi-agent architectures with one agent at matched compute on six benchmarks. On sequential planning (PlanCraft) every architecture lost, by 39.1% to 70.0%; on decomposable financial reasoning the best gained 80.8% <a class='insight-cite' href='#ref-4'>[4]</a>. The task, not the architecture, set the sign."
+      - type: reference
+        kicker: "Paper"
+        title: "Towards a Science of Scaling Agent Systems"
+        summary: "Four architectures against one agent at matched compute on six benchmarks. Financial reasoning gains up to 80.8%; sequential planning loses 39.1% to 70.0%."
+        url: "https://arxiv.org/abs/2512.08296"
+      - type: p
+        n: 10
+        text: "Harvey’s <a href='https://www.harvey.ai/blog/rebuilding-playbook-review-as-a-multi-agent-system'>playbook review</a> assigns one sub-agent per contract rule over a shared document, so the document and every edit must cross <a class='insight-cite' href='#ref-5'>[5]</a>. A single agent was rated excellent on quality but unacceptable on latency, which the split fixed. On long documents, input tokens “would explode exponentially” until prompts were redesigned for prefix caching, and concurrent edits needed a branch-and-merge document model <a class='insight-cite' href='#ref-5'>[5]</a>."
+      - type: limit
+        n: 11
+        text: "Dependence is read off the task type, not measured. Kim et al. report benchmark means, and Harvey grades its architectures qualitatively <a class='insight-cite' href='#ref-4'>[4]</a>, <a class='insight-cite' href='#ref-5'>[5]</a>."
+      - type: subheading
+        num: "F3"
+        text: "Meaning degrades at hand-offs unless the hand-off has a contract"
+      - type: p
+        n: 12
+        text: "CTBC Bank split a COBOL analysis prompt of about 1,000 lines, of which each run used only 30–40%, into a supervisor and seven sub-agents. Hand-offs drifted three ways: fallback chains flattened into conjunctions, conditional writes were dropped, and legacy names leaked through. The drift compounded stage by stage until a cross-agent semantic contract fixed it, with typed fields such as <code>branch_chain</code> and <code>filter_role</code> <a class='insight-cite' href='#ref-6'>[6]</a>."
+      - type: reference
+        kicker: "CTBC Bank · Banking IT"
+        title: "How CTBC Bank modernizes mainframe reverse engineering with a multi-agent pipeline on Amazon Bedrock AgentCore"
+        summary: "COBOL reverse engineering with a supervisor and seven sub-agents. Meaning drifted at hand-offs until a typed contract fixed it, and every gate is computed in code."
+        url: "https://aws.amazon.com/blogs/industries/how-ctbc-bank-modernizes-mainframe-reverse-engineering-with-a-multi-agent-pipeline-on-amazon-bedrock-agentcore/"
+      - type: p
+        n: 13
+        text: "Anthropic’s research system has sub-agents write their outputs to a filesystem and pass back references, to minimize the “game of telephone” through the lead agent <a class='insight-cite' href='#ref-7'>[7]</a>."
+      - type: reference
+        kicker: "Anthropic · AI lab"
+        title: "How we built our multi-agent research system"
+        summary: "A lead agent with parallel search sub-agents in clean contexts. Outputs bypass the lead through a filesystem, and token use explains 80% of performance variance."
+        url: "https://www.anthropic.com/engineering/multi-agent-research-system"
+      - type: limit
+        n: 14
+        text: "CTBC is a proof of concept on three report artifacts, and it did not isolate the split from revised prompts and tooling <a class='insight-cite' href='#ref-6'>[6]</a>. Anthropic reports the design choice, not a measured fidelity <a class='insight-cite' href='#ref-7'>[7]</a>."
+      - type: subheading
+        num: "F4"
+        text: "Unchecked crossings compound errors; independent checks contain them"
+      - type: p
+        n: 15
+        text: "In Kim et al., independent agents with no verifier amplified trace-level errors about 17.2 times, against 4.4 times with a central verifier <a class='insight-cite' href='#ref-4'>[4]</a>. When Harvey let sub-agents delegate a second level, with no check between levels, 10 of 14 rooms got worse, the average fell 19 points, and in 4 of those 10 no report was written at all <a class='insight-cite' href='#ref-1'>[1]</a>. At CTBC an agent gave its own deficient output full marks, so all five gates are now computed in code <a class='insight-cite' href='#ref-6'>[6]</a>."
+      - type: limit
+        n: 16
+        text: "At the task level, Kim et al. measured much smaller amplification, about 1.1 to 1.3 times. Harvey’s second-level sub-agents also gained a REPL, so depth and tools changed together <a class='insight-cite' href='#ref-4'>[4]</a>, <a class='insight-cite' href='#ref-1'>[1]</a>."
+      - type: subheading
+        num: "F5"
+        text: "Where to cut is learnable, and it moves results more than the workers do"
+      - type: p
+        n: 17
+        text: "Harvey paired four root models with three Qwen sub-agent models on 30 rooms. Changing the root moved the pass rate by about 38 points; changing the sub-agents, by about 8, although the root handled only 3.8% of input tokens <a class='insight-cite' href='#ref-1'>[1]</a>. Reinforcement learning on the root raised the pass rate from 29.9% to 63.0% and coverage from 62% to 96%. After self-distillation, the root scaled its delegation to the room: the correlation between sub-agent calls and room size rose from 0.17 to 0.84 <a class='insight-cite' href='#ref-1'>[1]</a>. <a href='https://proceedings.neurips.cc/paper_files/paper/2024/file/90d1fc07f46e31387978b88e7e057a31-Paper-Conference.pdf'>MDAgents</a>, which chooses a solo, team, or integrated structure per case, reached 81.2% in one ablation, where a fixed low-complexity setting reached 64.2% <a class='insight-cite' href='#ref-8'>[8]</a>."
+      - type: limit
+        n: 18
+        text: "The root ablation covered three Qwen workers only. Weak workers can still sink a system: in <a href='https://www.nature.com/articles/s42004-025-01776-9'>ChemGraph</a>, tool-call errors from small executor models starved the aggregator <a class='insight-cite' href='#ref-9'>[9]</a>."
+      - type: subheading
+        num: "F6"
+        text: "Almost no shipped system reports its gain against a matched single agent"
+      - type: p
+        n: 19
+        text: "Of about 18 production multi-agent systems in the cases reviewed for this note, four report any single-agent or single-call comparison, among them Anthropic’s internal evaluation, Harvey’s playbook table, and Stanford’s single-call arm <a class='insight-cite' href='#ref-7'>[7]</a>, <a class='insight-cite' href='#ref-5'>[5]</a>, <a class='insight-cite' href='#ref-3'>[3]</a>. None reports a same-model baseline at matched compute. That gap matters because compute is a rival explanation: in Anthropic’s analysis of its browsing evaluation, token usage alone explained 80% of the variance in performance, and its multi-agent system uses about 15 times the tokens of a chat, against about 4 times for one agent <a class='insight-cite' href='#ref-7'>[7]</a>. The baseline’s strength matters too: in Kim et al., coordination gains turn negative once the single agent already scores above about 45% <a class='insight-cite' href='#ref-4'>[4]</a>."
+      - type: limit
+        n: 20
+        text: "This counts what was published, not what was measured internally. Case studies may omit baselines they ran."
+      - type: heading
+        num: "3"
+        text: "The shared mechanism"
+      - type: p
+        n: 21
+        text: "Read side by side, the six findings name six properties of one object, the boundary between two contexts:"
+      - type: list
+        n: 22
+        items:
+          - "F1: what the boundary hides from the receiving context."
+          - "F2: how much must cross it."
+          - "F3: how much meaning survives the crossing."
+          - "F4: whether the crossing is checked."
+          - "F5: who decides where the boundary goes."
+          - "F6: whether anyone measured the boundary against having none."
+      - type: p
+        n: 23
+        text: "The first four are the properties of a lossy channel with a checkpoint. A boundary hides tokens from the receiving context, H, which is the benefit. It passes a compressed message across, C, which is the cost. Some fraction of the decision-relevant information survives, the fidelity F, and an independent test may check the message, V. Each boundary also pays a fixed tax in calls and repeated prompts, which is why Mount Sinai’s orchestrated design cost more tokens at small batches <a class='insight-cite' href='#ref-2'>[2]</a>. The builders of these systems say the same in their own words: “The essence of search is compression” <a class='insight-cite' href='#ref-7'>[7]</a>."
+      - type: p
+        n: 24
+        text: "The channel view predicts the sign of a split. A split gains when the relief from what it hides outweighs what is lost crossing, and when crossings are checked (F1, F3, F4). It loses, or pays heavily, when work must cross continually (F2), when unchecked crossings stack (F4), or when the single context was never overloaded (the strong-baseline result in F6). F5 then follows: if the value sits at the boundary, the component that places boundaries should matter more than the components behind them. <em>Speculation:</em> that the gain rises smoothly with the ratio H/C. No source fits this curve; the cases only order themselves consistently with it."
+      - type: heading
+        num: "4"
+        text: "The thesis"
+      - type: thesis
+        n: 25
+        text: "A multi-agent system is a context-compression scheme. Design and measure the cut, not the agents."
+      - type: p
+        n: 26
+        text: "The step from Section 3 is direct. If the value of a split is set by H, C, F, and V at each boundary, those are the quantities to design and to report. The number of agents, their personas, and their org chart measure none of them: the same four architectures gain up to 80.8% on one task and lose up to 70.0% on another <a class='insight-cite' href='#ref-4'>[4]</a>."
+      - type: p
+        n: 27
+        text: "The thesis is weakest where splits gain with nothing hidden. <a href='https://arxiv.org/html/2506.22405'>MAI-DxO</a>’s panel of five role-played doctors runs one model in one context, and it raised o3’s diagnostic accuracy from 78.6% to 81.9% while lowering test spending <a class='insight-cite' href='#ref-10'>[10]</a>. Gains of this kind are smaller than the boundary cases in F1, and the thesis does not explain them. If prediction P2 below fails, a second mechanism, diversity of reasoning, is needed alongside compression."
+      - type: heading
+        num: "5"
+        text: "The Split Ledger"
+      - type: p
+        n: 28
+        text: "The Split Ledger turns the thesis into a measurement. Every arm runs at the same model, the same tools, and the same total token budget, and the ledger logs six quantities. Each is there because a finding shows that a split can succeed or fail on it."
+      - type: list
+        n: 29
+        items:
+          - "<strong>Tokens hidden, H, per boundary.</strong> The benefit side. In F1 the gain tracks how much a boundary keeps out of the deciding context: under 1% of a data room read in one context against most of it across sub-agents <a class='insight-cite' href='#ref-1'>[1]</a>. Logging H also keeps a split that hides nothing, such as a one-context role panel, from being credited with a context effect <a class='insight-cite' href='#ref-10'>[10]</a>."
+          - "<strong>Tokens crossing, C, per boundary.</strong> The cost side. The losses in F2 come from work that must cross continually <a class='insight-cite' href='#ref-4'>[4]</a>, <a class='insight-cite' href='#ref-5'>[5]</a>. The ratio H/C is the ledger’s main explanatory variable."
+          - "<strong>Hand-off fidelity, F.</strong> The drift in F3 stayed invisible until output was compared with a ground-truth specification <a class='insight-cite' href='#ref-6'>[6]</a>. Measure it with probes: questions answerable from the hidden context, asked of the crossing message alone. Harvey’s probe-based coverage metric is the nearest precedent <a class='insight-cite' href='#ref-1'>[1]</a>."
+          - "<strong>Whether each crossing is checked, V, and by what.</strong> In F4, unverified designs amplified errors 17.2 times against 4.4 times <a class='insight-cite' href='#ref-4'>[4]</a>, and a model graded its own deficient output as perfect <a class='insight-cite' href='#ref-6'>[6]</a>. Record whether the check is independent of the model that produced the message."
+          - "<strong>A matched-compute single-agent baseline.</strong> F6: almost no shipped system has one, token usage alone explained most performance variance in one lab’s analysis <a class='insight-cite' href='#ref-7'>[7]</a>, and gains turn negative above a roughly 45% baseline <a class='insight-cite' href='#ref-4'>[4]</a>. Run two: a strong single agent with a tuned prompt, and a single agent allowed to reset or fork its own context. Report the baseline’s score, since its strength changes how a gain reads."
+          - "<strong>Split gain, ΔQ.</strong> The quality of the split minus the quality of the better single agent at equal total tokens, with its variance across runs. Report the sign, not only the size: the same four architectures range from +80.8% to −70.0% across tasks <a class='insight-cite' href='#ref-4'>[4]</a>."
+      - type: p
+        n: 30
+        text: "The ledger also records the tax, in tokens, latency, and dollars, with and without prefix caching, since caching changed the cost of Harvey’s split <a class='insight-cite' href='#ref-5'>[5]</a>. The procedure has six steps:"
+      - type: list
+        n: 31
+        ordered: true
+        items:
+          - "Fix the model, the tools, and the total token budget for every arm."
+          - "Run both single-agent arms and record their quality."
+          - "Name every boundary in the split: what it hides and what crosses. Log H and C. Treat the cut as the variable under test (F5), and compare cut placements, not agent counts."
+          - "Probe each crossing for fidelity, F, and record whether and how it is checked, V."
+          - "Run the split at the same budget over several seeds. Report ΔQ with its variance, and the tax."
+          - "Repeat across tasks and plot ΔQ against log(H/C). <em>Speculation:</em> the thesis predicts a positive slope, with the intercept set by the tax and the baseline’s strength."
+      - type: figure
+        num: "1"
+        src: "/images/insights/split-ledger.png"
+        alt: "Panel (a) shows two contexts, A and B, separated by a dashed boundary. Grey documents stay in context A, marked hidden H; one blue message crosses through a check box V into context B, marked crossing C; context B notes fidelity F as probe questions still answerable. Panel (b) shows three arms under the same model, tools, and total token budget: a single agent with a tuned prompt, a single agent that resets its own context, and a split at named boundaries, scoring Q1, Q2, and Qs, with delta Q equal to Qs minus the maximum of Q1 and Q2. Panel (c) is a six-step procedure: fix model, tools, and token budget; run both single-agent arms; per boundary, log H and C; probe F and record check V; run the split and report delta Q and tax; plot delta Q against log of H over C."
+        lead: "The Split Ledger scores a split by its boundaries, against the better of two single agents at matched compute."
+        caption: "(a) One boundary. Context A keeps most of its material (hidden, H) and sends a compressed message (crossing, C) through a check (V). Fidelity (F) is the share of probe questions about the hidden material that the message still answers. (b) The three arms share a model, tools, and total token budget; the split gain ΔQ is taken against the better single agent, with its run variance. (c) The six steps. Shaded steps are logged per boundary. The figure is a protocol schematic, not data."
+      # Related work on the Split Ledger: a short paragraph goes here, after the prior-art check.
+      - type: heading
+        num: "6"
+        text: "Predictions"
+      - type: p
+        n: 32
+        text: "If the thesis is right, five things should hold. Each states what would count against it."
+      - type: list
+        n: 33
+        items:
+          - "<strong>P1. Self-managed boundaries match multi-agent gains.</strong> A single agent that can reset or fork its own context, at matched compute, should recover most of a split’s gain where H is large. A persistent gap would mean the second agent adds something compression does not explain."
+          - "<strong>P2. Role splits without hidden context shrink against a strong single prompt.</strong> One-context panels such as MAI-DxO should lose most of their gain against a single agent given the same protocol <a class='insight-cite' href='#ref-10'>[10]</a>. If they keep it, reasoning diversity is a second mechanism."
+          - "<strong>P3. Depth pays only with checks.</strong> A second level of delegation should help only when each level’s output is independently checked. Harvey’s unchecked second level lost 19 points <a class='insight-cite' href='#ref-1'>[1]</a>; a checked one that also lost would count against the thesis."
+          - "<strong>P4. Gains fade as one context gets stronger.</strong> As long-context models improve, splits inside the window should lose their edge, while splits over material far beyond the window should keep it. Kim et al.’s 45% threshold is the current marker <a class='insight-cite' href='#ref-4'>[4]</a>."
+          - "<strong>P5. Contracts beat upgrades at fidelity.</strong> <em>Speculation:</em> on hand-off fidelity, a typed contract should raise F more than a stronger model at both ends of the boundary, as CTBC’s experience suggests but does not test <a class='insight-cite' href='#ref-6'>[6]</a>."
+      - type: heading
+        num: "7"
+        text: "Implications"
+      - type: p
+        n: 34
+        text: "<strong>For builders.</strong> Build the boundary layer before adding agents: typed hand-off contracts and code-computed gates <a class='insight-cite' href='#ref-6'>[6]</a>, artifacts passed by reference instead of relayed <a class='insight-cite' href='#ref-7'>[7]</a>, and branch-and-merge where state is shared <a class='insight-cite' href='#ref-5'>[5]</a>. Spend training on the component that places the cut, and keep workers small but not weak <a class='insight-cite' href='#ref-1'>[1]</a>, <a class='insight-cite' href='#ref-9'>[9]</a>."
+      - type: p
+        n: 35
+        text: "<strong>For buyers.</strong> Ask a vendor for the ledger: a single-agent baseline at the same model, tools, and budget; what each agent sees and what crosses; which crossings are checked, and how; how deep delegation goes; and the cost with and without caching. An answer in agent counts or persona names does not answer the question."
+      - type: p
+        n: 36
+        text: "<em>Speculation.</em> If the thesis holds, the scarce skills are designing cuts and contracts, building independent checks, and running matched baselines, and independent audits of splits are an open niche."
+      - type: heading
+        text: "References"
+      - type: refs
+        items:
+          - id: ref-1
+            text: "Grupen, Niko, Julio Pereyra, Gabe Pereyra, Charlie O’Neill, Mudith Jayasekara, Aaron Ellis-Bloor, Jonathon Liu, and Matthew Blau. 2026. Post-Training RLM Agents for End-to-End M&amp;A Diligence. Harvey, 8 September 2026."
+            url: "https://www.harvey.ai/blog/post-training-rlm-agents-for-m-and-a-diligence"
+          - id: ref-2
+            text: "Klang, Eyal, Mahmud Omar, Ganesh Raut, Reem Agbareia, Prem Timsina, Robert Freeman, Nicholas Gavin, Lisa Stump, Alexander W. Charney, Benjamin S. Glicksberg, and Girish N. Nadkarni. 2026. Orchestrated multi agents sustain accuracy under clinical-scale workloads compared to a single agent. npj Health Systems."
+            url: "https://www.nature.com/articles/s44401-026-00077-0"
+          - id: ref-3
+            text: "Ellis-Caleo, Tim, Timothy Keyes, Nerissa Ambers, Faraah Bekheet, Wen-wai Yim, Nikesh Kotecha, Nigam H. Shah, and Joel Neal. 2026. Development, Evaluation, and Deployment of a Multi-Agent System for Thoracic Tumor Board. Preprint."
+            url: "https://keyes-timothy.github.io/files/papers/tumor_board.pdf"
+          - id: ref-4
+            text: "Kim, Yubin, Ken Gu, Chanwoo Park, Chunjong Park, Samuel Schmidgall, A. Ali Heydari, Yao Yan, Zhihan Zhang, Yuchen Zhuang, Yun Liu, Mark Malhotra, Paul Pu Liang, Hae Won Park, Yuzhe Yang, Xuhai Xu, Yilun Du, Shwetak Patel, Tim Althoff, Daniel McDuff, and Xin Liu. 2025. Towards a Science of Scaling Agent Systems. arXiv:2512.08296."
+            url: "https://arxiv.org/abs/2512.08296"
+          - id: ref-5
+            text: "Patel, Maharshi, Pablo Felgueres, and Zach Huang. 2026. How We Rebuilt Playbook Review as a Multi-Agent System. Harvey, 2 September 2026."
+            url: "https://www.harvey.ai/blog/rebuilding-playbook-review-as-a-multi-agent-system"
+          - id: ref-6
+            text: "Chan, J., P. Shih, and P. Tsai. 2026. How CTBC Bank modernizes mainframe reverse engineering with a multi-agent pipeline on Amazon Bedrock AgentCore. AWS for Industries, 10 November 2026."
+            url: "https://aws.amazon.com/blogs/industries/how-ctbc-bank-modernizes-mainframe-reverse-engineering-with-a-multi-agent-pipeline-on-amazon-bedrock-agentcore/"
+          - id: ref-7
+            text: "Hadfield, Jeremy, Barry Zhang, Kenneth Lien, Florian Scholz, Jeremy Fox, and Daniel Ford. 2025. How we built our multi-agent research system. Anthropic, 13 June 2025."
+            url: "https://www.anthropic.com/engineering/multi-agent-research-system"
+          - id: ref-8
+            text: "Kim, Yubin, Chanwoo Park, Hyewon Jeong, Yik Siu Chan, Xuhai Xu, Daniel McDuff, Hyeonhoon Lee, Marzyeh Ghassemi, Cynthia Breazeal, and Hae Won Park. 2024. MDAgents: An Adaptive Collaboration of LLMs for Medical Decision-Making. Advances in Neural Information Processing Systems 37."
+            url: "https://proceedings.neurips.cc/paper_files/paper/2024/file/90d1fc07f46e31387978b88e7e057a31-Paper-Conference.pdf"
+          - id: ref-9
+            text: "Pham, Thang D., Aditya Tanikanti, and Murat Keçeli. 2025. ChemGraph as an agentic framework for computational chemistry workflows. Communications Chemistry."
+            url: "https://www.nature.com/articles/s42004-025-01776-9"
+          - id: ref-10
+            text: "Nori, Harsha, Mayank Daswani, Christopher Kelly, Scott Lundberg, Marco Tulio Ribeiro, Marc Wilson, Xiaoxuan Liu, Viknesh Sounderajah, Jonathan Carlson, Matthew P. Lungren, Bay Gross, Peter Hames, Mustafa Suleyman, Dominic King, and Eric Horvitz. 2025. Sequential Diagnosis with Language Models. arXiv:2506.22405."
+            url: "https://arxiv.org/html/2506.22405"
   - slug: coordination-before-more-agents
     title: "More agents help only when coordination pays"
     date: "2026-11-30"
