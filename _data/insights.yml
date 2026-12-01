@@ -7,6 +7,9 @@
 # prose: a headed note. Each item is a heading, a subheading, a paragraph, a limit, a thesis, a list, a TL;DR, media, a reference, a figure, or a reference list.
 # A subheading is an h3 with an optional num. A limit is a paragraph prefixed with Limit. A thesis is one set-off sentence. A list has items and ordered: true for numbers.
 # media renders this note's media at that point. A reference is a linked card: title, summary, and url.
+# A reference can set image, a copy of the linked page's og:image or main figure under /images/insights/refs/, and image_alt.
+# When the page has no such image, set image to a copy of the site's favicon and image_kind: icon.
+# cover: src and alt. An image shown on this note's card in the list, used when the note has no media.
 # A claim sets one sentence beside a figure: text, src, alt, and an optional caption.
 # refs is a short list. Each item has text and an optional url.
 # A figure is an image in the body: src, alt, and an optional caption. size: narrow caps its width, for a tall schematic.
@@ -21,6 +24,9 @@ posts:
     title: "Design the cut, not the agents"
     date: "2026-12-01"
     summary: "Six independent findings from deployments and controlled studies describe the boundary between contexts, not the number of agents. Treat a multi-agent system as a context-compression scheme, and measure each cut against one agent at the same total token budget."
+    cover:
+      src: /images/insights/boundary-ledger.png
+      alt: "Figure 1 of the note: the Boundary Ledger, which logs each boundary between contexts and the gain over one agent at the same budget."
     dek: "A multi-agent system is a context-compression scheme. Six findings point to one mechanism, and the Boundary Ledger measures it."
     prose:
       - type: tldr
@@ -57,6 +63,8 @@ posts:
         title: "Post-Training RLM Agents for End-to-End M&amp;A Diligence"
         summary: "A root agent that delegates bounded slices of a data room to sub-agents. Across seven models, the rubric pass rate rises from 23.3% in a tool loop to 62.4%."
         url: "https://www.harvey.ai/blog/post-training-rlm-agents-for-m-and-a-diligence"
+        image: /images/insights/refs/harvey-rlm-diligence.jpg
+        image_alt: "Harvey’s diagram: a data room loaded into a root agent’s Python REPL, which delegates batches to sub-agents and assembles a diligence memo."
       - type: p
         n: 6
         text: "Mount Sinai gave batches of 5 to 80 mixed clinical tasks either to one agent with every tool or to an orchestrator with one single-tool worker per task. The designs diverged once batches passed ten tasks, well inside the context window. At 80 tasks the single agent scored 16.6% and the orchestrated design 65.3%, and with GPT-4.1-mini the single agent used up to 65 times as many tokens over the run <a class='insight-cite' href='#ref-2'>[2]</a>. The authors attribute the gap to interference: each worker “receives only the tokens that matter for a single decision, so attention is not diluted across irrelevant material” <a class='insight-cite' href='#ref-2'>[2]</a>."
@@ -65,6 +73,8 @@ posts:
         title: "Orchestrated multi agents sustain accuracy under clinical-scale workloads compared to a single agent"
         summary: "One agent against an orchestrator with one worker per task, on batches of 5 to 80 tasks. Accuracy diverges past ten tasks: 65.3% against 16.6% at 80."
         url: "https://www.nature.com/articles/s44401-026-00077-0"
+        image: /images/insights/refs/nature-orchestrated-agents.jpg
+        image_alt: "Figure 1 of the paper: one LLM agent with three tools against an orchestrator with retriever, calculator, and note-fetcher workers, scored on latency, accuracy, and token usage."
       - type: p
         n: 7
         text: "Stanford Health Care built tumor-board summaries several ways. Clinicians rated one LLM call over 180 days of notes lower on relevance than the existing manual workflow (p = 0.005), and a design that extracted from every note and then synthesized was rated lower too (p = 0.024); the authors read this as naively expanded context. The deployed pipeline, whose curation agent removes non-relevant notes with an auditable rationale, showed no significant difference from the manual workflow on any rating, and every summary rated in its first month met the acceptability threshold <a class='insight-cite' href='#ref-3'>[3]</a>."
@@ -73,6 +83,8 @@ posts:
         title: "Development, Evaluation, and Deployment of a Multi-Agent System for Thoracic Tumor Board"
         summary: "A low-autonomy multi-agent summarizer in routine use. Long single-call and extract-everything designs lost relevance; the curated pipeline did not."
         url: "https://keyes-timothy.github.io/files/papers/tumor_board.pdf"
+        image: /images/insights/refs/stanford-tumor-board.jpg
+        image_alt: "Figure 3 of the paper: a data loader agent, a FHIR agent, local memory, a curation agent, and a summarization agent feeding the Epic record."
       - type: limit
         n: 8
         text: "Every large gain starts from a weak single agent: 23.3% at Harvey and 16.6% at Mount Sinai. Each split also changed the harness, a Python REPL at Harvey and one tool per worker at Mount Sinai, and Stanford did not test a single agent with all tools <a class='insight-cite' href='#ref-3'>[3]</a>."
@@ -87,6 +99,8 @@ posts:
         title: "Towards a Science of Scaling Agent Systems"
         summary: "Four architectures against one agent at matched compute on six benchmarks. Financial reasoning gains up to 80.8%; sequential planning loses 39.1% to 70.0%."
         url: "https://arxiv.org/abs/2512.08296"
+        image: /images/insights/refs/arxiv-2512-08296.jpg
+        image_alt: "Figure 1 of the paper: performance against intelligence index for a single agent and four multi-agent architectures across GPT, Gemini, and Claude models."
       - type: p
         n: 10
         text: "Harvey’s <a href='https://www.harvey.ai/blog/rebuilding-playbook-review-as-a-multi-agent-system'>playbook review</a> assigns one sub-agent per contract rule over a shared document, so the document and every edit must cross <a class='insight-cite' href='#ref-5'>[5]</a>. A single agent was rated excellent on quality but unacceptable on latency, which the split fixed. On long documents, input tokens “would explode exponentially” until prompts were redesigned for prefix caching, and concurrent edits needed a branch-and-merge document model <a class='insight-cite' href='#ref-5'>[5]</a>."
@@ -104,6 +118,8 @@ posts:
         title: "How CTBC Bank modernizes mainframe reverse engineering with a multi-agent pipeline on Amazon Bedrock AgentCore"
         summary: "COBOL reverse engineering with a supervisor and seven sub-agents. Meaning drifted at hand-offs until a typed contract fixed it, and every gate is computed in code."
         url: "https://aws.amazon.com/blogs/industries/how-ctbc-bank-modernizes-mainframe-reverse-engineering-with-a-multi-agent-pipeline-on-amazon-bedrock-agentcore/"
+        image: /images/insights/refs/aws-ctbc-pipeline.jpg
+        image_alt: "The post’s pipeline flowchart: scanner, lineage and logic, bridge, FSD writer, SQL, and unit test agents separated by quality gates G1 to G5."
       - type: p
         n: 13
         text: "Anthropic’s research system has sub-agents write their outputs to a filesystem and pass back references, to minimize the “game of telephone” through the lead agent <a class='insight-cite' href='#ref-7'>[7]</a>."
@@ -112,6 +128,8 @@ posts:
         title: "How we built our multi-agent research system"
         summary: "A lead agent with parallel search sub-agents in clean contexts. Outputs bypass the lead through a filesystem, and token use explains 80% of performance variance."
         url: "https://www.anthropic.com/engineering/multi-agent-research-system"
+        image: /images/insights/refs/anthropic-research-system.jpg
+        image_alt: "Anthropic’s architecture diagram: a lead agent with memory and a citations subagent dispatching three search subagents."
       - type: limit
         n: 14
         text: "CTBC is a proof of concept on three report artifacts, and it did not isolate the split from revised prompts and tooling <a class='insight-cite' href='#ref-6'>[6]</a>. Anthropic reports the design choice, not a measured fidelity <a class='insight-cite' href='#ref-7'>[7]</a>."
@@ -334,6 +352,8 @@ posts:
         title: "Building multi-agent systems: When and how to use them"
         summary: "Anthropic’s account of when a second context beats one agent, and when it does not. The cut is the context the work needs, not the job title."
         url: "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them"
+        image: /images/insights/refs/claude-multi-agent-systems.jpg
+        image_alt: "The article’s cover illustration: a balance with three small circles on one side and one large circle on the other."
       - type: p
         n: 2
         text: "A team of agents is several model instances, each with its own context, on one task <a class='insight-cite' href='#ref-4'>[4]</a>. A single agent can already call tools and keep one window. The system changes only when a second window beats that agent on the goal you set, after the extra tokens and the handoff <a class='insight-cite' href='#ref-3'>[3]</a>, <a class='insight-cite' href='#ref-4'>[4]</a>."

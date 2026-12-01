@@ -111,10 +111,16 @@ author_profile: false
       </div>
     <ul class="insight-cards">
       {% for post in site.data.insights.posts %}
-      <li class="insight-card{% unless post.media %} insight-card--text{% endunless %}" id="{{ post.slug }}" data-insight="{{ post.slug }}" data-date="{{ post.date }}" data-order="{{ forloop.index0 }}">
+      <li class="insight-card{% unless post.media or post.cover %} insight-card--text{% endunless %}" id="{{ post.slug }}" data-insight="{{ post.slug }}" data-date="{{ post.date }}" data-order="{{ forloop.index0 }}">
         {% if post.media %}
         <div class="insight-card-media">
           {% include insight-media.html %}
+        </div>
+        {% elsif post.cover %}
+        <div class="insight-card-media">
+          <a class="insight-card-cover" href="{{ '/insights/' | append: post.slug | append: '/' | relative_url }}" target="_self" tabindex="-1" aria-hidden="true">
+            <img src="{{ post.cover.src | relative_url }}" alt="{{ post.cover.alt | default: '' | escape }}" loading="lazy" decoding="async">
+          </a>
         </div>
         {% endif %}
         <div class="insight-card-copy">
