@@ -170,7 +170,7 @@
         Design the cut, not the agents
         
       </h1>
-      <p class="insight-dek">A multi-agent system is a context-compression scheme. Six findings point to one mechanism, and the Boundary Ledger measures it.</p>
+      <p class="insight-dek">What deployments and controlled studies say about where to split an agent system, and how to measure the split.</p>
       
       <p class="insight-byline">A note by Zhongjiang Yao.</p>
       
@@ -202,7 +202,7 @@
               
               <li>Six findings, each standing alone, describe the boundary between two contexts, not the number of agents: what it hides, what must cross it, what survives the crossing, whether the crossing is checked, who places it, and whether anyone measured it.</li>
               
-              <li>Together they fit one mechanism, taken from information-bottleneck views of multi-agent design: a boundary is a lossy channel with a checkpoint, so a multi-agent system is a context-compression scheme. Design and measure the cut, not the agents.</li>
+              <li>Together they fit one mechanism, taken from information-bottleneck views of multi-agent design: a boundary is a lossy channel with a checkpoint, so a multi-agent system is a context-compression scheme.</li>
               
               <li>The Boundary Ledger logs, per boundary, the tokens hidden and crossing, hand-off fidelity, and whether the crossing is checked, then reports the gain over the better of two single agents at the same model, tools, and total token budget.</li>
               
@@ -211,7 +211,7 @@
               
             
               
-          <h2><span class="insight-secnum">1</span>The question</h2>
+          <h2>A rule still needs a reason</h2>
               
             
               
@@ -219,23 +219,15 @@
               
             
               
-          <p data-paragraph="2">The argument runs in steps. Section 2 sets out six findings that stand on their own. Section 3 shows that they describe one mechanism, and Section 4 states the thesis that follows. Section 5 turns the thesis into a measurement, the Boundary Ledger, and Sections 6 and 7 give predictions and implications. Claims that go beyond the evidence are marked as speculation.</p>
+          <p data-paragraph="3">One caution holds throughout. In no case below does a split arrive alone: each also changed tools, prompts, or the harness. So each finding carries its own limit, and claims that go beyond the evidence are marked as speculation.</p>
               
             
               
-          <p data-paragraph="3">One caution holds throughout. In no case below does a split arrive alone: each also changed tools, prompts, or the harness. So each finding carries its own limit.</p>
+          <h2>Six findings, all about the boundary</h2>
               
             
               
-          <h2><span class="insight-secnum">2</span>Six findings</h2>
-              
-            
-              
-          <p data-paragraph="4">Each finding has the same form: a claim, the evidence, and its limit. None relies on another, and none is a claim about how many agents a system has.</p>
-              
-            
-              
-          <h3><span class="insight-secnum">F1</span>The largest gains come from keeping material out of a context</h3>
+          <h3><span class="insight-secnum">1</span>The largest gains come from keeping material out of a context</h3>
               
             
               
@@ -250,7 +242,7 @@
             <span class="insight-ref-copy">
               <span class="insight-ref-kicker">Harvey · Legal</span>
               <span class="insight-ref-title">Post-Training RLM Agents for End-to-End M&amp;A Diligence</span>
-              <span class="insight-ref-summary">A root agent that delegates bounded slices of a data room to sub-agents. Across seven models, the rubric pass rate rises from 23.3% in a tool loop to 62.4%.</span>
+              <span class="insight-ref-summary">A root agent that delegates bounded slices of a data room to sub-agents, compared with a single-agent tool loop across seven models and then post-trained.</span>
               <span class="insight-ref-domain">www.harvey.ai</span>
             </span>
           </a>
@@ -268,7 +260,7 @@
             <span class="insight-ref-copy">
               <span class="insight-ref-kicker">Mount Sinai · Clinical</span>
               <span class="insight-ref-title">Orchestrated multi agents sustain accuracy under clinical-scale workloads compared to a single agent</span>
-              <span class="insight-ref-summary">One agent against an orchestrator with one worker per task, on batches of 5 to 80 tasks. Accuracy diverges past ten tasks: 65.3% against 16.6% at 80.</span>
+              <span class="insight-ref-summary">One agent against an orchestrator with one worker per task, scored on accuracy, latency, and token use as clinical batches grow.</span>
               <span class="insight-ref-domain">www.nature.com</span>
             </span>
           </a>
@@ -286,7 +278,7 @@
             <span class="insight-ref-copy">
               <span class="insight-ref-kicker">Stanford Health Care · Clinical</span>
               <span class="insight-ref-title">Development, Evaluation, and Deployment of a Multi-Agent System for Thoracic Tumor Board</span>
-              <span class="insight-ref-summary">A low-autonomy multi-agent summarizer in routine use. Long single-call and extract-everything designs lost relevance; the curated pipeline did not.</span>
+              <span class="insight-ref-summary">A low-autonomy multi-agent summarizer in routine use, evaluated by clinicians against the manual workflow and against simpler designs.</span>
               <span class="insight-ref-domain">keyes-timothy.github.io</span>
             </span>
           </a>
@@ -297,7 +289,7 @@
               
             
               
-          <h3><span class="insight-secnum">F2</span>Splits lose, or pay heavily, when work must cross the boundary continually</h3>
+          <h3><span class="insight-secnum">2</span>Splits lose, or pay heavily, when work must cross the boundary continually</h3>
               
             
               
@@ -312,7 +304,7 @@
             <span class="insight-ref-copy">
               <span class="insight-ref-kicker">Paper</span>
               <span class="insight-ref-title">Towards a Science of Scaling Agent Systems</span>
-              <span class="insight-ref-summary">Four architectures against one agent at matched compute on six benchmarks. Financial reasoning gains up to 80.8%; sequential planning loses 39.1% to 70.0%.</span>
+              <span class="insight-ref-summary">Four multi-agent architectures against one agent at matched compute on six benchmarks, with measured error amplification.</span>
               <span class="insight-ref-domain">arxiv.org</span>
             </span>
           </a>
@@ -327,7 +319,7 @@
               
             
               
-          <h3><span class="insight-secnum">F3</span>Meaning degrades at hand-offs unless the hand-off has a contract</h3>
+          <h3><span class="insight-secnum">3</span>Meaning degrades at hand-offs unless the hand-off has a contract</h3>
               
             
               
@@ -342,7 +334,7 @@
             <span class="insight-ref-copy">
               <span class="insight-ref-kicker">CTBC Bank · Banking IT</span>
               <span class="insight-ref-title">How CTBC Bank modernizes mainframe reverse engineering with a multi-agent pipeline on Amazon Bedrock AgentCore</span>
-              <span class="insight-ref-summary">COBOL reverse engineering with a supervisor and seven sub-agents. Meaning drifted at hand-offs until a typed contract fixed it, and every gate is computed in code.</span>
+              <span class="insight-ref-summary">COBOL reverse engineering with a supervisor, seven sub-agents, and quality gates between stages.</span>
               <span class="insight-ref-domain">aws.amazon.com</span>
             </span>
           </a>
@@ -360,7 +352,7 @@
             <span class="insight-ref-copy">
               <span class="insight-ref-kicker">Anthropic · AI lab</span>
               <span class="insight-ref-title">How we built our multi-agent research system</span>
-              <span class="insight-ref-summary">A lead agent with parallel search sub-agents in clean contexts. Outputs bypass the lead through a filesystem, and token use explains 80% of performance variance.</span>
+              <span class="insight-ref-summary">A lead agent with parallel search sub-agents in clean contexts, and what its builders learned about prompts, evaluation, and token cost.</span>
               <span class="insight-ref-domain">www.anthropic.com</span>
             </span>
           </a>
@@ -371,7 +363,7 @@
               
             
               
-          <h3><span class="insight-secnum">F4</span>Unchecked crossings compound errors; independent checks contain them</h3>
+          <h3><span class="insight-secnum">4</span>Unchecked crossings compound errors; independent checks contain them</h3>
               
             
               
@@ -383,7 +375,7 @@
               
             
               
-          <h3><span class="insight-secnum">F5</span>Where to cut is learnable, and it moves results more than the workers do</h3>
+          <h3><span class="insight-secnum">5</span>Where to cut is learnable, and it moves results more than the workers do</h3>
               
             
               
@@ -395,7 +387,7 @@
               
             
               
-          <h3><span class="insight-secnum">F6</span>Almost no shipped system reports its gain against a matched single agent</h3>
+          <h3><span class="insight-secnum">6</span>No shipped system reviewed here reports its gain against a matched single agent</h3>
               
             
               
@@ -407,7 +399,7 @@
               
             
               
-          <h2><span class="insight-secnum">3</span>The shared mechanism</h2>
+          <h2>Each boundary is a lossy channel with a checkpoint</h2>
               
             
               
@@ -415,21 +407,21 @@
               
             
               
-          <ul class="insight-list" data-paragraph="22">
+          <ol class="insight-list" data-paragraph="22">
             
-            <li>F1: what the boundary hides from the receiving context.</li>
+            <li>what the boundary hides from the receiving context;</li>
             
-            <li>F2: how much must cross it.</li>
+            <li>how much must cross it;</li>
             
-            <li>F3: how much meaning survives the crossing.</li>
+            <li>how much meaning survives the crossing;</li>
             
-            <li>F4: whether the crossing is checked.</li>
+            <li>whether the crossing is checked;</li>
             
-            <li>F5: who decides where the boundary goes.</li>
+            <li>who decides where the boundary goes;</li>
             
-            <li>F6: whether anyone measured the boundary against having none.</li>
+            <li>whether anyone measured the boundary against having none.</li>
             
-          </ul>
+          </ol>
               
             
               
@@ -437,15 +429,15 @@
               
             
               
-          <p data-paragraph="24">The channel view predicts the sign of a split. A split gains when the relief from what it hides outweighs what is lost crossing, and when crossings are checked (F1, F3, F4). It loses, or pays heavily, when work must cross continually (F2), when unchecked crossings stack (F4), or when the single context was never overloaded (the strong-baseline result in F6). F5 then follows: if the value sits at the boundary, the component that places boundaries should matter more than the components behind them. <em>Speculation:</em> that the gain rises smoothly with the ratio <i>H</i>/<i>C</i>. Yu et al. and Anchan and Sen give the nearest functional forms <a class="insight-cite" href="#ref-10">[10]</a>, <a class="insight-cite" href="#ref-11">[11]</a>, but no source we found fits gain against <i>H</i>/<i>C</i>; the cases only order themselves consistently with it.</p>
+          <p data-paragraph="24">The channel view predicts the sign of a split. A split gains when the relief from what it hides outweighs what is lost crossing, and when crossings are checked (findings 1, 3, and 4). It loses, or pays heavily, when work must cross continually (finding 2), when unchecked crossings stack (finding 4), or when the single context was never overloaded (the strong-baseline result in finding 6). Finding 5 then follows: if the value sits at the boundary, the component that places boundaries should matter more than the components behind them. <em>Speculation:</em> the gain rises smoothly with the ratio <i>H</i>/<i>C</i>. Yu et al. and Anchan and Sen give the nearest functional forms <a class="insight-cite" href="#ref-10">[10]</a>, <a class="insight-cite" href="#ref-11">[11]</a>, but no source found for this note fits gain against <i>H</i>/<i>C</i>; the cases only order themselves consistently with it.</p>
               
             
               
-          <p data-paragraph="25">This channel view is prior work, not ours. Yu et al. cast multi-agent design as an information-bottleneck problem, in which a split gains when context reduction outweighs the information lost in bounded relays <a class="insight-cite" href="#ref-10">[10]</a>. Kim et al. describe inter-agent messages as a lossy compression of the global context <a class="insight-cite" href="#ref-4">[4]</a>. Anchan and Sen weigh the attention cost a reset avoids against the cost of a hand-off, and model verifiers at decomposition boundaries <a class="insight-cite" href="#ref-11">[11]</a>. Builders say the same: “The essence of search is compression” <a class="insight-cite" href="#ref-7">[7]</a>. What this section adds is only the reading of six case findings as properties of that channel.</p>
+          <p data-paragraph="25">This channel view is prior work, not this note’s. Yu et al. cast multi-agent design as an information-bottleneck problem, in which a split gains when context reduction outweighs the information lost in bounded relays <a class="insight-cite" href="#ref-10">[10]</a>. Kim et al. describe inter-agent messages as a lossy compression of the global context <a class="insight-cite" href="#ref-4">[4]</a>. Anchan and Sen weigh the attention cost a reset avoids against the cost of a hand-off, and model verifiers at decomposition boundaries <a class="insight-cite" href="#ref-11">[11]</a>. Builders say the same: “The essence of search is compression” <a class="insight-cite" href="#ref-7">[7]</a>. What this note adds to the channel view is only the reading of six case findings as its properties.</p>
               
             
               
-          <h2><span class="insight-secnum">4</span>The thesis</h2>
+          <h2>What to design, and where the argument is weakest</h2>
               
             
               
@@ -453,41 +445,41 @@
               
             
               
-          <p data-paragraph="27">The thesis is a synthesis of the information-bottleneck view above, applied to deployed systems, not a new theory <a class="insight-cite" href="#ref-10">[10]</a>, <a class="insight-cite" href="#ref-11">[11]</a>, <a class="insight-cite" href="#ref-12">[12]</a>. The step from Section 3 is direct. If the value of a split is set by <i>H</i>, <i>C</i>, <i>F</i>, and <i>V</i> at each boundary, those are the quantities to design and to report. The number of agents, their personas, and their org chart measure none of them: the same four architectures gain up to 80.8% on one task and lose up to 70.0% on another <a class="insight-cite" href="#ref-4">[4]</a>.</p>
+          <p data-paragraph="27">The step from the channel view is direct. If the value of a split is set by <i>H</i>, <i>C</i>, <i>F</i>, and <i>V</i> at each boundary, those are the quantities to design and to report. The number of agents, their personas, and their org chart measure none of them: in finding 2, the same four architectures gain on one task and lose on another <a class="insight-cite" href="#ref-4">[4]</a>.</p>
               
             
               
-          <p data-paragraph="28">The thesis is weakest where splits gain with nothing hidden. <a href="https://arxiv.org/html/2506.22405">MAI-DxO</a>’s panel of five role-played doctors runs one model in one context, and it raised o3’s diagnostic accuracy from 78.6% to 81.9% while lowering test spending <a class="insight-cite" href="#ref-13">[13]</a>. Gains of this kind are smaller than the boundary cases in F1, and the thesis does not explain them. If prediction P2 below fails, a second mechanism, diversity of reasoning, is needed alongside compression.</p>
+          <p data-paragraph="28">The argument is weakest where splits gain with nothing hidden. <a href="https://arxiv.org/html/2506.22405">MAI-DxO</a>’s panel of five role-played doctors runs one model in one context, and it raised o3’s diagnostic accuracy from 78.6% to 81.9% while lowering test spending <a class="insight-cite" href="#ref-13">[13]</a>. Gains of this kind are smaller than the boundary cases in finding 1, and compression does not explain them. The second prediction below tests whether a second mechanism is needed.</p>
               
             
               
-          <h2><span class="insight-secnum">5</span>The Boundary Ledger</h2>
+          <h2>Measuring a cut: the Boundary Ledger</h2>
               
             
               
-          <p data-paragraph="29">The Boundary Ledger turns the thesis into a measurement. Every arm runs at the same model, the same tools, and the same total token budget, and the ledger logs five quantities and one baseline (Figure 1). Each is there because a finding shows that a split can succeed or fail on it.</p>
+          <p data-paragraph="29">The Boundary Ledger turns the argument into a measurement. It logs five quantities and runs two matched baselines (Figure 1). Each is there because a finding shows that a split can succeed or fail on it.</p>
               
             
               
           <ul class="insight-list" data-paragraph="30">
             
-            <li><strong>Tokens hidden, <i>H</i>, per boundary.</strong> The benefit side. In F1 the gain tracks how much a boundary keeps out of the deciding context: under 1% of a data room read in one context against most of it across sub-agents <a class="insight-cite" href="#ref-1">[1]</a>. Logging <i>H</i> also keeps a split that hides nothing, such as a one-context role panel, from being credited with a context effect <a class="insight-cite" href="#ref-13">[13]</a>.</li>
+            <li><strong>Tokens hidden, <i>H</i>, per boundary.</strong> The benefit side: in finding 1 the gain tracks how much a boundary keeps out of the deciding context. Logging <i>H</i> also keeps a split that hides nothing, such as a one-context role panel, from being credited with a context effect <a class="insight-cite" href="#ref-13">[13]</a>.</li>
             
-            <li><strong>Tokens crossing, <i>C</i>, per boundary.</strong> The cost side. The losses in F2 come from work that must cross continually <a class="insight-cite" href="#ref-4">[4]</a>, <a class="insight-cite" href="#ref-5">[5]</a>. The ratio <i>H</i>/<i>C</i> is the ledger’s main explanatory variable.</li>
+            <li><strong>Tokens crossing, <i>C</i>, per boundary.</strong> The cost side: the losses in finding 2 come from work that must cross continually. The ratio <i>H</i>/<i>C</i> is the ledger’s main explanatory variable.</li>
             
-            <li><strong>Hand-off fidelity, <i>F</i>.</strong> The drift in F3 stayed invisible until output was compared with a ground-truth specification <a class="insight-cite" href="#ref-6">[6]</a>. Measure it with probes, following QAGS: questions answerable from the hidden context, asked of the crossing message alone <a class="insight-cite" href="#ref-14">[14]</a>. Harvey’s probe-based coverage metric is a precedent inside a deployed system <a class="insight-cite" href="#ref-1">[1]</a>.</li>
+            <li><strong>Hand-off fidelity, <i>F</i>, per boundary.</strong> The drift in finding 3 stayed invisible until output was compared with a ground-truth specification <a class="insight-cite" href="#ref-6">[6]</a>. Measure it with probes, following QAGS: questions answerable from the hidden context, asked of the crossing message alone <a class="insight-cite" href="#ref-14">[14]</a>. Harvey’s probe-based coverage metric is a precedent inside a deployed system <a class="insight-cite" href="#ref-1">[1]</a>.</li>
             
-            <li><strong>Independent check, <i>V</i>: whether and by what each crossing is independently checked.</strong> In F4, unverified designs amplified errors 17.2 times against 4.4 times <a class="insight-cite" href="#ref-4">[4]</a>, and a model graded its own deficient output as perfect <a class="insight-cite" href="#ref-6">[6]</a>. A check by the model that produced the message does not count as independent.</li>
+            <li><strong>Independent check, <i>V</i>, per boundary.</strong> Record whether each crossing is checked, and by what; finding 4 shows what unchecked crossings cost. A check by the model that produced the message does not count as independent.</li>
             
-            <li><strong>A matched-compute single-agent baseline.</strong> F6: almost no shipped system has one, token usage alone explained most performance variance in one lab’s analysis <a class="insight-cite" href="#ref-7">[7]</a>, and gains turn negative above a roughly 45% baseline <a class="insight-cite" href="#ref-4">[4]</a>. Run two: a single agent with a tuned prompt, and a single agent that resets or folds its own context. Report the baseline’s score, since its strength changes how a gain reads.</li>
+            <li><strong>Two matched single-agent baselines.</strong> Finding 6 gives the reasons: no shipped system reviewed here has one, compute is a rival explanation, and a strong baseline changes the sign. Run a single agent with a tuned prompt, and a single agent that resets or folds its own context. Report both scores, since the baseline’s strength changes how a gain reads.</li>
             
-            <li><strong>Split gain, Δ<i>Q</i>.</strong> Write <i>Q</i><sub>1</sub> and <i>Q</i><sub>2</sub> for the quality of the two single-agent arms and <i>Q</i><sub>s</sub> for the split, all at the same total token budget. Then Δ<i>Q</i> = <i>Q</i><sub>s</sub> − max(<i>Q</i><sub>1</sub>, <i>Q</i><sub>2</sub>), reported as its mean and variance across seeds. This is Liu, Kong, and Pei’s budgeted synergy, measured in tokens <a class="insight-cite" href="#ref-15">[15]</a>. Report the sign, not only the size: relative to one agent, Kim et al.’s four architectures range from +80.8% to −70.0% across tasks <a class="insight-cite" href="#ref-4">[4]</a>.</li>
+            <li><strong>Split gain, Δ<i>Q</i>.</strong> Write <i>Q</i><sub>1</sub> and <i>Q</i><sub>2</sub> for the quality of the two single-agent arms and <i>Q</i><sub>s</sub> for the split, all at the same total token budget. Then Δ<i>Q</i> = <i>Q</i><sub>s</sub> − max(<i>Q</i><sub>1</sub>, <i>Q</i><sub>2</sub>), reported as its mean and variance across seeds. This is Liu, Kong, and Pei’s budgeted synergy, measured in tokens <a class="insight-cite" href="#ref-15">[15]</a>. Report the sign, not only the size, since the same architectures gain on one task and lose on another (finding 2).</li>
             
           </ul>
               
             
               
-          <p data-paragraph="31">The ledger also records the boundary overhead, the fixed cost of extra calls and repeated prompts, in tokens, latency, and dollars, with and without prefix caching, since caching changed the cost of Harvey’s split <a class="insight-cite" href="#ref-5">[5]</a>. The procedure has six steps:</p>
+          <p data-paragraph="31">The ledger also records the boundary overhead in tokens, latency, and dollars, with and without prefix caching, since caching changed the cost of Harvey’s split <a class="insight-cite" href="#ref-5">[5]</a>. The procedure has six steps:</p>
               
             
               
@@ -497,13 +489,13 @@
             
             <li>Run both single-agent arms over several seeds and record their quality, <i>Q</i><sub>1</sub> and <i>Q</i><sub>2</sub>.</li>
             
-            <li>Run the split arm at the same total token budget over the same seeds. Name every boundary, what it hides and what crosses, and log <i>H</i> and <i>C</i> per boundary as it runs. Treat the cut as the variable under test (F5), and compare cut placements, not agent counts.</li>
+            <li>Run the split arm at the same total token budget over the same seeds. Name every boundary, what it hides and what crosses, and log <i>H</i> and <i>C</i> per boundary as it runs. Treat the cut as the variable under test (finding 5), and compare cut placements, not agent counts.</li>
             
-            <li>On the same runs, probe each crossing for fidelity, <i>F</i>, and record <i>V</i>: whether and by what each crossing is independently checked.</li>
+            <li>On the same runs, probe each crossing for fidelity, <i>F</i>, and record its check, <i>V</i>.</li>
             
-            <li>Compute Δ<i>Q</i> = <i>Q</i><sub>s</sub> − max(<i>Q</i><sub>1</sub>, <i>Q</i><sub>2</sub>), with its mean and variance across seeds, and the boundary overhead.</li>
+            <li>Compute Δ<i>Q</i> across seeds, and the boundary overhead.</li>
             
-            <li>Repeat across tasks. For each task, sum <i>H</i> and <i>C</i> over its boundaries to get one value of log(<i>H</i>/<i>C</i>), and plot Δ<i>Q</i> against it. <em>Speculation:</em> the thesis predicts a positive slope, with the intercept set by the boundary overhead and the baseline’s strength.</li>
+            <li>Repeat across tasks. For each task, sum <i>H</i> and <i>C</i> over its boundaries to get one value of log(<i>H</i>/<i>C</i>), and plot Δ<i>Q</i> against it. This tests the speculation in the channel view: a positive slope, with the intercept set by the boundary overhead and the baseline’s strength.</li>
             
           </ol>
               
@@ -512,41 +504,41 @@
           <figure class="insight-figure insight-figure--narrow" id="fig-1">
             <img src="/images/insights/boundary-ledger.png" alt="Panel (a), One boundary: two grey panes, context A and context B, separated by a vertical dashed line, the boundary. In context A, four grey bars marked hidden H stay inside A. A dark-blue bar in A, labelled crossing C, sends an arrow through a dashed box labelled V on the boundary, marked independent check V (optional), into context B, where a shorter, lighter blue bar is labelled fidelity F. Panel (b), Matched arms: under a bracket reading same model, tools, and total token budget, three boxes: single agent, tuned prompt, giving Q1; single agent, reset or fold own context, giving Q2; and split at named boundaries, shaded light blue, giving Qs. A brace labelled max joins Q1 and Q2, and the equation reads delta Q equals Qs minus the maximum of Q1 and Q2." />
             
-            <figcaption><span class="insight-fignum">Figure 1:</span> <strong>The Boundary Ledger scores a split by its boundaries, against the better of two single agents at the same total token budget.</strong> (a) One boundary between context A and context B (grey panes); the dashed line is the boundary. Grey bars are tokens hidden from B (<i>H</i>). The dark-blue bar is the message that crosses (<i>C</i>); the shorter, lighter blue bar is what B receives, and fidelity (<i>F</i>) is the share of probe questions about the hidden tokens that it still answers. The dashed box is <i>V</i>: whether and by what the crossing is independently checked. It is dashed because a crossing may have no check. (b) Three arms at the same model, tools, and total token budget: a single agent with a tuned prompt (<i>Q</i><sub>1</sub>), a single agent that resets or folds its own context (<i>Q</i><sub>2</sub>), and the split, the only element shaded light blue (<i>Q</i><sub>s</sub>). The brace takes the better single agent, so Δ<i>Q</i> = <i>Q</i><sub>s</sub> − max(<i>Q</i><sub>1</sub>, <i>Q</i><sub>2</sub>), reported as its mean and variance across seeds. The boundary overhead is logged alongside Δ<i>Q</i>, and the six steps are listed above. The figure is a protocol schematic, not data.</figcaption>
+            <figcaption><span class="insight-fignum">Figure 1:</span> <strong>The Boundary Ledger scores a split by its boundaries, against the better of two single agents at the same total token budget.</strong> (a) One boundary between context A and context B (grey panes); the dashed line is the boundary. Grey bars are tokens hidden from B (<i>H</i>). The dark-blue bar is the message that crosses (<i>C</i>); the shorter, lighter blue bar is what B receives, and fidelity (<i>F</i>) is the share of probe questions about the hidden tokens that it still answers. The dashed box is the independent check, <i>V</i>; it is dashed because a crossing may have no check. (b) Three arms at the same model, tools, and total token budget: a single agent with a tuned prompt (<i>Q</i><sub>1</sub>), a single agent that resets or folds its own context (<i>Q</i><sub>2</sub>), and the split, the only element shaded light blue (<i>Q</i><sub>s</sub>). The brace takes the better single agent, so Δ<i>Q</i> = <i>Q</i><sub>s</sub> − max(<i>Q</i><sub>1</sub>, <i>Q</i><sub>2</sub>). The figure is a protocol schematic, not data.</figcaption>
             
           </figure>
               
             
               
-          <p data-paragraph="33"><strong>Related work.</strong> None of the ledger’s parts is new. The compression and information-bottleneck framing comes from Yu et al., Kim et al., Tran and Kiela, and Anchan and Sen <a class="insight-cite" href="#ref-10">[10]</a>, <a class="insight-cite" href="#ref-4">[4]</a>, <a class="insight-cite" href="#ref-12">[12]</a>, <a class="insight-cite" href="#ref-11">[11]</a>, and from earlier information-bottleneck work on agent messages in multi-agent reinforcement learning <a class="insight-cite" href="#ref-16">[16]</a>, <a class="insight-cite" href="#ref-17">[17]</a>. Scoring a split against the best single agent at the same total budget is budgeted synergy <a class="insight-cite" href="#ref-15">[15]</a>, and matched or strong-prompt single-agent baselines are established practice <a class="insight-cite" href="#ref-18">[18]</a>, <a class="insight-cite" href="#ref-12">[12]</a>, <a class="insight-cite" href="#ref-19">[19]</a>. Hand-off fidelity has been estimated as the mutual information between a context and its compression <a class="insight-cite" href="#ref-20">[20]</a>, and the probe method is QAGS applied to agent boundaries <a class="insight-cite" href="#ref-14">[14]</a>. Missing or superficial verification is a documented failure mode <a class="insight-cite" href="#ref-21">[21]</a>, and Anchan and Sen model the value of a fresh-context check at a boundary <a class="insight-cite" href="#ref-11">[11]</a>. What the ledger contributes is the combination: logging the tokens each boundary keeps out of the receiver, <i>H</i>, next to the tokens that cross it; plotting Δ<i>Q</i> against log(<i>H</i>/<i>C</i>) across tasks; requiring a single agent that resets or folds its own context, as in Context-Folding <a class="insight-cite" href="#ref-22">[22]</a>, as a second matched baseline; and one per-boundary reporting format for all of it. That is a measurement standard built on the work above, not a new theory.</p>
+          <p data-paragraph="33">None of the ledger’s parts is new. Beyond the channel view credited above, the compression framing draws on Tran and Kiela <a class="insight-cite" href="#ref-12">[12]</a> and on earlier information-bottleneck work on agent messages in multi-agent reinforcement learning <a class="insight-cite" href="#ref-16">[16]</a>, <a class="insight-cite" href="#ref-17">[17]</a>. Scoring a split against the better single agent at the same total token budget is budgeted synergy <a class="insight-cite" href="#ref-15">[15]</a>, and matched or strong-prompt single-agent baselines are established practice <a class="insight-cite" href="#ref-18">[18]</a>, <a class="insight-cite" href="#ref-12">[12]</a>, <a class="insight-cite" href="#ref-19">[19]</a>. Hand-off fidelity has been estimated as the mutual information between a context and its compression <a class="insight-cite" href="#ref-20">[20]</a>, and the probe method is QAGS applied to agent boundaries <a class="insight-cite" href="#ref-14">[14]</a>. Missing or superficial verification is a documented failure mode <a class="insight-cite" href="#ref-21">[21]</a>, and Anchan and Sen model the value of a fresh-context check at a boundary <a class="insight-cite" href="#ref-11">[11]</a>. What the ledger contributes is the combination: logging the tokens each boundary keeps out of the receiver, <i>H</i>, next to the tokens that cross it; plotting Δ<i>Q</i> against log(<i>H</i>/<i>C</i>) across tasks; requiring a single agent that resets or folds its own context, as in Context-Folding <a class="insight-cite" href="#ref-22">[22]</a>, as a second matched baseline; and one per-boundary reporting format for all of it.</p>
               
             
               
-          <h2><span class="insight-secnum">6</span>Predictions</h2>
+          <h2>Five ways the argument could fail</h2>
               
             
               
-          <p data-paragraph="34">If the thesis is right, five things should hold. Each states what would count against it.</p>
+          <p data-paragraph="34">If the argument is right, five things should hold. A result against any of them counts against it.</p>
               
             
               
           <ul class="insight-list" data-paragraph="35">
             
-            <li><strong>P1. Self-managed boundaries match multi-agent gains.</strong> A single agent that resets or folds its own context, at the same total token budget, should recover most of a split’s gain where <i>H</i> is large. A persistent gap would mean the second agent adds something compression does not explain.</li>
+            <li><strong>Self-managed boundaries match multi-agent gains.</strong> A single agent that resets or folds its own context, at the same total token budget, should recover most of a split’s gain where <i>H</i> is large. A persistent gap would mean the second agent adds something compression does not explain.</li>
             
-            <li><strong>P2. Role splits without hidden context shrink against a strong single prompt.</strong> One-context panels such as MAI-DxO should lose most of their gain against a single agent given the same protocol <a class="insight-cite" href="#ref-13">[13]</a>. If they keep it, reasoning diversity is a second mechanism.</li>
+            <li><strong>Role splits without hidden context shrink against a strong single prompt.</strong> One-context panels such as MAI-DxO should lose most of their gain against a single agent given the same protocol <a class="insight-cite" href="#ref-13">[13]</a>. If they keep it, reasoning diversity is a second mechanism.</li>
             
-            <li><strong>P3. Depth pays only with checks.</strong> A second level of delegation should help only when each level’s output is independently checked. Harvey’s unchecked second level lost 19 points <a class="insight-cite" href="#ref-1">[1]</a>; a checked one that also lost would count against the thesis.</li>
+            <li><strong>Depth pays only with checks.</strong> A second level of delegation should help only when each level’s output is independently checked. Harvey’s unchecked second level lost ground (finding 4); a checked one that also lost would count against the argument.</li>
             
-            <li><strong>P4. Gains fade as one context gets stronger.</strong> As long-context models improve, splits inside the window should lose their edge, while splits over material far beyond the window should keep it. Kim et al.’s 45% threshold is the current marker <a class="insight-cite" href="#ref-4">[4]</a>.</li>
+            <li><strong>Gains fade as one context gets stronger.</strong> As long-context models improve, splits inside the window should lose their edge, while splits over material far beyond the window should keep it. The 45% baseline in finding 6 is the current marker.</li>
             
-            <li><strong>P5. Contracts beat upgrades at fidelity.</strong> <em>Speculation:</em> on hand-off fidelity, a typed contract should raise <i>F</i> more than a stronger model at both ends of the boundary, as CTBC’s experience suggests but does not test <a class="insight-cite" href="#ref-6">[6]</a>.</li>
+            <li><strong>Contracts beat upgrades at fidelity.</strong> <em>Speculation:</em> on hand-off fidelity, a typed contract should raise <i>F</i> more than a stronger model at both ends of the boundary, as CTBC’s experience suggests but does not test <a class="insight-cite" href="#ref-6">[6]</a>.</li>
             
           </ul>
               
             
               
-          <h2><span class="insight-secnum">7</span>Implications</h2>
+          <h2>What builders and buyers should do</h2>
               
             
               
@@ -554,11 +546,11 @@
               
             
               
-          <p data-paragraph="37"><strong>For buyers.</strong> Ask a vendor for the ledger: a single-agent baseline at the same model, tools, and budget; what each agent sees and what crosses; which crossings are checked, and how; how deep delegation goes; and the cost with and without caching. An answer in agent counts or persona names does not answer the question.</p>
+          <p data-paragraph="37"><strong>For buyers.</strong> Ask a vendor for the ledger: both single-agent baselines at the same model, tools, and total token budget; what each agent sees and what crosses; which crossings are checked, and how; how deep delegation goes; and the cost with and without caching. An answer in agent counts or persona names does not answer the question.</p>
               
             
               
-          <p data-paragraph="38"><em>Speculation.</em> If the thesis holds, the scarce skills are designing cuts and contracts, building independent checks, and running matched baselines, and independent audits of splits are an open niche.</p>
+          <p data-paragraph="38"><em>Speculation.</em> If the argument holds, the scarce skills are designing cuts and contracts, building independent checks, and running matched baselines, and independent audits of splits are an open niche.</p>
               
             
               
