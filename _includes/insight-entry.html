@@ -61,6 +61,7 @@
             <span class="insight-ref-kicker">{{ block.kicker | default: "Article" }}</span>
             <span class="insight-ref-title">{{ block.title }}</span>
             <span class="insight-ref-summary">{{ block.summary }}</span>
+            <span class="insight-ref-domain">{{ block.url | split: "/" | slice: 2, 1 | first }}</span>
           </a>
               {% elsif block.type == "figure" %}
           <figure class="insight-figure"{% if block.num %} id="fig-{{ block.num }}"{% endif %}>
