@@ -1,0 +1,68 @@
+\documentclass{article}
+\usepackage[margin=1.2mm,paperwidth=12.6cm,paperheight=15.2cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{accent}{HTML}{315E8C}
+\definecolor{afill}{HTML}{E6F0F7}
+\definecolor{pane}{HTML}{F3F5F7}
+\definecolor{doc}{HTML}{C3CAD1}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\normalsize}]
+  \tikzset{
+    stroke/.style={draw=ink,line width=0.9pt,rounded corners=1.6pt},
+    arr/.style={-{Stealth[length=2.2mm,width=1.7mm]},ink,line width=0.9pt}
+  }
+
+  \node[anchor=north west,font=\normalsize\bfseries] at (0.20,14.85)
+    {(a) Four independences};
+
+  % column panes, headers live inside them
+  \draw[stroke,fill=pane] (5.35,8.55) rectangle (8.70,13.95);
+  \draw[stroke,fill=afill] (8.70,8.55) rectangle (12.25,13.95);
+  \node[anchor=north,align=center] at (7.02,13.78) {One context\\[1pt]can make it};
+  \node[anchor=north,align=center,text=accent] at (10.47,13.78) {Needs another\\[1pt]context};
+  \draw[ink,line width=0.4pt] (0.20,12.72) -- (12.25,12.72);
+
+  \foreach \y in {11.92,11.12,10.32,9.52} {
+    \draw[ink,line width=0.4pt] (0.20,\y) -- (12.25,\y);
+  }
+
+  \node[anchor=west] at (0.35,12.32) {Separate context};
+  \node[anchor=west] at (0.35,11.52) {Errors, same model};
+  \node[anchor=west] at (0.35,10.72) {Errors, different models};
+  \node[anchor=west] at (0.35,9.92) {Time on the critical path};
+  \node[anchor=west] at (0.35,9.02) {Authority between owners};
+
+  \fill[doc] (7.02,12.32) circle (2.5mm);
+  \fill[doc] (7.02,11.52) circle (2.5mm);
+  \fill[accent] (10.47,10.72) circle (2.5mm);
+  \fill[accent] (10.47,9.92) circle (2.5mm);
+  \fill[accent] (10.47,9.02) circle (2.5mm);
+
+  \fill[doc] (0.40,8.10) circle (1.6mm);
+  \node[anchor=west] at (0.72,8.10) {made inside one context};
+  \fill[accent] (5.55,8.10) circle (1.6mm);
+  \node[anchor=west] at (5.87,8.10) {needs another context};
+
+  \node[anchor=north west,font=\normalsize\bfseries] at (0.20,7.45)
+    {(b) When the crossing is worth paying for};
+
+  \node[stroke,fill=white,minimum width=5.20cm,minimum height=1.45cm,align=center]
+    at (2.90,5.95) {Sparse cut\\[2pt]{\small little has to cross}};
+  \node[stroke,fill=white,minimum width=5.20cm,minimum height=1.45cm,align=center]
+    at (9.35,5.95) {Checkable crossing\\[2pt]{\small checked on its own}};
+  \node[font=\normalsize\bfseries] at (6.12,5.95) {and};
+
+  \draw[arr] (6.12,5.08) -- (6.12,4.45);
+  \node[stroke,fill=afill,minimum width=7.6cm,minimum height=1.05cm]
+    at (6.12,3.82) {Worth a second context};
+  \node[stroke,fill=white,minimum width=7.6cm,minimum height=1.05cm]
+    at (6.12,2.45) {Otherwise, one context};
+
+  \node[anchor=north,align=center,font=\small] at (6.12,1.72)
+    {Both conditions are required. A mark in (a) is a reading, not a measurement.};
+\end{tikzpicture}
+\end{document}
