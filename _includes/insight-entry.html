@@ -82,7 +82,10 @@
           </a>
               {% elsif block.type == "figure" %}
           <figure class="insight-figure{% if block.size %} insight-figure--{{ block.size }}{% endif %}"{% if block.num %} id="fig-{{ block.num }}"{% endif %}>
-            <img src="{{ block.src | relative_url }}" alt="{{ block.alt | escape }}">
+            {% if block.src_mobile %}<picture>
+              <source media="(max-width: 600px)" srcset="{{ block.src_mobile | relative_url }}">
+              <img src="{{ block.src | relative_url }}" alt="{{ block.alt | escape }}">
+            </picture>{% else %}<img src="{{ block.src | relative_url }}" alt="{{ block.alt | escape }}">{% endif %}
             {% if block.lead or block.caption %}
             <figcaption>{% if block.num %}<span class="insight-fignum">Figure {{ block.num }}:</span> {% endif %}{% if block.lead %}<strong>{{ block.lead }}</strong> {% endif %}{{ block.caption }}</figcaption>
             {% endif %}

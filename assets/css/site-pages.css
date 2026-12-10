@@ -1112,6 +1112,10 @@ a.insight-cite:focus {
   margin: 1.15rem 0 1.4rem;
 }
 
+.insight-figure picture {
+  display: block;
+}
+
 .insight-figure img {
   display: block;
   width: 100%;
