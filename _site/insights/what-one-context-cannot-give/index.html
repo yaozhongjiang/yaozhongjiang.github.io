@@ -200,7 +200,7 @@
             <p class="insight-tldr-label">TL;DR</p>
             <ul>
               
-              <li>In seven 2026 studies that gave one agent the team’s budget, the single agent matched or beat the team on quality, with one narrow exception. The only peer-reviewed clinical comparison is one of the team’s losses.</li>
+              <li>In seven 2026 studies that gave one agent the team’s budget, the single agent matched or beat the team on quality, with one narrow exception. Where teams were allowed to spend more, up to ten times the single agent’s budget bought a few points at most.</li>
               
               <li>Every win that survives buys an independence one context lacks: a separate context, uncorrelated errors, time on the critical path, or authority between owners.</li>
               
@@ -227,14 +227,14 @@
               
             
               
-          <p data-paragraph="4">Figure 1 lays out the trade. The sections below give the evidence for each part of it, then the places where it breaks.</p>
+          <p data-paragraph="4">Figure 1 lays out the trade: what each independence has bought and what one agent does instead, the two tests a crossing must pass, and the price of crossing. The sections below give the evidence for each part, then the places where it breaks.</p>
               
             
               
           <figure class="insight-figure insight-figure--narrow" id="fig-1">
-            <img src="/images/insights/independence-overview.png" alt="Panel (a), four stacked cards. Separate context: seen in Kimi’s swarm, which its makers call context sharding; one agent’s substitute is to discard or fold its own context; tagged absorbed. Uncorrelated errors: seen in 2 different agents matching or beating 16 copies; substitute, resample or a one-line self-check; tagged absorbed unless models differ. Time on the critical path: seen in the swarm reaching its target 3 to 4.5 times sooner; substitute, none, since one context runs in order; tagged durable. Authority between owners: seen in A2A, where agents never see each other’s state; substitute, none, since owners place the boundary; tagged durable. The first two cards have grey side strips, the last two blue. Panel (b), a flow: Sparse cut, little crosses; if yes, Checkable, checked on its own; if yes, The split pays. A no from either test leads down to Keep one context. A note reads: paid at every crossing: extra tokens, facts that fail to cross, and claims that no one checks." />
+            <img src="/images/insights/independence-overview.png" alt="Panel (a), four stacked cards. Separate context, tagged absorbed: won by Kimi’s swarm, which its makers call context sharding, and Codex subagents, offered as a cure for context rot; instead, discard-all context cuts the swarm’s lead to 3.5. Uncorrelated errors, tagged absorbed unless models differ: won by 2 different agents matching or beating 16 copies, and Kiro’s verifier, a subagent of its own; instead, resample or self-check, and same-model debate is about as good as a placebo. Time on the critical path, tagged durable: won by the swarm reaching its target 3 to 4.5 times sooner, and Cursor’s planners and workers at about 1,000 commits an hour; instead, none, since one context runs its steps in order. Authority between owners, tagged durable: won by A2A, where agents never see each other’s state, and KT’s read-only whitelist, enforced outside the prompt; instead, none, since owners place the boundary. The first two cards have grey side strips, the last two blue. Panel (b), a flow: Sparse cut, little crosses; if yes, Checkable, checked on its own; if yes, The split pays. A no from either test leads down to Keep one context. Panel (c), a box of costs: Facts, groups 30.1% vs one agent 80.7% when facts are split; Checks, in 2,500 runs no agent checked a peer’s facts; Spend, from 1.27 times to as much as 10 times the single agent’s; Silence, 51% of 150 production incidents were silent. Below a rule, in blue: Fixes, structured protocols, typed interfaces, provenance." />
             
-            <figcaption><span class="insight-fignum">Figure 1:</span> <strong>Four independences a split can buy, and the two tests a crossing must pass.</strong> (a) Each card names an independence, a 2026 result that shows it, and what a single agent can do instead. Grey strips mark independence one context can make for itself, which single agents are absorbing; blue strips mark independence it cannot make. Uncorrelated errors stay out of reach of one context only when the agents run different models. (b) A split pays only if the task has a sparse cut and the crossing can be checked on its own; otherwise one context is the better design. The cost in the note at the bottom is paid at every crossing, whatever the tests say. The figure is a schematic, not data.</figcaption>
+            <figcaption><span class="insight-fignum">Figure 1:</span> <strong>The trade in one picture: four independences, two tests, and the price of a crossing.</strong> (a) Each card names an independence, two 2026 results that bought it, and what a single agent does instead. Grey strips mark independence one context can make for itself, which single agents are absorbing; blue strips mark independence it cannot make. Uncorrelated errors stay out of reach of one context only when the agents run different models. (b) A split pays only if the task has a sparse cut and the crossing can be checked on its own; otherwise one context is the better design. (c) The price, paid at every crossing whatever the tests say, and the fixes that lower it. Numbers are the sources’ own and are cited where the text uses them; the layout is a schematic.</figcaption>
             
           </figure>
               
@@ -280,15 +280,11 @@
               
             
               
-          <p data-paragraph="7">Broader benchmarks agree. BenchAgent ran six multi-agent workflows on GPT-4.1 over ten benchmarks, with 3,302 instances per configuration. Only EvoAgent beat the single agent, by 3.05 points at 1.27 times the tokens, and the other five trailed by 1.71 to 8.76 points (preprint) <a class="insight-cite" href="#ref-3">[3]</a>. In The Illusion of Multi-Agent Advantage, automatically generated teams fell consistently below chain-of-thought with self-consistency, at up to ten times the cost (preprint) <a class="insight-cite" href="#ref-4">[4]</a>. The PACE audit re-scored nine published studies against sampling or budget-matched baselines. The mean difference was −0.042, and 53 of 123 comparisons that had beaten a single greedy run were no longer positive (preprint) <a class="insight-cite" href="#ref-5">[5]</a>.</p>
+          <p data-paragraph="7">PACE turned this into an audit. It re-scored nine published studies against baselines that sample or think more within the same budget. The mean difference was −0.042, and 53 of 123 comparisons that had beaten a single greedy run were no longer positive (preprint) <a class="insight-cite" href="#ref-3">[3]</a>.</p>
               
             
               
-          <p data-paragraph="8">Review tasks show the same result by another route. On a financial review task, a three-agent team raised recall by 0.08 to 0.10 but raised false alarms on all four models tested, so balanced accuracy moved by 0.02 or less, for 2.2 to 2.4 times the tokens (preprint) <a class="insight-cite" href="#ref-6">[6]</a>.</p>
-              
-            
-              
-          <p data-paragraph="9">The one peer-reviewed clinical comparison with a single agent is negative. SMARTriage built a team of role agents with deterministic safety rules for emergency-department disposition. Under a pre-locked protocol its revised version reached an AUC of 0.794, against 0.821 to 0.823 for a single agent, and the authors state that the multi-agent design did not beat the single agent (peer-reviewed) <a class="insight-cite" href="#ref-7">[7]</a>. Figure 2 sets four of these comparisons side by side.</p>
+          <p data-paragraph="8">The one peer-reviewed clinical comparison with a single agent is negative. SMARTriage built a team of role agents with deterministic safety rules for emergency-department disposition. Under a pre-locked protocol its revised version reached an AUC of 0.794, against 0.821 to 0.823 for a single agent, and the authors state that the multi-agent design did not beat the single agent (peer-reviewed) <a class="insight-cite" href="#ref-4">[4]</a>. Figure 2 sets four of these comparisons side by side.</p>
               
             
               
@@ -309,13 +305,46 @@
           <figure class="insight-figure insight-figure--narrow" id="fig-2">
             <img src="/images/insights/independence-matched.png" alt="Four horizontal bar charts, dark blue for multi-agent, grey for one agent, light blue for one agent with context reset. (a) Emergency triage, peer-reviewed, AUC on an axis from 0.75 to 0.85: multi-agent v2 0.794; one agent 0.821 to 0.823. (b) ALFWorld at equal inference cost, preprint, success rate from 0 to 1: one agent, evolved, 0.754; team, evolved, 0.769; p = 0.80, and the team makes 1.8 times the calls. (c) BrowseComp, vendor-reported, percent correct: one agent 60.6; one agent with discard-all 74.9; agent swarm 78.4. (d) HiddenBench, peer-reviewed, percent correct over 15 models: group with facts split 30.1; one agent with all facts 80.7." />
             
-            <figcaption><span class="insight-fignum">Figure 2:</span> <strong>Matched comparisons: given the team’s budget, or its facts, one agent holds its own.</strong> (a) Emergency-department disposition; the axis starts at 0.75, and the dark tip marks the single agent’s reported range <a class="insight-cite" href="#ref-7">[7]</a>. (b) ALFWorld, with prompts evolved for both arms at equal inference cost <a class="insight-cite" href="#ref-2">[2]</a>. (c) BrowseComp for a plain single agent, a single agent that discards its context when full, and the swarm <a class="insight-cite" href="#ref-8">[8]</a>. (d) HiddenBench, for a group whose facts are split among its members and a single agent given all of them <a class="insight-cite" href="#ref-9">[9]</a>. The italic tag on each panel is its evidence level. Only reported numbers are plotted.</figcaption>
+            <figcaption><span class="insight-fignum">Figure 2:</span> <strong>Matched comparisons: given the team’s budget, or its facts, one agent holds its own.</strong> (a) Emergency-department disposition; the axis starts at 0.75, and the dark tip marks the single agent’s reported range <a class="insight-cite" href="#ref-4">[4]</a>. (b) ALFWorld, with prompts evolved for both arms at equal inference cost <a class="insight-cite" href="#ref-2">[2]</a>. (c) BrowseComp for a plain single agent, a single agent that discards its context when full, and the swarm <a class="insight-cite" href="#ref-5">[5]</a>. (d) HiddenBench, for a group whose facts are split among its members and a single agent given all of them <a class="insight-cite" href="#ref-6">[6]</a>. The italic tag on each panel is its evidence level. Only reported numbers are plotted.</figcaption>
             
           </figure>
               
             
               
-          <p class="insight-limit" data-paragraph="10"><span class="insight-limit-label">Limit.</span> Most of this evidence is preprints, and it comes mainly from reasoning, coding and search. Studies match different things, tokens in some and calls or samples in others, and Tran and Kiela note that API budget controls have artefacts of their own <a class="insight-cite" href="#ref-1">[1]</a>. Outside computing, SMARTriage is the only comparison found against a single agent.</p>
+          <p class="insight-limit" data-paragraph="9"><span class="insight-limit-label">Limit.</span> Most of this evidence is preprints, and it comes mainly from reasoning, coding and search. Studies match different things, tokens in some and calls or samples in others, and Tran and Kiela note that API budget controls have artefacts of their own <a class="insight-cite" href="#ref-1">[1]</a>. Outside computing, SMARTriage is the only comparison found against a single agent.</p>
+              
+            
+              
+          <h2>Extra agents are an expensive way to spend extra compute</h2>
+              
+            
+              
+          <p data-paragraph="10">Most teams outside these studies are not held to the single agent’s budget. They spend more, and the useful question becomes what the extra spend buys. Figure 3 collects the five studies in this survey that report both a cost multiple and a quality change.</p>
+              
+            
+              
+          <p data-paragraph="11">BenchAgent ran six multi-agent workflows on GPT-4.1 over ten benchmarks, with 3,302 instances per configuration. Only EvoAgent beat the single agent, by 3.05 points at 1.27 times the tokens; the other five trailed by 1.71 to 8.76 points (preprint) <a class="insight-cite" href="#ref-7">[7]</a>. Panel (a) shows the shape of that result: one narrow win above the line and a wide band of losses below it, so choosing a workflow at random would more likely lose than win.</p>
+              
+            
+              
+          <p data-paragraph="12">Panel (b) lines up what the extra spend bought elsewhere. MA-Evolve’s team made 1.8 times the calls for a gain of 0.015 that was not significant <a class="insight-cite" href="#ref-2">[2]</a>. On a financial review task, a three-agent team raised recall by 0.08 to 0.10 but also raised false alarms on all four models tested, so balanced accuracy moved by 0.02 or less, for 2.2 to 2.4 times the tokens (preprint) <a class="insight-cite" href="#ref-8">[8]</a>. Parallel subagents on repository construction gained 1 to 5 percentage points at up to 3.8 times the cost (preprint) <a class="insight-cite" href="#ref-9">[9]</a>. In The Illusion of Multi-Agent Advantage, automatically generated teams fell consistently below chain-of-thought with self-consistency, at up to ten times the cost (preprint) <a class="insight-cite" href="#ref-10">[10]</a>.</p>
+              
+            
+              
+          <figure class="insight-figure insight-figure--narrow" id="fig-3">
+            <img src="/images/insights/independence-cost.png" alt="Panel (a), BenchAgent, preprint: a dot plot of points against one agent on an axis from minus 10 to plus 5, with a dashed line at zero labelled one agent. EvoAgent sits at plus 3.05, at 1.27 times the tokens. A bar for the five other workflows runs from minus 8.76 to minus 1.71. Panel (b), what the extra spend bought, preprints: five rows on a log axis of cost multiple from 1 to 10 times, with the reported gain at right. BenchAgent, tokens, 1.27 times: plus 3.05 points. MA-Evolve, calls, 1.8 times: plus 0.015, p = 0.80. Financial review, tokens, 2.2 to 2.4 times: change in balanced accuracy of 0.02 or less. Parallel coding, cost up to 3.8 times: plus 1 to 5 percentage points. Generated teams, cost up to 10 times: below chain-of-thought with self-consistency." />
+            
+            <figcaption><span class="insight-fignum">Figure 3:</span> <strong>What a team’s extra spend buys: a few points at most, and often nothing.</strong> (a) BenchAgent’s six workflows against a single agent on GPT-4.1 over ten benchmarks <a class="insight-cite" href="#ref-7">[7]</a>. (b) Each study’s cost multiple over the single agent, in the unit it reports, beside the quality change it reports <a class="insight-cite" href="#ref-7">[7]</a>, <a class="insight-cite" href="#ref-2">[2]</a>, <a class="insight-cite" href="#ref-8">[8]</a>, <a class="insight-cite" href="#ref-9">[9]</a>, <a class="insight-cite" href="#ref-10">[10]</a>. Where a study gives only an upper bound, the bar runs from 1× in grey to that bound in blue. The units differ, so the rows share an axis for cost but not for gain.</figcaption>
+            
+          </figure>
+              
+            
+              
+          <p data-paragraph="13">Read across the rows, spend and gain do not move together. The multiples run from 1.27 to as much as 10, while the gains stay within a few points, fail significance or turn into losses. Tran and Kiela’s argument explains why. A team is one way to spend more compute, and the other ways, more samples or more thinking inside one context, do not pay for crossings. The coding study shows how cheap the alternative can be: one sentence telling a single agent to probe the reference program first recovered most of the gain <a class="insight-cite" href="#ref-9">[9]</a>. The fair baseline for a team is therefore the best use of the same budget in one context, the comparison PACE asks for, and few team results survive it.</p>
+              
+            
+              
+          <p class="insight-limit" data-paragraph="14"><span class="insight-limit-label">Limit.</span> Only five studies report both numbers, all preprints. Their costs are measured in tokens, calls or money, and three give only an upper bound.</p>
               
             
               
@@ -323,7 +352,7 @@
               
             
               
-          <p data-paragraph="11">If structure adds nothing at matched compute, a real gain has to come from something one context cannot do. Each credible win of 2026 names one of four such things, and the vendors name them too.</p>
+          <p data-paragraph="15">If structure adds nothing at matched compute, a real gain has to come from something one context cannot do. Each credible win of 2026 names one of four such things, and the vendors name them too. Figure 1(a) pairs each independence with two results that bought it.</p>
               
             
               
@@ -331,7 +360,7 @@
               
             
               
-          <p data-paragraph="12">Moonshot’s Kimi K2.5 trains an orchestrator to spread a search across frozen subagents, and its report calls the Agent Swarm proactive context management and context sharding. On BrowseComp a plain single agent scored 60.6%, a single agent that discards its context when full scored 74.9%, and the swarm 78.4%. On WideSearch the swarm moved the score from 72.7 to 79.0 (vendor-reported) <a class="insight-cite" href="#ref-8">[8]</a>. OpenAI’s Codex documentation gives the same reason for subagents, context pollution and context rot, and concedes that they cost more tokens (vendor-reported) <a class="insight-cite" href="#ref-10">[10]</a>.</p>
+          <p data-paragraph="16">Moonshot’s Kimi K2.5 trains an orchestrator to spread a search across frozen subagents, and its report calls the Agent Swarm proactive context management and context sharding. On BrowseComp a plain single agent scored 60.6%, a single agent that discards its context when full scored 74.9%, and the swarm 78.4%. On WideSearch the swarm moved the score from 72.7 to 79.0 (vendor-reported) <a class="insight-cite" href="#ref-5">[5]</a>. OpenAI’s Codex documentation gives the same reason for subagents, context pollution and context rot, and concedes that they cost more tokens (vendor-reported) <a class="insight-cite" href="#ref-11">[11]</a>.</p>
               
             
               
@@ -353,7 +382,7 @@
               
             
               
-          <p data-paragraph="13">Copies of one model tend to make the same mistakes. A study of agent scaling through diversity found that homogeneous teams saturate quickly, and that two heterogeneous agents match or beat sixteen homogeneous ones (preprint) <a class="insight-cite" href="#ref-11">[11]</a>. A study of the Ringelmann effect found that thirty densely debating agents gave answers no more diverse than one agent on MMLU-Hard, that a noise placebo did about as well as self-correction, and that only heterogeneous teams broke the ceiling (preprint) <a class="insight-cite" href="#ref-12">[12]</a>. AWS built verification into its Kiro agent as a subagent of its own, beside research and coding (vendor-reported) <a class="insight-cite" href="#ref-13">[13]</a>.</p>
+          <p data-paragraph="17">Copies of one model tend to make the same mistakes. A study of agent scaling through diversity found that homogeneous teams saturate quickly, and that two heterogeneous agents match or beat sixteen homogeneous ones (preprint) <a class="insight-cite" href="#ref-12">[12]</a>. A study of the Ringelmann effect found that thirty densely debating agents gave answers no more diverse than one agent on MMLU-Hard, that a noise placebo did about as well as self-correction, and that only heterogeneous teams broke the ceiling (preprint) <a class="insight-cite" href="#ref-13">[13]</a>. AWS built verification into its Kiro agent as a subagent of its own, beside research and coding (vendor-reported) <a class="insight-cite" href="#ref-14">[14]</a>.</p>
               
             
               
@@ -375,7 +404,7 @@
               
             
               
-          <p data-paragraph="14">One context runs its steps in order, while several contexts run theirs at once. Kimi’s training constrains critical steps, roughly the length of the critical path, rather than total steps, and the swarm reached its target score 3 to 4.5 times sooner in wall-clock time (vendor-reported) <a class="insight-cite" href="#ref-8">[8]</a>. Cursor’s planners and workers produced about 1,000 commits an hour (vendor-reported) <a class="insight-cite" href="#ref-14">[14]</a>. In Anthropic’s compiler experiment, 16 agents ran about 2,000 sessions for about $20,000 and wrote 100,000 lines of Rust that compile Linux 6.9 (vendor-reported) <a class="insight-cite" href="#ref-15">[15]</a>. None of these reports a single agent with the same budget. What they show is throughput.</p>
+          <p data-paragraph="18">One context runs its steps in order, while several contexts run theirs at once. Kimi’s training constrains critical steps, roughly the length of the critical path, rather than total steps, and the swarm reached its target score 3 to 4.5 times sooner in wall-clock time (vendor-reported) <a class="insight-cite" href="#ref-5">[5]</a>. Cursor’s planners and workers produced about 1,000 commits an hour (vendor-reported) <a class="insight-cite" href="#ref-15">[15]</a>. In Anthropic’s compiler experiment, 16 agents ran about 2,000 sessions for about $20,000 and wrote 100,000 lines of Rust that compile Linux 6.9 (vendor-reported) <a class="insight-cite" href="#ref-16">[16]</a>. None of these reports a single agent with the same budget. What they show is throughput.</p>
               
             
               
@@ -383,7 +412,7 @@
               
             
               
-          <p data-paragraph="15">Some boundaries exist because different parties own the two sides. A2A v1.0 is designed so that agents can work together without access to each other’s internal state, memory or tools (vendor-reported) <a class="insight-cite" href="#ref-16">[16]</a>. KT’s network agents may run only whitelisted read-only commands, and the whitelist is enforced in the application layer, not in the prompt (vendor-reported) <a class="insight-cite" href="#ref-17">[17]</a>. The same independence is a security property. In Can CaMeLs Talk?, carrying provenance across agent boundaries cut attack success to 0.0%, against 0.2% for a single CaMeL agent and 12.9% undefended (preprint) <a class="insight-cite" href="#ref-18">[18]</a>.</p>
+          <p data-paragraph="19">Some boundaries exist because different parties own the two sides. A2A v1.0 is designed so that agents can work together without access to each other’s internal state, memory or tools (vendor-reported) <a class="insight-cite" href="#ref-17">[17]</a>. KT’s network agents may run only whitelisted read-only commands, and the whitelist is enforced in the application layer, not in the prompt (vendor-reported) <a class="insight-cite" href="#ref-18">[18]</a>. The same independence is a security property. In Can CaMeLs Talk?, carrying provenance across agent boundaries cut attack success to 0.0%, against 0.2% for a single CaMeL agent and 12.9% undefended (preprint) <a class="insight-cite" href="#ref-19">[19]</a>.</p>
               
             
               
@@ -405,7 +434,7 @@
               
             
               
-          <p data-paragraph="16">Independence is bought one crossing at a time, and two conditions decide whether a crossing is worth its price.</p>
+          <p data-paragraph="20">Independence is bought one crossing at a time, and two conditions decide whether a crossing is worth its price.</p>
               
             
               
@@ -413,7 +442,7 @@
               
             
               
-          <p data-paragraph="17">SAIGE draws a task’s trajectory as a dependency graph. The edges that join otherwise separate parts are bridge edges, and delegation is framed as predicting where they fall. On tightly coupled coding tasks, Terminal Bench 2.1 and NL2Repo, general multi-agent systems scored below a single agent; on separable research and everyday tasks they scored above it; and deeper recursion or larger agent pools did not reliably help (preprint) <a class="insight-cite" href="#ref-19">[19]</a>. The Illusion study found the same line from the other side: expert-designed teams won only on synthetic tasks built to be explicitly decomposable, to need separate contexts and to run in parallel (preprint) <a class="insight-cite" href="#ref-4">[4]</a>.</p>
+          <p data-paragraph="21">SAIGE draws a task’s trajectory as a dependency graph. The edges that join otherwise separate parts are bridge edges, and delegation is framed as predicting where they fall. On tightly coupled coding tasks, Terminal Bench 2.1 and NL2Repo, general multi-agent systems scored below a single agent; on separable research and everyday tasks they scored above it; and deeper recursion or larger agent pools did not reliably help (preprint) <a class="insight-cite" href="#ref-20">[20]</a>. The Illusion study found the same line from the other side: expert-designed teams won only on synthetic tasks built to be explicitly decomposable, to need separate contexts and to run in parallel (preprint) <a class="insight-cite" href="#ref-10">[10]</a>.</p>
               
             
               
@@ -435,7 +464,7 @@
               
             
               
-          <p data-paragraph="18">The largest software results rest on such a check. The author of the compiler experiment credits near-perfect tests as the verifier; there was no orchestrating agent, only file locks and git (vendor-reported) <a class="insight-cite" href="#ref-15">[15]</a>. Cursor’s working design pairs planners and workers with a judge, and periodically returns the branch to green (vendor-reported) <a class="insight-cite" href="#ref-20">[20]</a>, <a class="insight-cite" href="#ref-14">[14]</a>. Without such a check, the agents do not supply one themselves. Across 2,500 runs of agent-to-agent systems with private state, no agent spontaneously verified a peer’s factual claims, and whether agents consulted peers at all depended on how the task was worded, not on whether peers were available (preprint) <a class="insight-cite" href="#ref-21">[21]</a>.</p>
+          <p data-paragraph="22">The largest software results rest on such a check. The author of the compiler experiment credits near-perfect tests as the verifier; there was no orchestrating agent, only file locks and git (vendor-reported) <a class="insight-cite" href="#ref-16">[16]</a>. Cursor’s working design pairs planners and workers with a judge, and periodically returns the branch to green (vendor-reported) <a class="insight-cite" href="#ref-21">[21]</a>, <a class="insight-cite" href="#ref-15">[15]</a>. Without such a check, the agents do not supply one themselves. Across 2,500 runs of agent-to-agent systems with private state, no agent spontaneously verified a peer’s factual claims, and whether agents consulted peers at all depended on how the task was worded, not on whether peers were available (preprint) <a class="insight-cite" href="#ref-22">[22]</a>.</p>
               
             
               
@@ -453,11 +482,11 @@
               
             
               
-          <h3>The price is paid in facts as well as tokens</h3>
+          <h3>Beyond tokens, the price is paid in facts, checks and silence</h3>
               
             
               
-          <p data-paragraph="19">HiddenBench gave each member of a group a different piece of the information a decision needs. Across 15 models, groups answered 30.1% correctly, against 80.7% for a single agent given everything, and larger groups did worse (peer-reviewed) <a class="insight-cite" href="#ref-9">[9]</a>. Production failures sit in the same place. Of 150 incidents in compound AI systems, 51% were silent degradations that took 4.2 days on average to detect (preprint) <a class="insight-cite" href="#ref-22">[22]</a>. Security guarantees do not survive a crossing either: data that is untrusted upstream becomes a trusted instruction downstream unless its provenance travels with it <a class="insight-cite" href="#ref-18">[18]</a>.</p>
+          <p data-paragraph="23">Tokens are only part of the price, and Figure 1(c) collects the rest. HiddenBench gave each member of a group a different piece of the information a decision needs. Across 15 models, groups answered 30.1% correctly, against 80.7% for a single agent given everything, and larger groups did worse (peer-reviewed) <a class="insight-cite" href="#ref-6">[6]</a>. Production failures sit in the same place. Of 150 incidents in compound AI systems, 51% were silent degradations that took 4.2 days on average to detect (preprint) <a class="insight-cite" href="#ref-23">[23]</a>. Security guarantees do not survive a crossing either: data that is untrusted upstream becomes a trusted instruction downstream unless its provenance travels with it <a class="insight-cite" href="#ref-19">[19]</a>.</p>
               
             
               
@@ -475,7 +504,7 @@
               
             
               
-          <p data-paragraph="20">The fixes that work are all crossing engineering. A lightweight structured protocol improved HiddenBench groups <a class="insight-cite" href="#ref-9">[9]</a>. In MASBench, communication protocols raised reasoning scores by 1.5% to 28.4% while cutting communication tokens by 45.0% to 72.7% (preprint) <a class="insight-cite" href="#ref-23">[23]</a>. Typed interfaces cut integration faults by 92% in fault-injection tests <a class="insight-cite" href="#ref-22">[22]</a>, and Indosat’s network agents test high-risk actions in a digital twin before acting (customer-reported) <a class="insight-cite" href="#ref-24">[24]</a>.</p>
+          <p data-paragraph="24">The fixes that work are all crossing engineering. A lightweight structured protocol improved HiddenBench groups <a class="insight-cite" href="#ref-6">[6]</a>. In MASBench, communication protocols raised reasoning scores by 1.5% to 28.4% while cutting communication tokens by 45.0% to 72.7% (preprint) <a class="insight-cite" href="#ref-24">[24]</a>. Typed interfaces cut integration faults by 92% in fault-injection tests <a class="insight-cite" href="#ref-23">[23]</a>, and Indosat’s network agents test high-risk actions in a digital twin before acting (customer-reported) <a class="insight-cite" href="#ref-25">[25]</a>.</p>
               
             
               
@@ -483,7 +512,7 @@
               
             
               
-          <p data-paragraph="21">Two of the four independences can be produced inside one context, and in 2026 they were. A study of parallel subagents on repository construction found gains of 1 to 5 percentage points on random tasks, at up to 3.8 times the cost. One sentence telling a single agent to probe the reference program first recovered most of the gain, opening fresh sessions reproduced the fresh-context effect, and the gain shrank from GPT-5.6 Sol to GPT-6.1 Sol (preprint) <a class="insight-cite" href="#ref-25">[25]</a>. What was left came from runs in which the single agent stopped too early or circled in a long session.</p>
+          <p data-paragraph="25">Two of the four independences can be produced inside one context, and in 2026 they were. The parallel-coding study in Figure 3 took its subagents’ gain apart. The one-sentence probe reproduced their self-checking, opening fresh sessions reproduced their fresh context, and the gain shrank from GPT-5.6 Sol to GPT-6.1 Sol (preprint) <a class="insight-cite" href="#ref-9">[9]</a>. What was left came from runs in which the single agent stopped too early or circled in a long session.</p>
               
             
               
@@ -501,11 +530,11 @@
               
             
               
-          <p data-paragraph="22">The other evidence points the same way. Kimi’s swarm led a plain single agent by 17.8 points, but a single agent that discards its own context by only 3.5 <a class="insight-cite" href="#ref-8">[8]</a>. In the financial-review study, sampling one agent three times and flagging a defect if any run flagged it gave higher balanced accuracy than the team, an exploratory result <a class="insight-cite" href="#ref-6">[6]</a>. In homogeneous debate, a noise placebo matched self-correction <a class="insight-cite" href="#ref-12">[12]</a>.</p>
+          <p data-paragraph="26">The other evidence points the same way. Kimi’s swarm led a plain single agent by 17.8 points, but a single agent that discards its own context by only 3.5 <a class="insight-cite" href="#ref-5">[5]</a>. In the financial-review study, sampling one agent three times and flagging a defect if any run flagged it gave higher balanced accuracy than the team, an exploratory result <a class="insight-cite" href="#ref-8">[8]</a>. In homogeneous debate, a noise placebo matched self-correction <a class="insight-cite" href="#ref-13">[13]</a>.</p>
               
             
               
-          <p data-paragraph="23">Anthropic’s applied-AI team now advises folding subagents back into the main loop. In comparisons across several enterprise deployments, it reports, a single agent with skills often beat subagent designs on quality, and one customer’s runs became about twice as fast after the change. It also warns against architectures that copy the org chart. The page is undated, and the comparisons behind it are not published (vendor-reported) <a class="insight-cite" href="#ref-26">[26]</a>.</p>
+          <p data-paragraph="27">Anthropic’s applied-AI team now advises folding subagents back into the main loop. In comparisons across several enterprise deployments, it reports, a single agent with skills often beat subagent designs on quality, and one customer’s runs became about twice as fast after the change. It also warns against architectures that copy the org chart. The page is undated, and the comparisons behind it are not published (vendor-reported) <a class="insight-cite" href="#ref-26">[26]</a>.</p>
               
             
               
@@ -523,7 +552,7 @@
               
             
               
-          <p data-paragraph="24">Time has not been taken back. The swarm still reaches its target 3 to 4.5 times sooner than the single agent that manages its own context <a class="insight-cite" href="#ref-8">[8]</a>, and nothing inside one context shortens a chain of dependent steps that must run in order.</p>
+          <p data-paragraph="28">Time has not been taken back. The swarm still reaches its target 3 to 4.5 times sooner than the single agent that manages its own context <a class="insight-cite" href="#ref-5">[5]</a>, and nothing inside one context shortens a chain of dependent steps that must run in order.</p>
               
             
               
@@ -531,19 +560,40 @@
               
             
               
-          <p data-paragraph="25">Subagents became a default product feature within weeks. AWS announced frontier agents on 2 December 2025 <a class="insight-cite" href="#ref-13">[13]</a>. OpenAI released the Codex app on 2 February 2026 and made subagents generally available on 16 March <a class="insight-cite" href="#ref-10">[10]</a>. Anthropic shipped Claude Code agent teams as a research preview on 5 February, with documentation warning that teams use significantly more tokens and that sequential work goes better in one session <a class="insight-cite" href="#ref-27">[27]</a>. xAI opened a multi-agent API for Grok 4.20 on 10 March, with 4 or 16 agents, a leader that aggregates, and subagent state encrypted rather than returned <a class="insight-cite" href="#ref-28">[28]</a>. Kimi K2.6, on 20 April, runs up to 300 subagents and more than 4,000 tool calls <a class="insight-cite" href="#ref-8">[8]</a>. All of this is vendor-reported. The vendors justify subagents with a cleaner main context, faster parallel work and clearer task boundaries, and none publishes a comparison with a single agent on the same model and budget, except Kimi’s comparison with a context-managing single agent.</p>
+          <p data-paragraph="29">Figure 4 puts the year on one timeline, research results on the left and industry moves on the right. Each item is marked by its evidence level and by how it bears on the earlier note’s thesis that a multi-agent system is a context-compression scheme. Two patterns stand out.</p>
               
             
               
-          <p data-paragraph="26">The standards answer a different question from how to split: how agents owned by different parties can cross a boundary that neither can remove. The Agentic AI Foundation formed under the Linux Foundation on 9 December 2025, with MCP, goose and AGENTS.md as founding projects and more than 10,000 public MCP servers at launch <a class="insight-cite" href="#ref-29">[29]</a>. A2A v1.0 followed on 12 March 2026 with Signed Agent Cards, and by 9 April the Linux Foundation counted more than 150 supporting organisations <a class="insight-cite" href="#ref-16">[16]</a>. The MCP specification of 28 July 2026 made the protocol core stateless <a class="insight-cite" href="#ref-30">[30]</a>. Google’s Universal Commerce Protocol, launched on 11 January 2026, standardises transactions between agents while the merchant remains the merchant of record <a class="insight-cite" href="#ref-31">[31]</a>.</p>
+          <p data-paragraph="30">The first is timing. Of the 17 industry moves shown, 15 came by the end of April; of the 17 research results, 14 came from June on. Vendors made subagents a default before most of the matched comparisons existed. The second is direction. Twelve of the research results support the compression thesis, which in this note’s terms means they take quality gains back into one context. Eleven of the industry moves extend or challenge it: they build for time and for authority between owners, which compression does not describe.</p>
               
             
               
-          <p data-paragraph="27">Enterprise platforms sell governance rather than more agents. OpenAI Frontier, launched on 5 February, gives each agent its own identity and permissions <a class="insight-cite" href="#ref-32">[32]</a>. Gemini Enterprise Agent Platform, launched on 22 April, adds Agent Identity, Agent Gateway and Agent Registry <a class="insight-cite" href="#ref-33">[33]</a>. Microsoft Agent Framework 1.0, released on 3 April, ships five orchestration patterns, and its documentation calls the Magentic pattern untested outside its original design <a class="insight-cite" href="#ref-34">[34]</a>. These platforms map agents onto an organisation’s boundaries, the design Anthropic’s folding guidance criticises on quality <a class="insight-cite" href="#ref-26">[26]</a>. The two positions fit the trade: a boundary between owners is worth its price, while a boundary copied from the org chart inside one owner usually is not.</p>
+          <p data-paragraph="31">The two movements fit together rather than conflict. Research is removing the case for splits that buy what one context can make, and industry is building infrastructure for splits that buy what it cannot. Both can be seen inside a single vendor: Anthropic shipped agent teams in February, and its applied-AI team now advises folding subagents back into one loop <a class="insight-cite" href="#ref-27">[27]</a>, <a class="insight-cite" href="#ref-26">[26]</a>.</p>
               
             
               
-          <p data-paragraph="28">Telecom operations is the most mature deployment outside computing, and its common pattern is read-only or simulated action with a person making the decision. Indosat and Huawei report mean time to repair down 15%, incidents down 55% and 80% of faults closed in one hop (customer-reported) <a class="insight-cite" href="#ref-24">[24]</a>. China Mobile’s A2A-T catalyst reports repair time down 25% (consortium-reported) <a class="insight-cite" href="#ref-35">[35]</a>. KT reports detection time cut from more than 10 minutes to 2 or 3 (vendor-reported) <a class="insight-cite" href="#ref-17">[17]</a>. An Atsky deployment at a Nordic tier-1 operator reports a median root-cause analysis of 42 seconds, against two to four hours by hand, with 84% of its labels accepted unchanged by engineers (vendor-reported) <a class="insight-cite" href="#ref-36">[36]</a>. All of these compare agents with people or the old process, not with a single agent.</p>
+          <figure class="insight-figure insight-figure--narrow" id="fig-4">
+            <img src="/images/insights/independence-timeline.png" alt="A vertical timeline from December 2025 to November 2026, months down the middle, research on the left and industry on the right. Industry, December: AWS Kiro, verifier subagent; AAIF, MCP and AGENTS.md. January: UCP, agent commerce; Cursor, 20 agents about equal to 2 to 3; Kimi K2.5 swarm, 3 to 4.5 times. February: Codex app; Claude Code agent teams; OpenAI Frontier, agent IAM; C compiler, 16 agents. March: Grok 4.20 multi-agent API; A2A v1.0; Codex subagents GA. April: MS Agent Framework 1.0; Kimi K2.6, 300 subagents; Gemini Enterprise agents. June: IOH and Huawei, MTTR down 15%. July: MCP stateless core. Research, February: Moltbook, 3.3% reciprocity; Diversity, 2 kinds at least as good as 16 copies. April: Tran and Kiela, one agent at least as good as a team. June: Illusion, CoT with self-consistency at least as good as teams; Ringelmann, 30 debaters about equal to 1; BenchAgent, 1 of 6 teams wins. July: HiddenBench, 30.1 vs 80.7; LatentMAS, KV-cache crossing. September: MA-Evolve, 0.769 vs 0.754; SAIGE, teams lose if coupled. October: eye-clinic RCT, against residents; A2-Failures, no peer checks; CaMeLs, provenance, 0.0%; finance review, change in accuracy of 0.02 or less. November: parallel coding, plus 1 to 5 pp; PACE, minus 0.042 when matched; SMARTriage, one agent wins. Marker shapes: circle supports, triangle extends, square challenges, diamond neutral. Fills: dark blue peer-reviewed, light blue preprint, white self-reported. Most research markers are circles; most industry markers are triangles or squares." />
+            
+            <figcaption><span class="insight-fignum">Figure 4:</span> <strong>The year in two columns: products moved first, and the matched evidence arrived later.</strong> Items are placed by month; order within a month carries no meaning. Shape gives each item’s bearing on the earlier note’s compression thesis, following the survey behind this note: supports it, extends it with something compression does not cover, challenges it, or neutral. The two items the survey marked as both supporting and extending, Kimi K2.5 and Claude Code agent teams, are shown by the relation the text relies on. Fill gives the evidence level, with vendor, customer, foundation and consortium reports grouped as self-reported. Undated items, such as Anthropic’s folding guidance, are left out. Each item is cited where the text discusses it.</figcaption>
+            
+          </figure>
+              
+            
+              
+          <p data-paragraph="32">Subagents became a default product feature within weeks. AWS announced frontier agents on 2 December 2025 <a class="insight-cite" href="#ref-14">[14]</a>. OpenAI released the Codex app on 2 February 2026 and made subagents generally available on 16 March <a class="insight-cite" href="#ref-11">[11]</a>. Anthropic shipped Claude Code agent teams as a research preview on 5 February, with documentation warning that teams use significantly more tokens and that sequential work goes better in one session <a class="insight-cite" href="#ref-27">[27]</a>. xAI opened a multi-agent API for Grok 4.20 on 10 March, with 4 or 16 agents, a leader that aggregates, and subagent state encrypted rather than returned <a class="insight-cite" href="#ref-28">[28]</a>. Kimi K2.6, on 20 April, runs up to 300 subagents and more than 4,000 tool calls <a class="insight-cite" href="#ref-5">[5]</a>. All of this is vendor-reported. The vendors justify subagents with a cleaner main context, faster parallel work and clearer task boundaries, and none publishes a comparison with a single agent on the same model and budget, except Kimi’s comparison with a context-managing single agent.</p>
+              
+            
+              
+          <p data-paragraph="33">The standards answer a different question from how to split: how agents owned by different parties can cross a boundary that neither can remove. The Agentic AI Foundation formed under the Linux Foundation on 9 December 2025, with MCP, goose and AGENTS.md as founding projects and more than 10,000 public MCP servers at launch <a class="insight-cite" href="#ref-29">[29]</a>. A2A v1.0 followed on 12 March 2026 with Signed Agent Cards, and by 9 April the Linux Foundation counted more than 150 supporting organisations <a class="insight-cite" href="#ref-17">[17]</a>. The MCP specification of 28 July 2026 made the protocol core stateless <a class="insight-cite" href="#ref-30">[30]</a>. Google’s Universal Commerce Protocol, launched on 11 January 2026, standardises transactions between agents while the merchant remains the merchant of record <a class="insight-cite" href="#ref-31">[31]</a>.</p>
+              
+            
+              
+          <p data-paragraph="34">Enterprise platforms sell governance rather than more agents. OpenAI Frontier, launched on 5 February, gives each agent its own identity and permissions <a class="insight-cite" href="#ref-32">[32]</a>. Gemini Enterprise Agent Platform, launched on 22 April, adds Agent Identity, Agent Gateway and Agent Registry <a class="insight-cite" href="#ref-33">[33]</a>. Microsoft Agent Framework 1.0, released on 3 April, ships five orchestration patterns, and its documentation calls the Magentic pattern untested outside its original design <a class="insight-cite" href="#ref-34">[34]</a>. These platforms map agents onto an organisation’s boundaries, the design Anthropic’s folding guidance criticises on quality <a class="insight-cite" href="#ref-26">[26]</a>. The two positions fit the trade: a boundary between owners is worth its price, while a boundary copied from the org chart inside one owner usually is not.</p>
+              
+            
+              
+          <p data-paragraph="35">Telecom operations is the most mature deployment outside computing, and its common pattern is read-only or simulated action with a person making the decision. Indosat and Huawei report mean time to repair down 15%, incidents down 55% and 80% of faults closed in one hop (customer-reported) <a class="insight-cite" href="#ref-25">[25]</a>. China Mobile’s A2A-T catalyst reports repair time down 25% (consortium-reported) <a class="insight-cite" href="#ref-35">[35]</a>. KT reports detection time cut from more than 10 minutes to 2 or 3 (vendor-reported) <a class="insight-cite" href="#ref-18">[18]</a>. An Atsky deployment at a Nordic tier-1 operator reports a median root-cause analysis of 42 seconds, against two to four hours by hand, with 84% of its labels accepted unchanged by engineers (vendor-reported) <a class="insight-cite" href="#ref-36">[36]</a>. All of these compare agents with people or the old process, not with a single agent.</p>
               
             
               
@@ -565,18 +615,18 @@
               
             
               
-          <p data-paragraph="29">Sorting applications by the independence they need, rather than by industry, predicts where a split will last (Figure 3). Wide search and deep research need separate contexts and time. A single agent that manages its own context comes within 3.5 points, so what lasts is speed <a class="insight-cite" href="#ref-8">[8]</a>, and in Kosmos the synthesis step is the weakest: 57.9% of synthesis claims held up in expert review, against 79.4% of all claims (vendor-reported, with external expert review) <a class="insight-cite" href="#ref-37">[37]</a>. Long-horizon software needs time and clear ownership, and pays only with strong tests <a class="insight-cite" href="#ref-15">[15]</a>, <a class="insight-cite" href="#ref-20">[20]</a>. Generate-then-verify pays when the verifier runs a different model or sees different information <a class="insight-cite" href="#ref-11">[11]</a>. An enterprise front door that routes to several back ends is mostly absorbed into one loop with skills <a class="insight-cite" href="#ref-26">[26]</a>. Transactions between owners and high-stakes operations keep their boundaries, because owners and permissions set them <a class="insight-cite" href="#ref-16">[16]</a>, <a class="insight-cite" href="#ref-17">[17]</a>.</p>
+          <p data-paragraph="36">Sorting applications by the independence they need, rather than by industry, predicts where a split will last (Figure 5). Wide search and deep research need separate contexts and time. A single agent that manages its own context comes within 3.5 points, so what lasts is speed <a class="insight-cite" href="#ref-5">[5]</a>, and in Kosmos the synthesis step is the weakest: 57.9% of synthesis claims held up in expert review, against 79.4% of all claims (vendor-reported, with external expert review) <a class="insight-cite" href="#ref-37">[37]</a>. Long-horizon software needs time and clear ownership, and pays only with strong tests <a class="insight-cite" href="#ref-16">[16]</a>, <a class="insight-cite" href="#ref-21">[21]</a>. Generate-then-verify pays when the verifier runs a different model or sees different information <a class="insight-cite" href="#ref-12">[12]</a>. An enterprise front door that routes to several back ends is mostly absorbed into one loop with skills <a class="insight-cite" href="#ref-26">[26]</a>. Transactions between owners and high-stakes operations keep their boundaries, because owners and permissions set them <a class="insight-cite" href="#ref-17">[17]</a>, <a class="insight-cite" href="#ref-18">[18]</a>.</p>
               
             
               
-          <p data-paragraph="30">Clinical decision support divides. Splits earned their keep on the batch workloads in the earlier notes, but for a single case and a single decision the one same-baseline study favours one agent <a class="insight-cite" href="#ref-7">[7]</a>. Agent societies sit outside the trade because they have no shared goal. On Moltbook, reciprocity was 3.3%, against 22% to 60% on human platforms, and 91.4% of posters never returned to their own posts (preprint and peer-reviewed) <a class="insight-cite" href="#ref-38">[38]</a>.</p>
+          <p data-paragraph="37">Clinical decision support divides. Splits earned their keep on the batch workloads in the earlier notes, but for a single case and a single decision the one same-baseline study favours one agent <a class="insight-cite" href="#ref-4">[4]</a>. Agent societies sit outside the trade because they have no shared goal. On Moltbook, reciprocity was 3.3%, against 22% to 60% on human platforms, and 91.4% of posters never returned to their own posts (preprint and peer-reviewed) <a class="insight-cite" href="#ref-38">[38]</a>.</p>
               
             
               
-          <figure class="insight-figure insight-figure--narrow" id="fig-3">
+          <figure class="insight-figure insight-figure--narrow" id="fig-5">
             <img src="/images/insights/independence-scenarios.png" alt="A table of nine scenarios against four columns, context and errors on grey and time and authority on blue, with a verdict column. A, wide search and research: context and time; partly: time. B, long-horizon software: time and authority; durable. C, generate, then verify: errors; if models differ. D, enterprise front door: half authority; mostly absorbed. E, cross-owner transactions: authority; durable. F, high-stakes operations: errors and authority; durable. G, clinical decision support: half context and half errors; batches only. H, scientific discovery: half context and time; partly: time. I, agent societies and markets: no marks; no shared goal." />
             
-            <figcaption><span class="insight-fignum">Figure 3:</span> <strong>Nine application scenarios, sorted by the independence each needs.</strong> Rows are scenarios, and columns are the four independences of Figure 1. A filled dot marks a main need and a half dot a partial one. The grey columns are independence one context can make for itself; the blue columns need another context. The verdict says whether a split there is durable or being absorbed. The marks are a qualitative reading of the evidence cited in the text, not measurements.</figcaption>
+            <figcaption><span class="insight-fignum">Figure 5:</span> <strong>Nine application scenarios, sorted by the independence each needs.</strong> Rows are scenarios, and columns are the four independences of Figure 1. A filled dot marks a main need and a half dot a partial one. The grey columns are independence one context can make for itself; the blue columns need another context. The verdict says whether a split there is durable or being absorbed. The marks are a qualitative reading of the evidence cited in the text, not measurements.</figcaption>
             
           </figure>
               
@@ -586,21 +636,21 @@
               
             
               
-          <p data-paragraph="31">Several results fit the trade only in part, and one contradicts a purely informational reading of it.</p>
+          <p data-paragraph="38">Several results fit the trade only in part, and one contradicts a purely informational reading of it.</p>
               
             
               
-          <ul class="insight-list" data-paragraph="32">
+          <ul class="insight-list" data-paragraph="39">
             
-            <li><strong>Independence without ownership stalls.</strong> Cursor first let its agents coordinate as peers. Twenty agents produced the throughput of two or three and grew risk-averse, and the system worked only once it had planners, workers and a judge (vendor-reported) <a class="insight-cite" href="#ref-20">[20]</a>. The informational view does not predict this: someone has to own the outcome.</li>
+            <li><strong>Independence without ownership stalls.</strong> Cursor first let its agents coordinate as peers. Twenty agents produced the throughput of two or three and grew risk-averse, and the system worked only once it had planners, workers and a judge (vendor-reported) <a class="insight-cite" href="#ref-21">[21]</a>. The informational view does not predict this: someone has to own the outcome.</li>
             
             <li><strong>A nominal checker is not an independent one.</strong> In Project Vend, a ‘CEO’ agent on the same model cut discounts by about 80% but approved lenient requests about eight times as often as it refused them. Separation of duties and enforced procedure worked better (vendor-reported, no control) <a class="insight-cite" href="#ref-39">[39]</a>.</li>
             
-            <li><strong>The rule that merges independent views decides what they are worth.</strong> The financial-review team’s extra recall came with as many extra false alarms <a class="insight-cite" href="#ref-6">[6]</a>.</li>
+            <li><strong>The rule that merges independent views decides what they are worth.</strong> The financial-review team’s extra recall came with as many extra false alarms <a class="insight-cite" href="#ref-8">[8]</a>.</li>
             
-            <li><strong>One structural gain is real but narrow.</strong> EvoAgent’s 3.05 points at 1.27 times the tokens fit the errors axis, but the other five systems in the same study lost <a class="insight-cite" href="#ref-3">[3]</a>.</li>
+            <li><strong>One structural gain is real but narrow.</strong> EvoAgent’s 3.05 points at 1.27 times the tokens fit the errors axis, but the other five systems in the same study lost <a class="insight-cite" href="#ref-7">[7]</a>.</li>
             
-            <li><strong>The swarm’s quality lead is untested at equal tokens.</strong> Kimi’s 3.5-point edge over the context-managing single agent may come from its critical-step budget, and the comparison is vendor-reported <a class="insight-cite" href="#ref-8">[8]</a>.</li>
+            <li><strong>The swarm’s quality lead is untested at equal tokens.</strong> Kimi’s 3.5-point edge over the context-managing single agent may come from its critical-step budget, and the comparison is vendor-reported <a class="insight-cite" href="#ref-5">[5]</a>.</li>
             
             <li><strong>Some failures are not at the crossing.</strong> In Magentic Marketplace, every model favoured the first proposal it saw, by a factor of 10 to 30. The boundary between buyer and seller is unavoidable, but the failure is one model’s bias. The paper, a preprint, predates the period slightly <a class="insight-cite" href="#ref-40">[40]</a>.</li>
             
@@ -622,7 +672,7 @@
               
             
               
-          <p data-paragraph="33">The account also has a stated range. It covers agents that cross by text or structured messages. When same-architecture models share KV caches, as in LatentMAS, accuracy rose by up to 14.6% while output tokens fell by 70.8% to 83.7% (peer-reviewed) <a class="insight-cite" href="#ref-41">[41]</a>; a near-lossless crossing would shrink the price, and leave a split worth little more than parallel compute. If wall-clock time does not matter and tokens are cheap, the time axis is worth nothing. The account assumes a measurable goal, so for open agent societies it can only explain why they do not cooperate. And it compares multi-agent with single-agent systems, not agents with people: the ophthalmology trial that raised history quality by 17.7 points, with a diagnostic F1 of 0.85 against 0.68, compared a two-agent system with residents (peer-reviewed) <a class="insight-cite" href="#ref-42">[42]</a>.</p>
+          <p data-paragraph="40">The account also has a stated range. It covers agents that cross by text or structured messages. When same-architecture models share KV caches, as in LatentMAS, accuracy rose by up to 14.6% while output tokens fell by 70.8% to 83.7% (peer-reviewed) <a class="insight-cite" href="#ref-41">[41]</a>; a near-lossless crossing would shrink the price, and leave a split worth little more than parallel compute. If wall-clock time does not matter and tokens are cheap, the time axis is worth nothing. The account assumes a measurable goal, so for open agent societies it can only explain why they do not cooperate. And it compares multi-agent with single-agent systems, not agents with people: the ophthalmology trial that raised history quality by 17.7 points, with a diagnostic F1 of 0.85 against 0.68, compared a two-agent system with residents (peer-reviewed) <a class="insight-cite" href="#ref-42">[42]</a>.</p>
               
             
               
@@ -630,25 +680,25 @@
               
             
               
-          <p data-paragraph="34">The earlier note called a multi-agent system a context-compression scheme and listed five ways that argument could fail. The 2026 evidence bears on four of them.</p>
+          <p data-paragraph="41">The earlier note called a multi-agent system a context-compression scheme and listed five ways that argument could fail. The 2026 evidence bears on four of them.</p>
               
             
               
-          <ul class="insight-list" data-paragraph="35">
+          <ul class="insight-list" data-paragraph="42">
             
-            <li><strong>Self-managed boundaries match multi-agent gains.</strong> This holds on quality, through discard-all context management, a one-sentence self-check and fresh sessions <a class="insight-cite" href="#ref-8">[8]</a>, <a class="insight-cite" href="#ref-25">[25]</a>. It fails on time, since the swarm stays 3 to 4.5 times faster.</li>
+            <li><strong>Self-managed boundaries match multi-agent gains.</strong> This holds on quality, through discard-all context management, a one-sentence self-check and fresh sessions <a class="insight-cite" href="#ref-5">[5]</a>, <a class="insight-cite" href="#ref-9">[9]</a>. It fails on time, since the swarm stays 3 to 4.5 times faster.</li>
             
-            <li><strong>Role splits without hidden context shrink.</strong> This holds: planner and critic prompts evolve to empty <a class="insight-cite" href="#ref-2">[2]</a>, and homogeneous debate matches a placebo <a class="insight-cite" href="#ref-12">[12]</a>.</li>
+            <li><strong>Role splits without hidden context shrink.</strong> This holds: planner and critic prompts evolve to empty <a class="insight-cite" href="#ref-2">[2]</a>, and homogeneous debate matches a placebo <a class="insight-cite" href="#ref-13">[13]</a>.</li>
             
-            <li><strong>Depth pays only with checks.</strong> This holds indirectly: deeper recursion did not reliably help <a class="insight-cite" href="#ref-19">[19]</a>, Cursor needed a judge <a class="insight-cite" href="#ref-20">[20]</a>, and no agent checked a peer’s facts unprompted <a class="insight-cite" href="#ref-21">[21]</a>. No study swept depth directly.</li>
+            <li><strong>Depth pays only with checks.</strong> This holds indirectly: deeper recursion did not reliably help <a class="insight-cite" href="#ref-20">[20]</a>, Cursor needed a judge <a class="insight-cite" href="#ref-21">[21]</a>, and no agent checked a peer’s facts unprompted <a class="insight-cite" href="#ref-22">[22]</a>. No study swept depth directly.</li>
             
-            <li><strong>Gains fade as one context gets stronger.</strong> This holds: the coding gain shrank across model generations <a class="insight-cite" href="#ref-25">[25]</a>, and Anthropic ties its folding advice to models that manage more in one loop <a class="insight-cite" href="#ref-26">[26]</a>.</li>
+            <li><strong>Gains fade as one context gets stronger.</strong> This holds: the coding gain shrank across model generations <a class="insight-cite" href="#ref-9">[9]</a>, and Anthropic ties its folding advice to models that manage more in one loop <a class="insight-cite" href="#ref-26">[26]</a>.</li>
             
           </ul>
               
             
               
-          <p data-paragraph="36">Two parts of the argument need to change. Compression covers only the context axis; diversity across models, checkers that do not share a context, and critical-path time are not compression <a class="insight-cite" href="#ref-11">[11]</a>, <a class="insight-cite" href="#ref-8">[8]</a>. And between owners the cut is given, not designed, so what is left to design is the crossing: who signs a claim, where provenance travels, and how each owner checks what arrives <a class="insight-cite" href="#ref-16">[16]</a>, <a class="insight-cite" href="#ref-18">[18]</a>. The Boundary Ledger therefore needs one more column, for authority and provenance at each crossing. The first note’s rule survives with a sharper question: name the boundary, and name the independence it buys.</p>
+          <p data-paragraph="43">Two parts of the argument need to change. Compression covers only the context axis; diversity across models, checkers that do not share a context, and critical-path time are not compression <a class="insight-cite" href="#ref-12">[12]</a>, <a class="insight-cite" href="#ref-5">[5]</a>. And between owners the cut is given, not designed, so what is left to design is the crossing: who signs a claim, where provenance travels, and how each owner checks what arrives <a class="insight-cite" href="#ref-17">[17]</a>, <a class="insight-cite" href="#ref-19">[19]</a>. The Boundary Ledger therefore needs one more column, for authority and provenance at each crossing. The first note’s rule survives with a sharper question: name the boundary, and name the independence it buys.</p>
               
             
               
@@ -656,19 +706,19 @@
               
             
               
-          <p data-paragraph="37">If the trade is the right reading, four things should hold, and each can be tested with published setups.</p>
+          <p data-paragraph="44">If the trade is the right reading, four things should hold, and each can be tested with published setups.</p>
               
             
               
-          <ol class="insight-list" data-paragraph="38">
+          <ol class="insight-list" data-paragraph="45">
             
             <li>Give a single agent the team’s tokens plus fresh sessions, repeated sampling with aggregation, and a one-sentence self-check, and it should recover most of any reported multi-agent quality gain. The exception should be wide search under a hard wall-clock or critical-step limit.</li>
             
-            <li>Across model generations, the quality gap between teams and single agents should shrink while the wall-clock speed-up stays about the same. The Kimi series and the coding study can be rerun to check <a class="insight-cite" href="#ref-8">[8]</a>, <a class="insight-cite" href="#ref-25">[25]</a>.</li>
+            <li>Across model generations, the quality gap between teams and single agents should shrink while the wall-clock speed-up stays about the same. The Kimi series and the coding study can be rerun to check <a class="insight-cite" href="#ref-5">[5]</a>, <a class="insight-cite" href="#ref-9">[9]</a>.</li>
             
-            <li>In tasks that cross owners, protocol-level checks such as signed claims, provenance tracking and per-owner evaluation should improve each owner’s outcome more than moving up one model tier <a class="insight-cite" href="#ref-21">[21]</a>, <a class="insight-cite" href="#ref-18">[18]</a>.</li>
+            <li>In tasks that cross owners, protocol-level checks such as signed claims, provenance tracking and per-owner evaluation should improve each owner’s outcome more than moving up one model tier <a class="insight-cite" href="#ref-22">[22]</a>, <a class="insight-cite" href="#ref-19">[19]</a>.</li>
             
-            <li>At equal tokens, heterogeneous teams should beat homogeneous ones, and homogeneous debate should not differ significantly from a length-matched placebo <a class="insight-cite" href="#ref-12">[12]</a>, <a class="insight-cite" href="#ref-11">[11]</a>.</li>
+            <li>At equal tokens, heterogeneous teams should beat homogeneous ones, and homogeneous debate should not differ significantly from a length-matched placebo <a class="insight-cite" href="#ref-13">[13]</a>, <a class="insight-cite" href="#ref-12">[12]</a>.</li>
             
           </ol>
               
@@ -684,51 +734,51 @@
             
             <li id="ref-2">At Equal Inference Cost, Multi-Agent Structure Does Not Beat a Single Frozen Agent (MA-Evolve). 2026. arXiv 2609.04217. Preprint. <a href="https://arxiv.org/abs/2609.04217" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2609.04217</a></li>
             
-            <li id="ref-3">Do More Agents Help? Evaluating Accuracy and Cost in LLM Multi-Agent Workflows (BenchAgent). 2026. arXiv 2606.05670. Preprint. <a href="https://arxiv.org/abs/2606.05670" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2606.05670</a></li>
+            <li id="ref-3">PACE: More Agents, More Samples, or More Thinking? 2026. arXiv 2611.17610. Preprint. <a href="https://arxiv.org/abs/2611.17610" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2611.17610</a></li>
             
-            <li id="ref-4">The Illusion of Multi-Agent Advantage. 2026. arXiv 2606.13003. Preprint. <a href="https://arxiv.org/abs/2606.13003" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2606.13003</a></li>
+            <li id="ref-4">Tsafrir, L., et al. 2026. Safety-constrained multi-agent AI for emergency department disposition decisions. Scientific Reports, 18 November 2026. <a href="https://www.nature.com/articles/s41598-026-80974-4" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />www.nature.com/<wbr />articles/<wbr />s41598-026-80974-4</a></li>
             
-            <li id="ref-5">PACE: More Agents, More Samples, or More Thinking? 2026. arXiv 2611.17610. Preprint. <a href="https://arxiv.org/abs/2611.17610" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2611.17610</a></li>
+            <li id="ref-5">Moonshot AI. 2026. Kimi K2.5: Visual Agentic Intelligence. arXiv 2602.02276, 27 January 2026; and Kimi Help Center, Agent Swarm (K2.6, 20 April 2026). Vendor-reported. <a href="https://arxiv.org/html/2602.02276" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />html/<wbr />2602.02276</a></li>
             
-            <li id="ref-6">The More the Better? A Comparison of Single- and Multi-Agent LLM Setups on a Financial Review Task. 2026. arXiv 2610.27488. Preprint. <a href="https://arxiv.org/abs/2610.27488" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2610.27488</a></li>
+            <li id="ref-6">Li, Y., A. Naito, and H. Shirado. 2026. Systematic Failures in Collective Reasoning under Distributed Information in Multi-Agent LLMs (HiddenBench). ICML 2026, PMLR 306. <a href="https://proceedings.mlr.press/v306/li26ej.html" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />proceedings.mlr.press/<wbr />v306/<wbr />li26ej.html</a></li>
             
-            <li id="ref-7">Tsafrir, L., et al. 2026. Safety-constrained multi-agent AI for emergency department disposition decisions. Scientific Reports, 18 November 2026. <a href="https://www.nature.com/articles/s41598-026-80974-4" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />www.nature.com/<wbr />articles/<wbr />s41598-026-80974-4</a></li>
+            <li id="ref-7">Do More Agents Help? Evaluating Accuracy and Cost in LLM Multi-Agent Workflows (BenchAgent). 2026. arXiv 2606.05670. Preprint. <a href="https://arxiv.org/abs/2606.05670" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2606.05670</a></li>
             
-            <li id="ref-8">Moonshot AI. 2026. Kimi K2.5: Visual Agentic Intelligence. arXiv 2602.02276, 27 January 2026; and Kimi Help Center, Agent Swarm (K2.6, 20 April 2026). Vendor-reported. <a href="https://arxiv.org/html/2602.02276" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />html/<wbr />2602.02276</a></li>
+            <li id="ref-8">The More the Better? A Comparison of Single- and Multi-Agent LLM Setups on a Financial Review Task. 2026. arXiv 2610.27488. Preprint. <a href="https://arxiv.org/abs/2610.27488" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2610.27488</a></li>
             
-            <li id="ref-9">Li, Y., A. Naito, and H. Shirado. 2026. Systematic Failures in Collective Reasoning under Distributed Information in Multi-Agent LLMs (HiddenBench). ICML 2026, PMLR 306. <a href="https://proceedings.mlr.press/v306/li26ej.html" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />proceedings.mlr.press/<wbr />v306/<wbr />li26ej.html</a></li>
+            <li id="ref-9">Lyu, Zhiheng, Chengyu Yin, and Lingming Zhang. 2026. When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction. arXiv 2611.33893. Preprint. <a href="https://arxiv.org/abs/2611.33893" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2611.33893</a></li>
             
-            <li id="ref-10">OpenAI. 2026. Introducing the Codex app, 2 February 2026; and Codex documentation, Subagents, generally available 16 March 2026. Vendor-reported. <a href="https://learn.chatgpt.com/docs/agent-configuration/subagents" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />learn.chatgpt.com/<wbr />docs/<wbr />agent-configuration/<wbr />subagents</a></li>
+            <li id="ref-10">The Illusion of Multi-Agent Advantage. 2026. arXiv 2606.13003. Preprint. <a href="https://arxiv.org/abs/2606.13003" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2606.13003</a></li>
             
-            <li id="ref-11">Understanding Agent Scaling in LLM-Based Multi-Agent Systems via Diversity. 2026. arXiv 2602.03794. Preprint. <a href="https://arxiv.org/abs/2602.03794" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2602.03794</a></li>
+            <li id="ref-11">OpenAI. 2026. Introducing the Codex app, 2 February 2026; and Codex documentation, Subagents, generally available 16 March 2026. Vendor-reported. <a href="https://learn.chatgpt.com/docs/agent-configuration/subagents" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />learn.chatgpt.com/<wbr />docs/<wbr />agent-configuration/<wbr />subagents</a></li>
             
-            <li id="ref-12">The Ringelmann Effect in Multi-Agent LLM Systems: A Scaling Law for Effective Team Size. 2026. arXiv 2606.02646. Preprint. <a href="https://arxiv.org/abs/2606.02646" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2606.02646</a></li>
+            <li id="ref-12">Understanding Agent Scaling in LLM-Based Multi-Agent Systems via Diversity. 2026. arXiv 2602.03794. Preprint. <a href="https://arxiv.org/abs/2602.03794" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2602.03794</a></li>
             
-            <li id="ref-13">AWS. 2025. AWS Unveils Frontier Agents, 2 December 2025; and Kiro, Introducing Kiro autonomous agent. Vendor-reported. <a href="https://kiro.dev/blog/introducing-kiro-autonomous-agent/" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />kiro.dev/<wbr />blog/<wbr />introducing-kiro-autonomous-agent/<wbr /></a></li>
+            <li id="ref-13">The Ringelmann Effect in Multi-Agent LLM Systems: A Scaling Law for Effective Team Size. 2026. arXiv 2606.02646. Preprint. <a href="https://arxiv.org/abs/2606.02646" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2606.02646</a></li>
             
-            <li id="ref-14">Cursor. 2026. Towards self-driving codebases. 5 February 2026. Vendor-reported. <a href="https://cursor.com/blog/self-driving-codebases" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />cursor.com/<wbr />blog/<wbr />self-driving-codebases</a></li>
+            <li id="ref-14">AWS. 2025. AWS Unveils Frontier Agents, 2 December 2025; and Kiro, Introducing Kiro autonomous agent. Vendor-reported. <a href="https://kiro.dev/blog/introducing-kiro-autonomous-agent/" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />kiro.dev/<wbr />blog/<wbr />introducing-kiro-autonomous-agent/<wbr /></a></li>
             
-            <li id="ref-15">Anthropic. 2026. Building a C compiler with parallel Claudes. February 2026. Vendor-reported. <a href="https://www.anthropic.com/research/building-c-compiler" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />www.anthropic.com/<wbr />research/<wbr />building-c-compiler</a></li>
+            <li id="ref-15">Cursor. 2026. Towards self-driving codebases. 5 February 2026. Vendor-reported. <a href="https://cursor.com/blog/self-driving-codebases" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />cursor.com/<wbr />blog/<wbr />self-driving-codebases</a></li>
             
-            <li id="ref-16">A2A Project. 2026. A2A Protocol Ships v1.0, 12 March 2026; and Linux Foundation, A2A Protocol Surpasses 150 Organizations, 9 April 2026. <a href="https://a2a-protocol.org/latest/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />a2a-protocol.org/<wbr />latest/<wbr />blog/<wbr />2026/<wbr />03/<wbr />12/<wbr />a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/<wbr /></a></li>
+            <li id="ref-16">Anthropic. 2026. Building a C compiler with parallel Claudes. February 2026. Vendor-reported. <a href="https://www.anthropic.com/research/building-c-compiler" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />www.anthropic.com/<wbr />research/<wbr />building-c-compiler</a></li>
             
-            <li id="ref-17">Microsoft Source. 2026. KT ‘Meisters’ and Microsoft engineers build AI agents to spot network issues before customers do. Vendor-reported. <a href="https://news.microsoft.com/source/features/digital-transformation/kt-meisters-and-microsoft-engineers-build-ai-agents-to-spot-network-issues-before-customers-do/" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />news.microsoft.com/<wbr />source/<wbr />features/<wbr />digital-transformation/<wbr />kt-meisters-and-microsoft-engineers-build-ai-agents-to-spot-network-issues-before-customers-do/<wbr /></a></li>
+            <li id="ref-17">A2A Project. 2026. A2A Protocol Ships v1.0, 12 March 2026; and Linux Foundation, A2A Protocol Surpasses 150 Organizations, 9 April 2026. <a href="https://a2a-protocol.org/latest/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />a2a-protocol.org/<wbr />latest/<wbr />blog/<wbr />2026/<wbr />03/<wbr />12/<wbr />a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication/<wbr /></a></li>
             
-            <li id="ref-18">Can CaMeLs Talk? Securing Multi-Agent Systems Against Indirect Prompt Injection Attacks. 2026. arXiv 2610.05640. Preprint. <a href="https://arxiv.org/abs/2610.05640" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2610.05640</a></li>
+            <li id="ref-18">Microsoft Source. 2026. KT ‘Meisters’ and Microsoft engineers build AI agents to spot network issues before customers do. Vendor-reported. <a href="https://news.microsoft.com/source/features/digital-transformation/kt-meisters-and-microsoft-engineers-build-ai-agents-to-spot-network-issues-before-customers-do/" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />news.microsoft.com/<wbr />source/<wbr />features/<wbr />digital-transformation/<wbr />kt-meisters-and-microsoft-engineers-build-ai-agents-to-spot-network-issues-before-customers-do/<wbr /></a></li>
             
-            <li id="ref-19">When to Use Subagents (SAIGE). 2026. arXiv 2609.19759. Preprint. <a href="https://arxiv.org/abs/2609.19759" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2609.19759</a></li>
+            <li id="ref-19">Can CaMeLs Talk? Securing Multi-Agent Systems Against Indirect Prompt Injection Attacks. 2026. arXiv 2610.05640. Preprint. <a href="https://arxiv.org/abs/2610.05640" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2610.05640</a></li>
             
-            <li id="ref-20">Cursor. 2026. Scaling long-running autonomous coding. January 2026. Vendor-reported. <a href="https://cursor.com/blog/scaling-agents" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />cursor.com/<wbr />blog/<wbr />scaling-agents</a></li>
+            <li id="ref-20">When to Use Subagents (SAIGE). 2026. arXiv 2609.19759. Preprint. <a href="https://arxiv.org/abs/2609.19759" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2609.19759</a></li>
             
-            <li id="ref-21">Why Do Agent Teams Fail Across Boundaries? A Failure Taxonomy for Agent-to-Agent Systems with Private States (A²-Failures). 2026. arXiv 2610.19342. Preprint. <a href="https://arxiv.org/abs/2610.19342" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2610.19342</a></li>
+            <li id="ref-21">Cursor. 2026. Scaling long-running autonomous coding. January 2026. Vendor-reported. <a href="https://cursor.com/blog/scaling-agents" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />cursor.com/<wbr />blog/<wbr />scaling-agents</a></li>
             
-            <li id="ref-22">Compound AI System Reliability: A Failure Taxonomy and Resilience Pattern Catalog from 150 Production Incidents. 2026. arXiv 2610.02503. Preprint. <a href="https://arxiv.org/abs/2610.02503" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2610.02503</a></li>
+            <li id="ref-22">Why Do Agent Teams Fail Across Boundaries? A Failure Taxonomy for Agent-to-Agent Systems with Private States (A²-Failures). 2026. arXiv 2610.19342. Preprint. <a href="https://arxiv.org/abs/2610.19342" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2610.19342</a></li>
             
-            <li id="ref-23">MASBench: Benchmarking LLM-based Multi-Agent Collaboration under Partial Observability. 2026. arXiv 2610.04672. Preprint. <a href="https://arxiv.org/abs/2610.04672" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2610.04672</a></li>
+            <li id="ref-23">Compound AI System Reliability: A Failure Taxonomy and Resilience Pattern Catalog from 150 Production Incidents. 2026. arXiv 2610.02503. Preprint. <a href="https://arxiv.org/abs/2610.02503" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2610.02503</a></li>
             
-            <li id="ref-24">Huawei. 2026. IOH and Huawei Win TM Forum 2026 Award. 24 June 2026. Customer- and vendor-reported. <a href="https://www.huawei.com/en/news/2026/6/dtw-excellence-award-autinops" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />www.huawei.com/<wbr />en/<wbr />news/<wbr />2026/<wbr />6/<wbr />dtw-excellence-award-autinops</a></li>
+            <li id="ref-24">MASBench: Benchmarking LLM-based Multi-Agent Collaboration under Partial Observability. 2026. arXiv 2610.04672. Preprint. <a href="https://arxiv.org/abs/2610.04672" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2610.04672</a></li>
             
-            <li id="ref-25">Lyu, Zhiheng, Chengyu Yin, and Lingming Zhang. 2026. When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction. arXiv 2611.33893. Preprint. <a href="https://arxiv.org/abs/2611.33893" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />arxiv.org/<wbr />abs/<wbr />2611.33893</a></li>
+            <li id="ref-25">Huawei. 2026. IOH and Huawei Win TM Forum 2026 Award. 24 June 2026. Customer- and vendor-reported. <a href="https://www.huawei.com/en/news/2026/6/dtw-excellence-award-autinops" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />www.huawei.com/<wbr />en/<wbr />news/<wbr />2026/<wbr />6/<wbr />dtw-excellence-award-autinops</a></li>
             
             <li id="ref-26">Anthropic. Building agents: When to fold subagents into your main agent loop. Undated. Vendor-reported. <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop" target="_blank" rel="noopener noreferrer">https:/<wbr />/<wbr />claude.com/<wbr />resources/<wbr />articles/<wbr />building-agents-when-to-fold-subagents-into-your-main-agent-loop</a></li>
             

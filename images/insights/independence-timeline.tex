@@ -1,0 +1,132 @@
+\documentclass[border=1.5mm]{standalone}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{accent}{HTML}{315E8C}
+\definecolor{received}{HTML}{8AADD0}
+\definecolor{afill}{HTML}{E6F0F7}
+\definecolor{pane}{HTML}{F3F5F7}
+\definecolor{doc}{HTML}{C3CAD1}
+\definecolor{muted}{HTML}{5C6670}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\small}]
+  \fill[pane] (-0.10,0.000) rectangle (10.55,-1.200);
+  \node[font=\small\bfseries,fill=pane,inner sep=1.2pt] at (5.20,-0.600) {Dec};
+  \node[font=\small\bfseries,fill=white,inner sep=1.2pt] at (5.20,-2.060) {Jan};
+  \fill[pane] (-0.10,-2.920) rectangle (10.55,-5.160);
+  \node[font=\small\bfseries,fill=pane,inner sep=1.2pt] at (5.20,-4.040) {Feb};
+  \node[font=\small\bfseries,fill=white,inner sep=1.2pt] at (5.20,-6.020) {Mar};
+  \fill[pane] (-0.10,-6.880) rectangle (10.55,-8.600);
+  \node[font=\small\bfseries,fill=pane,inner sep=1.2pt] at (5.20,-7.740) {Apr};
+  \node[font=\small\bfseries,fill=white,inner sep=1.2pt] at (5.20,-8.780) {May};
+  \fill[pane] (-0.10,-8.960) rectangle (10.55,-10.680);
+  \node[font=\small\bfseries,fill=pane,inner sep=1.2pt] at (5.20,-9.820) {Jun};
+  \node[font=\small\bfseries,fill=white,inner sep=1.2pt] at (5.20,-11.280) {Jul};
+  \fill[pane] (-0.10,-11.880) rectangle (10.55,-12.240);
+  \node[font=\small\bfseries,fill=pane,inner sep=1.2pt] at (5.20,-12.060) {Aug};
+  \node[font=\small\bfseries,fill=white,inner sep=1.2pt] at (5.20,-12.840) {Sep};
+  \fill[pane] (-0.10,-13.440) rectangle (10.55,-15.680);
+  \node[font=\small\bfseries,fill=pane,inner sep=1.2pt] at (5.20,-14.560) {Oct};
+  \node[font=\small\bfseries,fill=white,inner sep=1.2pt] at (5.20,-16.540) {Nov};
+  \draw[ink,line width=0.9pt] (5.20,0.10) -- (5.20,-17.450);
+  \node[font=\small\bfseries,fill=pane,inner sep=1.2pt] at (5.20,-0.600) {Dec};
+  \node[font=\small\bfseries,fill=white,inner sep=1.2pt] at (5.20,-2.060) {Jan};
+  \node[font=\small\bfseries,fill=pane,inner sep=1.2pt] at (5.20,-4.040) {Feb};
+  \node[font=\small\bfseries,fill=white,inner sep=1.2pt] at (5.20,-6.020) {Mar};
+  \node[font=\small\bfseries,fill=pane,inner sep=1.2pt] at (5.20,-7.740) {Apr};
+  \node[font=\small\bfseries,fill=white,inner sep=1.2pt] at (5.20,-8.780) {May};
+  \node[font=\small\bfseries,fill=pane,inner sep=1.2pt] at (5.20,-9.820) {Jun};
+  \node[font=\small\bfseries,fill=white,inner sep=1.2pt] at (5.20,-11.280) {Jul};
+  \node[font=\small\bfseries,fill=pane,inner sep=1.2pt] at (5.20,-12.060) {Aug};
+  \node[font=\small\bfseries,fill=white,inner sep=1.2pt] at (5.20,-12.840) {Sep};
+  \node[font=\small\bfseries,fill=pane,inner sep=1.2pt] at (5.20,-14.560) {Oct};
+  \node[font=\small\bfseries,fill=white,inner sep=1.2pt] at (5.20,-16.540) {Nov};
+  \node[anchor=south east,font=\small\bfseries] at (4.40,0.30) {Research};
+  \node[anchor=south west,font=\small\bfseries] at (6.00,0.30) {Industry};
+  \node[anchor=south,font=\small\bfseries] at (5.20,0.30) {2025--26};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.780,-0.215) -- (5.655,-0.435) -- (5.905,-0.435) -- cycle;
+  \node[anchor=west] at (6.000,-0.340) {AWS Kiro: verifier subagent};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.780,-0.735) -- (5.655,-0.955) -- (5.905,-0.955) -- cycle;
+  \node[anchor=west] at (6.000,-0.860) {AAIF: MCP and AGENTS.md};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.680,-1.640) rectangle (5.880,-1.440);
+  \node[anchor=west] at (6.000,-1.540) {UCP: agent commerce};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.680,-2.160) rectangle (5.880,-1.960);
+  \node[anchor=west] at (6.000,-2.060) {Cursor: 20 agents $\approx$ 2--3};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.780,-2.455) -- (5.655,-2.675) -- (5.905,-2.675) -- cycle;
+  \node[anchor=west] at (6.000,-2.580) {Kimi K2.5 swarm: 3--4.5$\times$};
+  \filldraw[draw=ink,line width=0.6pt,fill=received] (4.620,-3.135) -- (4.495,-3.355) -- (4.745,-3.355) -- cycle;
+  \node[anchor=east] at (4.400,-3.260) {Moltbook: 3.3\% reciprocity};
+  \filldraw[draw=ink,line width=0.6pt,fill=received] (4.520,-3.880) rectangle (4.720,-3.680);
+  \node[anchor=east] at (4.400,-3.780) {Diversity: 2 kinds $\geq$ 16 copies};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.780,-3.260) circle (1.15mm);
+  \node[anchor=west] at (6.000,-3.260) {Codex app};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.780,-3.780) circle (1.15mm);
+  \node[anchor=west] at (6.000,-3.780) {Claude Code agent teams};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.780,-4.175) -- (5.655,-4.395) -- (5.905,-4.395) -- cycle;
+  \node[anchor=west] at (6.000,-4.300) {OpenAI Frontier: agent IAM};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.780,-4.695) -- (5.655,-4.915) -- (5.905,-4.915) -- cycle;
+  \node[anchor=west] at (6.000,-4.820) {C compiler: 16 agents};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.780,-5.500) circle (1.15mm);
+  \node[anchor=west] at (6.000,-5.500) {Grok 4.20 multi-agent API};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.680,-6.120) rectangle (5.880,-5.920);
+  \node[anchor=west] at (6.000,-6.020) {A2A v1.0};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.780,-6.540) circle (1.15mm);
+  \node[anchor=west] at (6.000,-6.540) {Codex subagents GA};
+  \filldraw[draw=ink,line width=0.6pt,fill=received] (4.620,-7.220) circle (1.15mm);
+  \node[anchor=east] at (4.400,-7.220) {Tran \& Kiela: 1 agent $\geq$ team};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.780,-7.090) -- (5.910,-7.220) -- (5.780,-7.350) -- (5.650,-7.220) -- cycle;
+  \node[anchor=west] at (6.000,-7.220) {MS Agent Framework 1.0};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.780,-7.615) -- (5.655,-7.835) -- (5.905,-7.835) -- cycle;
+  \node[anchor=west] at (6.000,-7.740) {Kimi K2.6: 300 subagents};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.780,-8.135) -- (5.655,-8.355) -- (5.905,-8.355) -- cycle;
+  \node[anchor=west] at (6.000,-8.260) {Gemini Enterprise agents};
+  \filldraw[draw=ink,line width=0.6pt,fill=received] (4.620,-9.300) circle (1.15mm);
+  \node[anchor=east] at (4.400,-9.300) {Illusion: CoT + SC $\geq$ teams};
+  \filldraw[draw=ink,line width=0.6pt,fill=received] (4.620,-9.820) circle (1.15mm);
+  \node[anchor=east] at (4.400,-9.820) {Ringelmann: 30 debaters $\approx$ 1};
+  \filldraw[draw=ink,line width=0.6pt,fill=received] (4.620,-10.340) circle (1.15mm);
+  \node[anchor=east] at (4.400,-10.340) {BenchAgent: 1 of 6 teams wins};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.780,-9.175) -- (5.655,-9.395) -- (5.905,-9.395) -- cycle;
+  \node[anchor=west] at (6.000,-9.300) {IOH, Huawei: MTTR $-$15\%};
+  \filldraw[draw=ink,line width=0.6pt,fill=accent] (4.620,-11.020) circle (1.15mm);
+  \node[anchor=east] at (4.400,-11.020) {HiddenBench: 30.1 vs 80.7};
+  \filldraw[draw=ink,line width=0.6pt,fill=accent] (4.520,-11.640) rectangle (4.720,-11.440);
+  \node[anchor=east] at (4.400,-11.540) {LatentMAS: KV-cache crossing};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.780,-10.890) -- (5.910,-11.020) -- (5.780,-11.150) -- (5.650,-11.020) -- cycle;
+  \node[anchor=west] at (6.000,-11.020) {MCP: stateless core};
+  \filldraw[draw=ink,line width=0.6pt,fill=received] (4.620,-12.580) circle (1.15mm);
+  \node[anchor=east] at (4.400,-12.580) {MA-Evolve: 0.769 vs 0.754};
+  \filldraw[draw=ink,line width=0.6pt,fill=received] (4.620,-13.100) circle (1.15mm);
+  \node[anchor=east] at (4.400,-13.100) {SAIGE: teams lose if coupled};
+  \filldraw[draw=ink,line width=0.6pt,fill=accent] (4.620,-13.650) -- (4.750,-13.780) -- (4.620,-13.910) -- (4.490,-13.780) -- cycle;
+  \node[anchor=east] at (4.400,-13.780) {Eye-clinic RCT: vs residents};
+  \filldraw[draw=ink,line width=0.6pt,fill=received] (4.620,-14.300) circle (1.15mm);
+  \node[anchor=east] at (4.400,-14.300) {A\textsuperscript{2}-Failures: no peer checks};
+  \filldraw[draw=ink,line width=0.6pt,fill=received] (4.520,-14.920) rectangle (4.720,-14.720);
+  \node[anchor=east] at (4.400,-14.820) {CaMeLs: provenance, 0.0\%};
+  \filldraw[draw=ink,line width=0.6pt,fill=received] (4.620,-15.340) circle (1.15mm);
+  \node[anchor=east] at (4.400,-15.340) {Finance review: $\Delta$ acc.\ $\leq$ 0.02};
+  \filldraw[draw=ink,line width=0.6pt,fill=received] (4.620,-16.020) circle (1.15mm);
+  \node[anchor=east] at (4.400,-16.020) {Parallel coding: +1 to 5 pp};
+  \filldraw[draw=ink,line width=0.6pt,fill=received] (4.620,-16.540) circle (1.15mm);
+  \node[anchor=east] at (4.400,-16.540) {PACE: $-$0.042 when matched};
+  \filldraw[draw=ink,line width=0.6pt,fill=accent] (4.620,-17.060) circle (1.15mm);
+  \node[anchor=east] at (4.400,-17.060) {SMARTriage: one agent wins};
+  \node[anchor=west,text=muted] at (-0.10,-17.950) {Shape, against the earlier note's thesis:};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (0.100,-18.450) circle (1.15mm);
+  \node[anchor=west] at (0.350,-18.450) {supports};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (2.400,-18.325) -- (2.275,-18.545) -- (2.525,-18.545) -- cycle;
+  \node[anchor=west] at (2.650,-18.450) {extends};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (4.500,-18.550) rectangle (4.700,-18.350);
+  \node[anchor=west] at (4.850,-18.450) {challenges};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (7.100,-18.320) -- (7.230,-18.450) -- (7.100,-18.580) -- (6.970,-18.450) -- cycle;
+  \node[anchor=west] at (7.350,-18.450) {neutral};
+  \node[anchor=west,text=muted] at (-0.10,-19.000) {Fill, evidence level:};
+  \filldraw[draw=ink,line width=0.6pt,fill=accent] (0.100,-19.500) circle (1.15mm);
+  \node[anchor=west] at (0.350,-19.500) {peer-reviewed};
+  \filldraw[draw=ink,line width=0.6pt,fill=received] (3.100,-19.500) circle (1.15mm);
+  \node[anchor=west] at (3.350,-19.500) {preprint};
+  \filldraw[draw=ink,line width=0.6pt,fill=white] (5.600,-19.500) circle (1.15mm);
+  \node[anchor=west] at (5.850,-19.500) {self-reported};
+\end{tikzpicture}
+\end{document}
