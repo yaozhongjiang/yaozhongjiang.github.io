@@ -212,6 +212,20 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(venue_label("conference", 2026, "Proceedings of the AAAI Conference on Artificial Intelligence", ""), "AAAI 2026")
         self.assertEqual(norm_title("Hello, World!"), "hello world")
 
+    def test_anthology_venues_follow_the_doi(self):
+        emnlp = "Conference on Empirical Methods in Natural Language Processing (EMNLP)"
+        self.assertEqual(venue_label("conference", 2026, emnlp, "10.18653/2026.emnlp-main.1417"), "EMNLP 2026")
+        self.assertEqual(venue_label("conference", 2026, "", "10.18653/2026.emnlp-main.1417"), "EMNLP 2026")
+        self.assertEqual(venue_label("conference", 2025, "", "10.18653/v1/2026.acl-long.2015"), "ACL 2026")
+        self.assertEqual(venue_label("conference", 2024, "", "10.18653/v1/2024.naacl-long.3"), "NAACL 2024")
+        self.assertEqual(venue_label("conference", 2023, "", "10.18653/v1/2023.findings-emnlp.12"), "Findings of EMNLP 2023")
+        self.assertEqual(venue_label("conference", 2019, "", "10.18653/v1/d19-1001"), "EMNLP 2019")
+        self.assertEqual(venue_label("conference", 2026, emnlp, ""), "EMNLP 2026")
+        naacl = "North American Chapter of the Association for Computational Linguistics"
+        self.assertEqual(venue_label("conference", 2024, naacl, ""), "NAACL 2024")
+        acl = "Annual Meeting of the Association for Computational Linguistics"
+        self.assertEqual(venue_label("conference", 2026, acl, ""), "ACL 2026")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -29,6 +29,10 @@ DATA_PATH = ROOT / "_data" / "publications.yml"
 USER_AGENT = "yaozhongjiang-homepage/1.0 (mailto:zhongjiang.yao@kcl.ac.uk)"
 
 CONFERENCE_CODES = (
+    ("empirical methods in natural language processing", "EMNLP"),
+    ("north american chapter of the association for computational linguistics", "NAACL"),
+    ("european chapter of the association for computational linguistics", "EACL"),
+    ("international conference on computational linguistics", "COLING"),
     ("association for computational linguistics", "ACL"),
     ("aaai conference on artificial intelligence", "AAAI"),
     ("acoustics, speech, and signal processing", "ICASSP"),
@@ -44,6 +48,35 @@ CONFERENCE_CODES = (
     ("high performance computing and communications", "HPCC/SmartCity/DSS"),
     ("acm international conference on multimedia", "ACM MM"),
 )
+
+# Every ACL Anthology paper has a 10.18653 DOI, so the event comes from the
+# Anthology ID inside it: "2026.emnlp-main.1417" or the older "P19-1001".
+ANTHOLOGY_EVENTS = {
+    "acl": "ACL",
+    "emnlp": "EMNLP",
+    "naacl": "NAACL",
+    "eacl": "EACL",
+    "aacl": "AACL",
+    "coling": "COLING",
+    "conll": "CoNLL",
+    "lrec": "LREC",
+}
+
+ANTHOLOGY_LETTERS = {
+    "P": "ACL",
+    "D": "EMNLP",
+    "N": "NAACL",
+    "E": "EACL",
+    "C": "COLING",
+    "K": "CoNLL",
+}
+
+# OpenAlex also lists code capsules, datasets and similar records under the author.
+NON_PAPER_TYPES = {
+    "software", "dataset", "other", "paratext", "peer-review", "erratum", "retraction",
+    "supplementary-materials", "grant", "standard", "editorial", "letter", "libguides",
+    "reference-entry",
+}
 
 JOURNAL_NAMES = (
     ("journal of network and computer applications", "JNCA"),
@@ -110,15 +143,38 @@ def kind_rank(kind):
     return {"preprint": 0, "conference": 2, "journal": 2}.get(kind, 1)
 
 
+def anthology_label(doi):
+    anthology_id = doi.split("/", 1)[1]
+    if anthology_id.startswith("v1/"):
+        anthology_id = anthology_id[3:]
+    match = re.fullmatch(r"(\d{4})\.([a-z0-9-]+)\.\d+", anthology_id)
+    if match:
+        year, event = match.groups()
+        parts = event.split("-")
+        if parts[0] == "findings" and len(parts) > 1 and parts[1] in ANTHOLOGY_EVENTS:
+            return f"Findings of {ANTHOLOGY_EVENTS[parts[1]]} {year}"
+        if parts[0] in ANTHOLOGY_EVENTS:
+            return f"{ANTHOLOGY_EVENTS[parts[0]]} {year}"
+        return ""
+    match = re.fullmatch(r"([a-z])(\d{2})-\d+", anthology_id)
+    if match and match.group(1).upper() in ANTHOLOGY_LETTERS:
+        return f"{ANTHOLOGY_LETTERS[match.group(1).upper()]} {2000 + int(match.group(2))}"
+    return ""
+
+
 def venue_label(kind, year, venue, doi):
     blob = f"{venue or ''} {doi or ''}".lower()
     if kind == "preprint" or "arxiv" in blob:
         return "arXiv"
+    if doi.startswith("10.18653/"):
+        label = anthology_label(doi)
+        if label:
+            return label
+    if "findings of the association for computational linguistics" in blob:
+        return re.sub(r"\s+", " ", venue or "").strip()
     for needle, code in CONFERENCE_CODES:
         if needle in blob:
             return f"{code} {year}" if year else code
-    if doi.startswith("10.18653/"):
-        return f"ACL {year}" if year else "ACL"
     if doi.startswith("10.1609/aaai"):
         return f"AAAI {year}" if year else "AAAI"
     for needle, name in JOURNAL_NAMES:
@@ -189,6 +245,8 @@ def fetch_openalex(orcid):
         })
         payload = request_json(f"https://api.openalex.org/works?{query}")
         for work in payload.get("results") or []:
+            if work.get("type") in NON_PAPER_TYPES:
+                continue
             location = work.get("primary_location") or {}
             source = (location.get("source") or {}).get("display_name") or ""
             landing = location.get("landing_page_url") or ""
