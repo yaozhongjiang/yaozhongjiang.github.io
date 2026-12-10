@@ -22,7 +22,7 @@ RESEARCH = {
         ("Ringelmann", "30 debaters ≈ 1", "s", "preprint"),
         ("BenchAgent", "1 of 6 teams wins", "s", "preprint")],
     7: [("HiddenBench", "30.1 vs 80.7", "s", "peer"),
-        ("LatentMAS", "KV-cache crossing", "c", "peer")],
+        ("LatentMAS", "≤ +14.6% vs one agent", "c", "peer")],
     9: [("MA-Evolve", "0.769 vs 0.754", "s", "preprint"),
         ("SAIGE", "coupled teams lose", "s", "preprint")],
     10: [("Eye-clinic RCT", "vs residents", "n", "peer"),
@@ -35,7 +35,7 @@ RESEARCH = {
 }
 INDUSTRY = {
     0: [("AWS Kiro", "verifier subagent", "e", "vendor"),
-        ("AAIF", "MCP, AGENTS.md", "e", "foundation")],
+        ("AAIF", "MCP, AGENTS.md", "e", "vendor")],
     1: [("UCP", "agent commerce", "c", "vendor"),
         ("Cursor", "20 agents ≈ 2–3", "c", "vendor"),
         ("Kimi K2.5", "3–4.5× sooner", "e", "vendor")],
@@ -52,6 +52,11 @@ INDUSTRY = {
     6: [("IOH, Huawei", "MTTR −15%", "e", "customer")],
     7: [("MCP", "stateless core", "n", "foundation")],
 }
+
+# Items that compare a team with one agent on the same model and task.
+MATCHED = {"Tran & Kiela", "Illusion", "BenchAgent", "LatentMAS", "MA-Evolve", "SAIGE",
+           "Finance review", "Parallel coding", "PACE", "SMARTriage", "Kimi K2.5"}
+HIGHLIGHT = "#fde9a6"
 
 FS = 7.7
 LH = 0.162
@@ -93,6 +98,9 @@ def draw_card(fig, ax, x, y, w, h, items, lines):
     box(ax, x, y, w, h, fc="white", ec=RULE, lw=0.8, r=0.04, z=4)
     yy = y + h - PAD_Y - LH / 2 + 0.01
     for (name, detail, rel, ev), n in zip(items, lines):
+        if name in MATCHED:
+            ax.add_patch(Rectangle((x + 0.03, yy - (n - 0.5) * LH + 0.012), w - 0.06,
+                                   n * LH - 0.024, fc=HIGHLIGHT, ec="none", zorder=5))
         glyph(ax, x + PAD_X + 0.05, yy, rel, ev)
         t = ax.text(x + PAD_X + GLYPH_W, yy, name, fontsize=FS, fontweight="semibold",
                     va="center", zorder=6)
@@ -198,7 +206,15 @@ def legend(ax, x, y, size, width, stack=False):
                     mec="white", mew=0.5)
             xx += 0.13 + w + 0.17
         y -= 0.22
-    return y
+    t = ax.text(x + 0.33, y, "compares a team with one agent on the same model and task",
+                va="center", fontsize=size)
+    ax.add_patch(Rectangle((x, y - 0.07), 0.26, 0.14, fc=HIGHLIGHT, ec="none"))
+    if stack:
+        t.set_text("compares a team with one agent\non the same model and task")
+        t.set_linespacing(1.1)
+        t.set_y(y - 0.09)
+        y -= 0.18
+    return y - 0.22
 
 
 def count_chip(ax, x, y, n, label, va):
@@ -229,7 +245,7 @@ def desktop():
             top = max([d0 + c[2] for c, (l, d0) in zip(cards, pos)] + [0.36])
             lanes[lane] = (cards, pos, top)
         bands.append((months, xm, lanes))
-    legend_h = 0.56
+    legend_h = 0.78
     band_h = [b[2]["r"][2] + b[2]["i"][2] + 2 * RIB for b in bands]
     sep = 0.3
     H = 0.08 + band_h[0] + sep + band_h[1] + 0.12 + legend_h
@@ -286,7 +302,7 @@ def phone():
         rows.append((m, r, rs, i, is_, h))
     gap = 0.07
     head = 0.36
-    legend_h = 1.2
+    legend_h = 1.55
     body = sum(r[5] for r in rows) + gap * 13
     H = head + body + legend_h
     fig, ax = canvas(W, H)

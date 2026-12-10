@@ -76,8 +76,8 @@ def panel_triage(fig, x, y, w, h):
 
 
 def panel_evolve(fig, x, y, w, h):
-    ax = frame(fig, x, y, w, h, "b", "Equal inference cost",
-               "MA-Evolve, ALFWorld; the team makes 1.8× the calls", "preprint")
+    ax = frame(fig, x, y, w, h, "b", "Equal evolution budget",
+               "MA-Evolve, ALFWorld; the team uses 1.8× the test calls", "preprint")
     ys, lab = bars(ax, ["before evolution", "one agent, evolved", "team, evolved"],
                    [0.657, 0.754, 0.769], [SINGLE_LIGHT, SINGLE, MAS], 1.62, fmt="{:.3f}")
     bracket(ax, ys[1], ys[2], lab[1:], "p = 0.80")
@@ -87,8 +87,8 @@ def panel_evolve(fig, x, y, w, h):
 
 
 def panel_browse(fig, x, y, w, h):
-    ax = frame(fig, x, y, w, h, "c", "Wide search, same model",
-               "Kimi K2.5, BrowseComp; the swarm is 3–4.5× sooner", "vendor")
+    ax = frame(fig, x, y, w, h, "c", "Wide search, one model",
+               "Kimi K2.5, BrowseComp; tokens not matched", "vendor")
     ys, lab = bars(ax, ["one agent", "one agent,\ndiscard-all", "agent swarm"],
                    [60.6, 74.9, 78.4], [SINGLE, SINGLE, MAS], 152, hatch=[None, "////", None])
     inner = bracket(ax, ys[1], ys[2], lab[1:], "+3.5")
@@ -99,8 +99,8 @@ def panel_browse(fig, x, y, w, h):
 
 
 def panel_hidden(fig, x, y, w, h):
-    ax = frame(fig, x, y, w, h, "d", "Facts split across a group",
-               "HiddenBench, 15 models; larger groups do worse", "peer")
+    ax = frame(fig, x, y, w, h, "d", "The price of a crossing",
+               "HiddenBench, 15 models; facts split across a group", "peer")
     ys, lab = bars(ax, ["one agent,\nall facts", "group,\nfacts split"], [80.7, 30.1],
                    [SINGLE, MAS], 152)
     bracket(ax, ys[0], ys[1], lab, "−50.6")

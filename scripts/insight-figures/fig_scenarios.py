@@ -11,18 +11,18 @@ from style import (ABSORBED_FILL, AXES, AXES_TEXT, AXIS_NAMES, DESKTOP_DPI, DESK
 ORDER = ["context", "errors", "time", "authority"]
 # name, marks (2 main, 1 partial), evidence text, evidence level, verdict, verdict kind
 ROWS = [
-    ("A. Wide search and research", [2, 0, 2, 0], "discard-all agent within 3.5 points",
+    ("A. Wide search and research", [2, 0, 2, 0], "resetting agent within 3.5 points",
      "vendor", "partly: time lasts", "partly"),
-    ("B. Long-horizon software", [0, 0, 2, 2], "teams lose on tightly coupled code",
-     "preprint", "durable", "durable"),
-    ("C. Generate, then verify", [0, 2, 0, 0], "same-model debate ≈ placebo", "preprint",
-     "only if models differ", "cond"),
+    ("B. Long-horizon software", [0, 0, 2, 0], "strong tests; no matched baseline",
+     "vendor", "durable for time;\nneeds an owner", "durable"),
+    ("C. Generate, then verify", [0, 2, 0, 0], "same-model debate ≤ placebo", "preprint",
+     "if models or\ninformation differ", "cond"),
     ("D. Enterprise front door", [0, 0, 0, 1], "one loop often better and faster", "vendor",
      "mostly absorbed", "absorbed"),
-    ("E. Cross-owner transactions", [0, 0, 0, 2], "no substitute: owners set the boundary",
+    ("E. Cross-owner transactions", [0, 0, 0, 2], "no substitute: owners impose it",
      "foundation", "durable", "durable"),
     ("F. High-stakes operations", [0, 2, 0, 2], "compared only with the old process",
-     "customer", "durable", "durable"),
+     "customer", "durable (authority);\nerrors untested", "durable"),
     ("G. Clinical decision support", [1, 1, 0, 0], "one agent scores higher AUC", "peer",
      "batches only", "absorbed"),
     ("H. Scientific discovery", [1, 0, 2, 0], "no one-agent control; synthesis 57.9%",
@@ -90,14 +90,14 @@ def desktop():
     row_h = 0.49
     bottom = rule_y - len(ROWS) * row_h
     bands(ax, x_ax0, dx, H - 0.06, bottom)
-    ax.text(x_ax0 + dx / 2, H - 0.2, "one context\ncan make it", ha="center", va="center",
+    ax.text(x_ax0 + dx / 2, H - 0.2, "one controller\ncan make it", ha="center", va="center",
             fontsize=7.8, color=MUTED, linespacing=1.1)
-    ax.text(x_ax0 + 2.5 * dx, H - 0.2, "needs another\ncontext", ha="center", va="center",
+    ax.text(x_ax0 + 2.5 * dx, H - 0.2, "needs a\nsplit", ha="center", va="center",
             fontsize=7.8, color=DURABLE_DARK, linespacing=1.1)
     for j, k in enumerate(ORDER):
         ax.text(x_ax0 + j * dx, head_y, AXIS_NAMES[k], ha="center", va="center", fontsize=8.2,
                 color=AXES_TEXT[k], fontweight="semibold")
-    ax.text(x_name, head_y, "Scenario, and its evidence against one agent", ha="left",
+    ax.text(x_name, head_y, "Scenario, and its key evidence", ha="left",
             va="center", fontsize=8.6, fontweight="semibold")
     ax.text(x_ver, head_y, "Verdict", ha="left", va="center", fontsize=8.6,
             fontweight="semibold")
@@ -112,8 +112,8 @@ def desktop():
         for j, k in enumerate(ORDER):
             mark(ax, x_ax0 + j * dx, yc, marks[j], AXES[k], 13)
         color, weight = VERDICT_STYLE[kind]
-        ax.text(x_ver, yc, verdict, ha="left", va="center", fontsize=8.8, color=color,
-                fontweight=weight)
+        ax.text(x_ver, yc, verdict, ha="left", va="center", fontsize=8.8 if "\n" not in verdict
+                else 8.2, color=color, fontweight=weight, linespacing=1.1)
     ax.plot([x_name, W - 0.06], [bottom, bottom], color=INK, lw=1.0)
     legend(ax, x_name, bottom - 0.25, 8.0, two_rows=False)
     save(fig, "independence-scenarios.png", DESKTOP_DPI)
@@ -134,7 +134,7 @@ def phone():
     for j, k in enumerate(ORDER):
         ax.text(x_ax0 + j * dx, rule_y + 0.06, AXIS_NAMES[k], ha="center", va="bottom",
                 rotation=90, fontsize=8.0, color=AXES_TEXT[k], fontweight="semibold")
-    ax.text(x_name, rule_y + 0.1, "Scenario, evidence,\nverdict", ha="left", va="bottom",
+    ax.text(x_name, rule_y + 0.1, "Scenario, key evidence,\nverdict", ha="left", va="bottom",
             fontsize=8.4, fontweight="semibold", linespacing=1.15)
     ax.plot([x_name, W - 0.04], [rule_y, rule_y], color=INK, lw=1.0)
     for i, (name, marks, ev, lvl, verdict, kind) in enumerate(ROWS):
@@ -145,7 +145,7 @@ def phone():
                 fontweight="semibold")
         ev_line(ax, x_name + 0.04, yc, ev, lvl, 7.4)
         color, weight = VERDICT_STYLE[kind]
-        ax.text(x_name + 0.16, yc - 0.17, verdict, ha="left", va="center", fontsize=8.0,
+        ax.text(x_name + 0.16, yc - 0.17, verdict.replace("\n", " "), ha="left", va="center", fontsize=8.0,
                 color=color, fontweight=weight)
         for j, k in enumerate(ORDER):
             mark(ax, x_ax0 + j * dx, yc, marks[j], AXES[k], 11)

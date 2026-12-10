@@ -11,17 +11,17 @@ from style import (ABSORBED_FILL, AXES, AXIS_NAMES, COST, COST_FILL, DESKTOP_DPI
 # key, cases [(evidence, text)], instead
 CARDS = [
     ("context", [("vendor", "Kimi swarm: “context sharding”"),
-                 ("vendor", "Codex subagents: against context rot")],
-     "Instead: discard-all; the gap falls 17.8 → 3.5"),
-    ("errors", [("preprint", "2 different models ≥ 16 copies"),
-                ("vendor", "Kiro: a verifier subagent")],
-     "Instead: resample; same-model debate ≈ placebo"),
+                 ("vendor", "Harvey: 80M tokens, 23.3 → 62.4%")],
+     "Instead: a reset; the gap falls 17.8 → 3.5"),
+    ("errors", [("preprint", "2 diverse agents ≥ 16 copies"),
+                ("preprint", "mixed-model teams break the ceiling")],
+     "Instead: resample; same-model debate ≤ placebo"),
     ("time", [("vendor", "Kimi swarm: 3–4.5× sooner"),
               ("vendor", "Cursor: about 1,000 commits an hour")],
-     "Instead: none; one context runs in order"),
+     "Instead: parallel calls; fold-back ran 2× faster"),
     ("authority", [("foundation", "A2A: no access to each other’s state"),
-                   ("vendor", "KT: read-only whitelist in the app layer")],
-     "Instead: none; owners set the boundary"),
+                   ("vendor", "UCP: merchant stays merchant of record")],
+     "Imposed: only the crossing is designed"),
 ]
 FATE = {"context": "absorbed", "errors": "absorbed", "time": "durable", "authority": "durable"}
 
@@ -70,8 +70,8 @@ def gate(ax, x, y, w, h, num, title, lines, fs=7.9):
 GATES = [
     ("Sparse cut", [("text", "little has to cross"), ("text", "the split"),
                     ("win", "wins: separable search"), ("lose", "loses: coupled code")]),
-    ("Checkable", [("text", "what crosses can be"), ("text", "verified on its own"),
-                   ("win", "e.g. tests, a judge,"), ("win", "a green branch")]),
+    ("Checked", [("text", "an independent check,"), ("text", "an owner, and a merge"),
+                 ("text", "rule that rewards it"), ("win", "e.g. tests and a judge")]),
 ]
 
 
@@ -82,9 +82,10 @@ def zone(ax, x, y, w, h, kind, title, lines, fs=7.8):
     else:
         box(ax, x, y, w, h, fc=DURABLE_FILL, ec=DURABLE, lw=1.4, r=0.07)
         tc = DURABLE_DARK
-    ax.text(x + 0.1, y + h - 0.2, title, va="center", fontsize=8.1, fontweight="bold",
-            color=tc, zorder=5)
-    yy = y + h - 0.46
+    nl = title.count("\n")
+    ax.text(x + 0.1, y + h - 0.2 - nl * 0.08, title, va="center", fontsize=8.1,
+            fontweight="bold", color=tc, zorder=5, linespacing=1.05)
+    yy = y + h - 0.46 - nl * 0.17
     for ev, a, b in lines:
         ev_dot(ax, x + 0.13, yy, ev)
         ax.text(x + 0.23, yy, a, va="center", fontsize=fs, color=INK, zorder=5)
@@ -92,9 +93,9 @@ def zone(ax, x, y, w, h, kind, title, lines, fs=7.8):
         yy -= 0.44
 
 
-ABSORBED_LINES = [("preprint", "gains shrink with", "each model generation"),
+ABSORBED_LINES = [("preprint", "gains shrank across", "one model generation"),
                   ("vendor", "vendors advise", "folding subagents back")]
-DURABLE_LINES = [("vendor", "swarms and agent", "teams ship as defaults"),
+DURABLE_LINES = [("vendor", "beyond one window:", "Harvey’s data rooms"),
                  ("foundation", "A2A v1.0, UCP,", "agent identity")]
 
 
@@ -119,9 +120,9 @@ def cost_cell(ax, x, y, w, h, kind):
                 color=MUTED)
     elif kind == "checks":
         ax.text(x, y + h - 0.44, "0", va="center", fontsize=21, fontweight="bold", color=COST)
-        ax.text(x + 0.25, y + h - 0.36, "of 2,500 runs had", va="center", fontsize=7.6)
+        ax.text(x + 0.25, y + h - 0.36, "of 2,500+ runs had", va="center", fontsize=7.6)
         ax.text(x + 0.25, y + h - 0.52, "an agent check", va="center", fontsize=7.6)
-        ax.text(x + 0.25, y + h - 0.68, "a peer’s facts", va="center", fontsize=7.6)
+        ax.text(x + 0.25, y + h - 0.68, "a peer’s facts unasked", va="center", fontsize=7.6)
     elif kind == "spend":
         ax0, ax1 = x + 0.08, x + w - 0.2
         L = lambda v: ax0 + (ax1 - ax0) * math.log10(v) / 1.0
@@ -144,7 +145,7 @@ def cost_cell(ax, x, y, w, h, kind):
         ax.add_patch(_rect(x, yy - 0.09, bw * 0.51, 0.18, COST))
         ax.text(x + bw * 0.51 / 2, yy, "51%", ha="center", va="center", fontsize=7.8,
                 color="white", fontweight="bold", zorder=6)
-        ax.text(x, yy - 0.26, "of 150 production incidents", va="center", fontsize=7.6)
+        ax.text(x, yy - 0.26, "of 150 compound-AI incidents", va="center", fontsize=7.6)
         ax.text(x, yy - 0.42, "degraded without an error", va="center", fontsize=7.6)
 
 
@@ -203,39 +204,57 @@ def gates_with_bus(ax, gx, gw, g_top, gh, gap, bus_x, card_x, card_ys, ch, fs=7.
         arrow(ax, (bus_x, y), (card_x - 0.03, y))
 
 
+def imposed_note(ax, x, y, w, h, fs=7.4):
+    col = AXES["authority"]
+    box(ax, x, y, w, h, fc="#fbeef2", ec=col, lw=1.0, ls=(0, (3, 2)), r=0.06, z=3)
+    ax.text(x + 0.1, y + h - 0.17, "No test applies", va="center", fontsize=fs + 0.6,
+            fontweight="semibold", color=col, zorder=5)
+    ax.text(x + 0.1, y + h - 0.36, "where owners differ:", va="center", fontsize=fs, zorder=5)
+    ax.text(x + 0.1, y + h - 0.52, "the split is imposed", va="center", fontsize=fs, zorder=5)
+
+
+def branch(ax, p0, p1, label, lx, ly):
+    arrow(ax, p0, p1, color=DURABLE, lw=1.1, ls=(0, (3, 2)))
+    ax.text(lx, ly, label, fontsize=6.7, color=DURABLE_DARK, va="center", ha="center",
+            linespacing=1.0, fontweight="semibold", bbox=dict(fc="white", ec="none", pad=0.5),
+            zorder=4)
+
+
 def desktop():
     W, H = DESKTOP_W, 5.42
     fig, ax = canvas(W, H)
     top = H - 0.06
-    gx, gw = 0.06, 1.38
-    cx, cw, ch, gap, tab = 1.68, 2.86, 0.74, 0.1, 0.68
-    zx = cx + cw + 0.56
+    gx, gw = 0.06, 1.3
+    cx, cw, ch, gap, tab = 1.56, 3.0, 0.74, 0.1, 0.68
+    zx = cx + cw + 0.6
     zw = W - zx - 0.06
-    for x, t in [(gx, "When a split pays"), (cx, "Four independences a split can buy"),
+    for x, t in [(gx, "When a split pays"), (cx, "Four independences a split can give"),
                  (zx, "Where each ends up")]:
         ax.text(x, top - 0.12, t, fontsize=9.0, fontweight="bold", va="center")
     y_cards = [top - 0.3 - (i + 1) * ch - i * gap for i in range(4)]
     for (key, cases, inst), yc in zip(CARDS, y_cards):
         axis_card(ax, cx, yc, cw, ch, key, cases, inst, tab, fs=7.6)
     g_top = top - 0.3
-    gh = (y_cards[0] + ch - y_cards[3] - 0.16) / 2
-    gates_with_bus(ax, gx, gw, g_top, gh, 0.16, gx + gw + 0.13, cx, y_cards, ch, fs=7.6)
+    gh = (y_cards[0] + ch - y_cards[2] - 0.16) / 2
+    gates_with_bus(ax, gx, gw, g_top, gh, 0.16, gx + gw + 0.13, cx, y_cards[:3], ch, fs=7.6)
+    imposed_note(ax, gx, y_cards[3] + 0.04, gw, ch - 0.08)
+    arrow(ax, (gx + gw + 0.02, y_cards[3] + ch / 2), (cx - 0.03, y_cards[3] + ch / 2),
+          color=AXES["authority"], lw=1.1, ls=(0, (3, 2)))
     za_top, za_bot = y_cards[0] + ch, y_cards[1] - 0.04
-    zone(ax, zx, za_bot, zw, za_top - za_bot, "absorbed", "Absorbed by one agent",
-         ABSORBED_LINES, fs=7.6)
+    zone(ax, zx, za_bot, zw, za_top - za_bot, "absorbed", "Absorbed by\none controller",
+         ABSORBED_LINES, fs=7.4)
     zd_top, zd_bot = y_cards[2] + ch + 0.04, y_cards[3]
     zone(ax, zx, zd_bot, zw, zd_top - zd_bot, "durable", "Stays multi-agent", DURABLE_LINES,
-         fs=7.6)
+         fs=7.4)
     for (key, _, _), yc in zip(CARDS, y_cards):
         yy = yc + ch / 2
         arrow(ax, (cx + cw + 0.03, yy), (zx - 0.03, yy),
               color=AXES[key] if key != "errors" else "#e8963f", lw=1.5)
-    ye = y_cards[1] + 0.12
-    arrow(ax, (cx + cw + 0.03, ye), (zx - 0.03, zd_top - 0.32), color=DURABLE, lw=1.1,
-          ls=(0, (3, 2)))
-    ax.text(cx + cw + 0.28, ye - 0.36, "if models\ndiffer", fontsize=6.8, color=DURABLE_DARK,
-            va="center", ha="center", linespacing=1.0, fontweight="semibold",
-            bbox=dict(fc="white", ec="none", pad=0.6), zorder=4)
+    mx = cx + cw + 0.3
+    branch(ax, (cx + cw + 0.03, y_cards[0] + 0.1), (zx - 0.03, zd_top - 0.2),
+           "beyond one\nwindow", mx - 0.1, y_cards[0] - 0.02)
+    branch(ax, (cx + cw + 0.03, y_cards[1] + 0.1), (zx - 0.03, zd_top - 0.4),
+           "if models or\ninformation\ndiffer", mx, y_cards[1] - 0.18)
     band_top = y_cards[3] - 0.16
     cost_band(ax, 0.06, 0.32, W - 0.12, band_top - 0.32, cols=4)
     legend(ax, 0.08, 0.14)
@@ -247,12 +266,12 @@ def phone():
     gh, ch, gap, tab = 1.12, 0.8, 0.08, 0.72
     group_h = lambda n, lines: 0.36 + n * ch + (n - 1) * gap + 0.1 + len(lines) * 0.2 + 0.08
     band_h = 2.5
-    H = 0.3 + gh + 0.34 + group_h(2, ABSORBED_LINES) + 0.22 + 0.1 + group_h(2, DURABLE_LINES) \
-        + 0.12 + band_h + 0.5
+    H = 0.3 + gh + 0.34 + group_h(2, ABSORBED_LINES) + 0.44 + 0.1 + group_h(2, DURABLE_LINES) \
+        + 0.24 + band_h + 0.5
     fig, ax = canvas(W, H)
     top = H - 0.04
-    ax.text(0.04, top - 0.12, "When a split pays: both tests", fontsize=9.0, fontweight="bold",
-            va="center")
+    ax.text(0.04, top - 0.12, "When an optional split pays: both tests", fontsize=9.0,
+            fontweight="bold", va="center")
     gw = (W - 0.08 - 0.12) / 2
     gate(ax, 0.04, top - 0.28 - gh, gw, gh, 1, *GATES[0], fs=7.6)
     gate(ax, 0.04 + gw + 0.12, top - 0.28 - gh, gw, gh, 2, *GATES[1], fs=7.6)
@@ -275,13 +294,19 @@ def phone():
             yy -= 0.2
         return y - h
 
-    y = group(y, "absorbed", "Absorbed by one agent", ["context", "errors"], ABSORBED_LINES)
-    ax.plot([0.16, 0.36], [y - 0.13, y - 0.13], color=DURABLE, lw=1.1, ls=(0, (3, 2)))
-    ax.text(0.42, y - 0.13, "errors stay multi-agent only if the models differ", va="center",
-            fontsize=7.1, color=DURABLE_DARK, fontweight="semibold")
-    y -= 0.32
+    y = group(y, "absorbed", "Absorbed by one controller", ["context", "errors"],
+              ABSORBED_LINES)
+    for t in ("context stays multi-agent beyond one window",
+              "errors do if models or information differ"):
+        ax.plot([0.16, 0.36], [y - 0.13, y - 0.13], color=DURABLE, lw=1.1, ls=(0, (3, 2)))
+        ax.text(0.42, y - 0.13, t, va="center", fontsize=7.1, color=DURABLE_DARK,
+                fontweight="semibold")
+        y -= 0.22
+    y -= 0.1
     y = group(y, "durable", "Stays multi-agent", ["time", "authority"], DURABLE_LINES)
-    y -= 0.12
+    ax.text(0.06, y - 0.13, "Authority takes no test: where owners differ, the split is imposed.",
+            va="center", fontsize=7.0, color=AXES["authority"], fontweight="semibold")
+    y -= 0.26
     fx = cost_band(ax, 0.04, y - band_h, W - 0.08, band_h, cols=2, reserve=0.24)
     fx.set_visible(False)
     ax.text(0.16, y - band_h + 0.13, "Fixes: structured protocols · typed interfaces · provenance",
