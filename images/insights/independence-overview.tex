@@ -1,0 +1,76 @@
+\documentclass[border=1.5mm]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{accent}{HTML}{315E8C}
+\definecolor{received}{HTML}{8AADD0}
+\definecolor{afill}{HTML}{E6F0F7}
+\definecolor{pane}{HTML}{F3F5F7}
+\definecolor{doc}{HTML}{C3CAD1}
+\definecolor{muted}{HTML}{5C6670}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\small}]
+  \tikzset{
+    stroke/.style={draw=ink,line width=0.9pt,rounded corners=1.6pt},
+    arr/.style={-{Stealth[length=2.1mm,width=1.6mm]},ink,line width=0.9pt},
+    pill/.style={draw=ink,line width=0.7pt,rounded corners=5pt,inner xsep=4pt,
+                 inner ysep=2.4pt,font=\small},
+  }
+
+  % ===================== (a) four independences =====================
+  % card: #1 y-top, #2 name, #3 bought, #4 substitute, #5 strip colour
+  \newcommand{\card}[5]{
+    \draw[stroke,fill=white] (0.00,#1) rectangle (10.20,#1-1.42);
+    \fill[#5] (0.06,#1-0.06) rectangle (0.24,#1-1.36);
+    \node[anchor=north west,font=\small\bfseries] at (0.42,#1-0.20) {#2};
+    \node[anchor=north west] at (0.42,#1-0.62) {#3};
+    \node[anchor=north west,text=muted] at (0.42,#1-1.00) {#4};
+  }
+
+  \card{12.90}{Separate context}
+       {Seen in: Kimi's swarm, which its makers call context sharding}
+       {One agent's substitute: discard or fold its own context}{doc}
+  \node[pill,fill=pane,anchor=north east] at (10.05,12.74) {absorbed};
+
+  \card{11.30}{Uncorrelated errors}
+       {Seen in: 2 different agents matching or beating 16 copies}
+       {One agent's substitute: resample, or a one-line self-check}{doc}
+  \node[pill,fill=pane,anchor=north east] at (10.05,11.14) {absorbed unless models differ};
+
+  \card{9.70}{Time on the critical path}
+       {Seen in: the swarm reaching its target 3 to 4.5 times sooner}
+       {One agent's substitute: none, since one context runs in order}{accent}
+  \node[pill,fill=afill,anchor=north east] at (10.05,9.54) {durable};
+
+  \card{8.10}{Authority between owners}
+       {Seen in: A2A, where agents never see each other's state}
+       {One agent's substitute: none, since owners place the boundary}{accent}
+  \node[pill,fill=afill,anchor=north east] at (10.05,7.94) {durable};
+
+  \node[anchor=north,font=\small\bfseries] at (5.10,6.50) {(a) Four independences a split can buy};
+
+  % ===================== (b) when the purchase pays =====================
+  \node[stroke,fill=pane,minimum width=2.95cm,minimum height=1.20cm,align=center]
+    (cut) at (1.55,4.95) {Sparse cut?\\[1pt]{\color{muted}little crosses}};
+  \node[stroke,fill=pane,minimum width=2.95cm,minimum height=1.20cm,align=center]
+    (chk) at (5.10,4.95) {Checkable?\\[1pt]{\color{muted}checked on its own}};
+  \node[stroke,fill=afill,minimum width=2.75cm,minimum height=1.20cm,align=center]
+    (pay) at (8.75,4.95) {The split pays};
+
+  \draw[arr] (cut.east) -- (chk.west) node[midway,above=2.5pt] {yes};
+  \draw[arr] (chk.east) -- (pay.west) node[midway,above=2.5pt] {yes};
+
+  \node[stroke,fill=white,minimum width=6.50cm,minimum height=0.80cm]
+    (one) at (3.32,2.95) {Keep one context};
+  \draw[arr] (cut.south) -- (cut.south |- one.north) node[midway,right=3pt] {no};
+  \draw[arr] (chk.south) -- (chk.south |- one.north) node[midway,right=3pt] {no};
+
+  \node[anchor=north west,align=left,text=muted] at (0.00,2.25)
+    {Paid at every crossing: extra tokens, facts that fail to cross,\\[1pt]
+     and claims that no one checks.};
+
+  \node[anchor=north,font=\small\bfseries] at (5.10,1.35) {(b) When the purchase pays};
+\end{tikzpicture}
+\end{document}

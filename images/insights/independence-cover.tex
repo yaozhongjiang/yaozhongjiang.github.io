@@ -1,0 +1,51 @@
+\documentclass[border=2mm]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{accent}{HTML}{315E8C}
+\definecolor{received}{HTML}{8AADD0}
+\definecolor{afill}{HTML}{E6F0F7}
+\definecolor{pane}{HTML}{F3F5F7}
+\definecolor{doc}{HTML}{C3CAD1}
+\definecolor{muted}{HTML}{5C6670}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\small}]
+  \tikzset{
+    stroke/.style={draw=ink,line width=0.9pt,rounded corners=1.6pt},
+    lane/.style={-{Stealth[length=2.1mm,width=1.6mm]},line width=1.4pt},
+  }
+  \draw[stroke,fill=pane] (0.00,0.60) rectangle (2.90,5.20);
+  \draw[stroke,fill=pane] (7.50,0.60) rectangle (10.40,5.20);
+  \node[font=\small\bfseries] at (1.45,4.80) {Context A};
+  \node[font=\small\bfseries] at (8.95,4.80) {Context B};
+
+  % documents inside each pane
+  \foreach \x in {0.35,7.85}{
+    \foreach \y in {3.95,3.05,2.15,1.25}{
+      \draw[draw=ink,line width=0.6pt,fill=white,rounded corners=1pt] (\x,\y-0.28) rectangle (\x+2.20,\y+0.28);
+      \fill[doc] (\x+0.18,\y-0.04) rectangle (\x+1.70,\y+0.06);
+    }
+  }
+  \foreach \y/\lab in {3.95/context,3.05/errors,2.15/time,1.25/authority}{
+    \node[anchor=south] at (4.05,\y+0.12) {\lab};
+  }
+
+  % boundary
+  \draw[ink,line width=0.9pt,dash pattern=on 3pt off 2.4pt] (5.20,0.35) -- (5.20,5.45);
+
+  % lanes: grey = one context can make it, blue = needs another
+  \draw[lane,doc]    (2.90,3.95) -- (7.50,3.95);
+  \draw[lane,doc]    (2.90,3.05) -- (7.50,3.05);
+  \draw[lane,accent] (2.90,2.15) -- (7.50,2.15);
+  \draw[lane,accent] (2.90,1.25) -- (7.50,1.25);
+
+  % checks on the crossing
+  \foreach \y/\c in {3.95/doc,3.05/doc,2.15/accent,1.25/accent}{
+    \draw[draw=ink,line width=0.8pt,fill=white,rounded corners=1pt] (4.98,\y-0.22) rectangle (5.42,\y+0.22);
+    \draw[\c,line width=1.1pt] (5.07,\y) -- (5.17,\y-0.11) -- (5.34,\y+0.12);
+  }
+
+  \node[anchor=north,text=muted] at (5.20,0.20) {independence, bought at the price of each crossing};
+\end{tikzpicture}
+\end{document}
