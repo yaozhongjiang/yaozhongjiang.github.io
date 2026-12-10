@@ -1,0 +1,66 @@
+\documentclass[border=1.5mm]{standalone}
+\usepackage{tikz}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{accent}{HTML}{315E8C}
+\definecolor{afill}{HTML}{E6F0F7}
+\definecolor{pane}{HTML}{F3F5F7}
+\definecolor{muted}{HTML}{5C6670}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\small}]
+  % columns: names 0-4.55 ; axes at 4.95,5.75 (grey) 6.55,7.35 (blue) ; verdict from 7.85
+  \def\top{8.05}\def\bot{0.85}
+  \fill[pane] (4.55,\bot) rectangle (6.15,9.95);
+  \fill[afill] (6.15,\bot) rectangle (7.75,9.95);
+
+  \foreach \x/\lab in {4.95/Context,5.75/Errors,6.55/Time,7.35/Authority}{
+    \node[rotate=90,anchor=west] at (\x,8.30) {\lab};
+  }
+  \node[anchor=south west,font=\small\bfseries] at (0.00,8.30) {Scenario};
+  \node[anchor=south west,font=\small\bfseries] at (7.92,8.30) {Verdict};
+  \draw[ink,line width=0.8pt] (0.00,\top) -- (10.30,\top);
+
+  % rows: y centres, 0.80 apart
+  \newcommand{\row}[3]{\node[anchor=west] at (0.05,#1) {#2};
+                       \node[anchor=west] at (7.92,#1) {#3};}
+  \newcommand{\full}[2]{\fill[accent] (#1,#2) circle (1.9mm);}
+  \newcommand{\half}[2]{\draw[accent,line width=0.9pt,fill=white] (#1,#2) circle (1.9mm);
+                        \fill[accent] (#1,#2) ++(90:1.9mm) arc (90:270:1.9mm) -- cycle;}
+
+  \foreach \y in {7.25,6.45,5.65,4.85,4.05,3.25,2.45,1.65}{
+    \draw[ink!35,line width=0.4pt] (0.00,\y) -- (10.30,\y);
+  }
+
+  \row{7.65}{A. Wide search and research}{partly: time}
+  \full{4.95}{7.65}\full{6.55}{7.65}
+  \row{6.85}{B. Long-horizon software}{durable}
+  \full{6.55}{6.85}\full{7.35}{6.85}
+  \row{6.05}{C. Generate, then verify}{if models differ}
+  \full{5.75}{6.05}
+  \row{5.25}{D. Enterprise front door}{mostly absorbed}
+  \half{7.35}{5.25}
+  \row{4.45}{E. Cross-owner transactions}{durable}
+  \full{7.35}{4.45}
+  \row{3.65}{F. High-stakes operations}{durable}
+  \full{5.75}{3.65}\full{7.35}{3.65}
+  \row{2.85}{G. Clinical decision support}{batches only}
+  \half{4.95}{2.85}\half{5.75}{2.85}
+  \row{2.05}{H. Scientific discovery}{partly: time}
+  \half{4.95}{2.05}\full{6.55}{2.05}
+  \row{1.25}{I. Agent societies, markets}{no shared goal}
+
+  \draw[ink,line width=0.8pt] (0.00,\bot) -- (10.30,\bot);
+
+  % legend
+  \fill[accent] (0.20,0.35) circle (1.6mm);
+  \node[anchor=west] at (0.42,0.35) {main need};
+  \draw[accent,line width=0.9pt,fill=white] (2.60,0.35) circle (1.6mm);
+  \fill[accent] (2.60,0.35) ++(90:1.6mm) arc (90:270:1.6mm) -- cycle;
+  \node[anchor=west] at (2.82,0.35) {partial};
+  \fill[pane] (0.05,-0.38) rectangle (0.35,-0.12);
+  \node[anchor=west] at (0.42,-0.25) {one context can make it};
+  \fill[afill] (4.70,-0.38) rectangle (5.00,-0.12);
+  \node[anchor=west] at (5.07,-0.25) {needs another context};
+\end{tikzpicture}
+\end{document}
