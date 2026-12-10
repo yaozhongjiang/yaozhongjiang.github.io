@@ -213,11 +213,17 @@ def imposed_note(ax, x, y, w, h, fs=7.4):
     ax.text(x + 0.1, y + h - 0.52, "the split is imposed", va="center", fontsize=fs, zorder=5)
 
 
-def branch(ax, p0, p1, label, lx, ly):
-    arrow(ax, p0, p1, color=DURABLE, lw=1.1, ls=(0, (3, 2)))
-    ax.text(lx, ly, label, fontsize=6.7, color=DURABLE_DARK, va="center", ha="center",
-            linespacing=1.0, fontweight="semibold", bbox=dict(fc="white", ec="none", pad=0.5),
-            zorder=4)
+def branches(ax, x, y_top, y_bot, x_max, items, fs=6.7):
+    """Vertical dashed arrows from the absorbed zone down to the durable zone, each
+    labelled on its right, laid out left to right so neither label nor line crosses."""
+    fig = ax.figure
+    ym = (y_top + y_bot) / 2
+    for label in items:
+        arrow(ax, (x, y_top), (x, y_bot), color=DURABLE, lw=1.1, ls=(0, (3, 2)))
+        t = ax.text(x + 0.07, ym, label, fontsize=fs, color=DURABLE_DARK, va="center",
+                    ha="left", linespacing=1.05, fontweight="semibold", zorder=4)
+        x += 0.07 + text_width(fig, t) + 0.13
+    assert x - 0.13 <= x_max + 1e-6, f"branch labels overflow by {x - 0.13 - x_max:.2f} in"
 
 
 def desktop():
@@ -226,7 +232,7 @@ def desktop():
     top = H - 0.06
     gx, gw = 0.06, 1.3
     cx, cw, ch, gap, tab = 1.56, 3.0, 0.74, 0.1, 0.68
-    zx = cx + cw + 0.6
+    zx = cx + cw + 0.42
     zw = W - zx - 0.06
     for x, t in [(gx, "When a split pays"), (cx, "Four independences a split can give"),
                  (zx, "Where each ends up")]:
@@ -240,21 +246,18 @@ def desktop():
     imposed_note(ax, gx, y_cards[3] + 0.04, gw, ch - 0.08)
     arrow(ax, (gx + gw + 0.02, y_cards[3] + ch / 2), (cx - 0.03, y_cards[3] + ch / 2),
           color=AXES["authority"], lw=1.1, ls=(0, (3, 2)))
-    za_top, za_bot = y_cards[0] + ch, y_cards[1] - 0.04
+    za_top, za_bot = y_cards[0] + ch, y_cards[1] + 0.22
     zone(ax, zx, za_bot, zw, za_top - za_bot, "absorbed", "Absorbed by\none controller",
          ABSORBED_LINES, fs=7.4)
-    zd_top, zd_bot = y_cards[2] + ch + 0.04, y_cards[3]
+    zd_top, zd_bot = y_cards[2] + 0.5, y_cards[3]
     zone(ax, zx, zd_bot, zw, zd_top - zd_bot, "durable", "Stays multi-agent", DURABLE_LINES,
          fs=7.4)
     for (key, _, _), yc in zip(CARDS, y_cards):
         yy = yc + ch / 2
         arrow(ax, (cx + cw + 0.03, yy), (zx - 0.03, yy),
               color=AXES[key] if key != "errors" else "#e8963f", lw=1.5)
-    mx = cx + cw + 0.3
-    branch(ax, (cx + cw + 0.03, y_cards[0] + 0.1), (zx - 0.03, zd_top - 0.2),
-           "beyond one\nwindow", mx - 0.1, y_cards[0] - 0.02)
-    branch(ax, (cx + cw + 0.03, y_cards[1] + 0.1), (zx - 0.03, zd_top - 0.4),
-           "if models or\ninformation\ndiffer", mx, y_cards[1] - 0.18)
+    branches(ax, zx + 0.14, za_bot - 0.02, zd_top + 0.03, zx + zw - 0.06,
+             ["context,\nbeyond one\nwindow", "errors, if\nmodels or\ninformation\ndiffer"])
     band_top = y_cards[3] - 0.16
     cost_band(ax, 0.06, 0.32, W - 0.12, band_top - 0.32, cols=4)
     legend(ax, 0.08, 0.14)
