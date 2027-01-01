@@ -4,11 +4,11 @@
 # Papers already listed here are kept. Citation totals are OpenAlex
 # author counts. A paper with no matched count omits citations.
 stats:
-  citations: 362
+  citations: 368
   h_index: 8
   i10_index: 8
   source: "OpenAlex"
-  updated: "2026-12-10"
+  updated: "2027-01-01"
 yearly:
   - year: 2014
     papers: 1
@@ -24,7 +24,7 @@ yearly:
     citations: 0
   - year: 2018
     papers: 3
-    citations: 190
+    citations: 192
   - year: 2019
     papers: 3
     citations: 44
@@ -42,20 +42,20 @@ yearly:
     citations: 0
   - year: 2024
     papers: 6
-    citations: 51
+    citations: 53
   - year: 2025
     papers: 3
     citations: 7
   - year: 2026
     papers: 8
-    citations: 10
+    citations: 12
 papers:
   - title: "The Price of Hiding the Route: Lower Bounds and Mechanisms for Routing Privacy in Mixture-of-Experts Inference"
     venue: "arXiv"
     year: 2026
     kind: "preprint"
     url: "https://arxiv.org/abs/2612.10721"
-    citations: 0
+    citations: 2
     recent: true
 
   - title: "MIND: An Evidence-State Decision Interface for Criteria-Grounded Psychiatric Inquiry and Diagnosis"
@@ -200,7 +200,7 @@ papers:
     year: 2024
     kind: "conference"
     url: "https://dl.acm.org/doi/10.1145/3709026.3709115"
-    citations: 6
+    citations: 7
     recent: false
     figure: "/images/papers/swordecho-overview.jpg"
     figure_label: "Figure 3"
@@ -214,7 +214,7 @@ papers:
     year: 2024
     kind: "conference"
     url: "https://link.springer.com/chapter/10.1007/978-3-031-70903-6_8"
-    citations: 11
+    citations: 12
     recent: false
 
   - title: "EthGAN: Improving Ethereum Account Classification Accuracy via Data Augmentation"
@@ -295,7 +295,7 @@ papers:
     year: 2018
     kind: "conference"
     url: "https://doi.org/10.1109/HPCC/SmartCity/DSS.2018.00074"
-    citations: 166
+    citations: 168
     recent: false
 
   - title: "Meek-Based Tor Traffic Identification with Hidden Markov Model"
